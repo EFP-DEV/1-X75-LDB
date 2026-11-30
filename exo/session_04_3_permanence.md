@@ -1,10 +1,14 @@
 # Séance 4 · Fiche 3 — Assurer la permanence et préparer la relève
 
-Dans phpMyAdmin, ouvrez votre carnet de 23 membres. Gardez à portée de main les trois requêtes et les résultats de départ obtenus avec la [fiche 2](session_04_2_carnet.md).
+Dans phpMyAdmin, ouvrez votre carnet de 23 membres. Pour la relève, vous utiliserez les trois `SELECT` repérés à la fin de la fiche 2 et les copies de leurs résultats. [Fiche 2 — Préparer le carnet de l’association](session_04_2_carnet.md)
 
 ## Traiter les sept messages
 
-Traitez les messages dans leur ordre de réception. Pour chacun, écrivez votre `UPDATE`. Gardez la requête exécutée et le nombre de lignes modifiées qu’indique phpMyAdmin.
+Traitez les messages dans leur ordre de réception. Pour chaque mise à jour, écrivez puis exécutez votre `UPDATE`. Notez ensemble les trois éléments suivants.
+
+- Le numéro du message.
+- La requête exécutée.
+- Le nombre de lignes modifiées indiqué par phpMyAdmin.
 
 | Nº | Expéditeur | Message |
 |---|---|---|
@@ -18,10 +22,16 @@ Traitez les messages dans leur ordre de réception. Pour chacun, écrivez votre 
 
 ## Préparer la relève
 
-Pour la personne qui assurera la prochaine permanence, préparez l’annuaire téléphonique à jour, les étiquettes pour la Fête de la musique et les coordonnées associées à `lina@mail.com`. Relancez à l’identique les trois `SELECT` conservés avant le traitement des messages.
+Pour la personne qui assurera la prochaine permanence, relancez à l’identique les trois `SELECT` de la fiche 2. Comparez chaque tableau affiché avec sa copie conservée avant les messages.
 
-Comparez les deux éditions. Quels numéros ont changé dans l’annuaire ? Quelles étiquettes faut-il ajouter ou modifier, et quelle adresse sera imprimée sur chacune ? Qui peut-on rappeler à partir de l’adresse e-mail ?
+1. **Annuaire téléphonique.** Quels numéros ont changé ?
+2. **Étiquettes de Liège.** Quelles étiquettes faut-il ajouter ou modifier pour la Fête de la musique ? Quelle adresse sera imprimée sur chacune ?
+3. **Recherche par e-mail.** Qui pouvez-vous rappeler à partir de `lina@mail.com` ?
 
 Remettez `session_04.sql` avec vos résultats. Pour les listes comparées, les lignes qui ont changé et leurs valeurs avant et après suffisent. Choisissez une différence observée, retrouvez le message concerné et expliquez comment votre requête a produit ce résultat. Si vous avez demandé une précision ou corrigé une fiche, joignez aussi la raison de votre décision et votre vérification.
 
-Pour conclure, reprenez le message de Lila. Comment la modification d’une seule fiche peut-elle faire apparaître deux personnes dans la recherche par e-mail ? Appuyez votre réponse sur les coordonnées affichées avant et après la modification.
+Pour conclure, reprenez le message de Lila et vos deux résultats de la **Recherche par e-mail**.
+
+1. Combien de lignes avez-vous modifiées en traitant ce message ?
+2. Qui retrouviez-vous avec `lina@mail.com` avant le message ? Qui retrouvez-vous maintenant ?
+3. Comment expliquez-vous ces résultats à partir de votre décision et des coordonnées affichées ?

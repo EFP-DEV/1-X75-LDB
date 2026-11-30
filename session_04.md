@@ -12,14 +12,12 @@ Les huit projets de la séance 2 avaient chacun leurs utilisateurs et leurs beso
 
 #### Pour qui le numéro INAMI doit-il être obligatoire ?
 
-[Source INAMI](https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/medecins/exercice-du-metier/obtenir-votre-numero-inami-comme-medecin)
+Vous concevez le formulaire d’inscription de l’hôpital. Le secrétariat y demande le **numéro INAMI** de chaque médecin qui atteste des soins remboursables. La table `personne` sert aussi à inscrire des acteurs. [Source INAMI](https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/medecins/exercice-du-metier/obtenir-votre-numero-inami-comme-medecin)
 
+- Si `numero_inami` est **obligatoire** dans `personne`, il faut fournir un numéro même pour inscrire un acteur.
+- Si `numero_inami` est **facultatif** dans `personne`, le secrétariat peut inscrire un médecin qui atteste ces soins en laissant le champ vide.
 
-Vous concevez le formulaire d’inscription de l’hôpital. Si le secrétariat peut cocher « médecin » sur n’importe quelle fiche, il va y avoir des soucis. Une personne est un médecin quand elle se voit attribuer un **numéro INAMI**. Les medecins en ont besoin pour attester des soins remboursables. 
-
-Si vous rendez `numero_inami` obligatoire dans la table `personne`, il faudra aussi fournir un numéro pour inscrire un acteur. Si le champ est facultatif, le cabinet pourra laisser ce numéro vide sur la fiche d’un médecin qui atteste ces soins. 
-
-Cette raison necessite une autre table. Il n'y a pas de solution a une seule table, sauf si c'est la tabe `medecin`.
+Une table `medecin` permet de rendre ce numéro obligatoire pour les médecins concernés.
 
 #### Pour quels profils faut-il connaître les langues parlées ?
 
