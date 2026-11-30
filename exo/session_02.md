@@ -147,14 +147,11 @@ Dans ce tableau de description, une ligne représente un champ. Dans la future t
 
 ### Exercice 5 : Langues du monde
 
-Pour vos deux tables principales, vous pouvez par exemple choisir les langues et les systèmes d’écriture.
-
 **Contexte :** Une application pour linguistes et traducteurs.
 
 **Contraintes :**
 
 - Chaque langue a un code ISO, une famille linguistique et un statut
-- Le système doit stocker les informations sur les systèmes d'écriture
 - Pour chaque langue, indiquer le nombre approximatif de locuteurs
 - Documenter les régions où la langue est parlée
 
