@@ -45,7 +45,7 @@ Dans l’exercice de commerce, le client peut faire livrer un colis à son domic
 | Facturation | `adresse_facturation_rue` | `adresse_facturation_code_postal` | `adresse_facturation_ville` | `adresse_facturation_pays` |
 | Professionnelle | `adresse_professionnelle_rue` | `adresse_professionnelle_code_postal` | `adresse_professionnelle_ville` | `adresse_professionnelle_pays` |
 
-La table ci-dessous intègre aussi les propositions des deux groupes en séance 3. Les commentaires SQL indiquent leur origine et les conventions retenues. [Relevé du groupe de jour](session_03.md#relevé-du-groupe-de-jour) · [Tableau à 23 champs](session_03.md#tableau--personne--construit-en-classe)
+La table ci-dessous intègre aussi les propositions des deux classes en séance 3. Les commentaires SQL indiquent leur origine et les conventions retenues. [Relevé de la classe de jour](session_03.md#relevé-du-groupe-de-jour) · [Relevé de la classe du soir](session_03.md#tableau--personne--construit-en-classe)
 
 ```sql
 -- Une ligne regroupe les renseignements sur une personne dans les huit exercices.

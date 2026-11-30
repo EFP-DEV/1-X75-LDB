@@ -96,7 +96,78 @@ Pendant la correction, proposez votre réponse ou votre question. Pour les autre
 6. Échangez vos schémas. Pour chacun des huit exercices, choisissez une demande de l’énoncé et montrez où trouver les informations nécessaires dans le schéma commun. Notez les demandes qui restent sans réponse.
 7. Remettez votre schéma annoté avant la pause. Justifiez un regroupement et une décision de garder deux tables séparées.
 
-### Tableau « Personne » construit en classe
+## 5. Résultats par classe et mise en pratique SQL
+
+Ouvrez le volet de votre classe pour retrouver le tableau construit en séance et les exercices correspondants. Pendant la pause, l’enseignant prépare un DB Fiddle MySQL 8 en plaçant le script de la classe dans « Schema SQL ». Ouvrez ensuite le lien partagé et écrivez vos requêtes dans « Query SQL ».
+
+<a name="relevé-du-groupe-de-jour"></a>
+
+<details>
+<summary>Classe de jour — 18 champs répartis entre quatre profils</summary>
+
+Les quatre profils proviennent des propositions des binômes. Une case vide indique que le groupe a laissé la décision ouverte.
+
+| Profil | Champ | Type proposé | Taille proposée | Obligatoire | Exemple ou note |
+|---|---|---|---|---|---|
+| acteur | `nom` | string | 150 | oui | Lopez Depp |
+| acteur | `date_naissance` | int | | non | 28 |
+| acteur | `prenom` | string | 150 | oui | |
+| acteur | `taille` | int | | non | |
+| acteur | `nationalite` | string | 50 × N | non | |
+| acteur | `recompenses` | string | 300 | non | |
+| acteur | `cinematographie` | string | 3000 | non | |
+| acteur | `debut_carriere` | int | | non | |
+| auteur | `langue_parlee` | string | 50 × N | non | |
+| auteur | `bibliographie` | string | 3000 | non | |
+| auteur | `pseudonyme` | string | 150 | non | |
+| editeur | `role` | | | | |
+| editeur | `niveau_permission` | | | | |
+| client | `adresse_facturation` | string | 250 | | toute l’adresse dans un champ |
+| client | `methode_paiment` | string | 15 | | |
+| client | `adresse_contact` | string | 350 | | |
+| client | `email` | string | 2048 | | |
+| client | `tel` | string | 30 | | |
+
+Que représente `28` dans `date_naissance` ? Quelle unité donner à `taille` ? Comment retrouver une personne par langue si sa fiche en mentionne plusieurs ? Formulez les questions à poser avant de fixer ces conventions.
+
+Pour la manipulation SQL, nous utilisons une seule table `personne` et des fiches fictives. Nous demandons un nom et un prénom pour chaque fiche. Nous exprimons la taille en centimètres et le début de carrière par une année. Nous utilisons le type `DATE` pour une date de naissance complète et laissons la valeur inconnue lorsque nous ne disposons que de `28`. Nous corrigeons l’orthographe de `methode_paiement`. Les champs du client et de l’éditeur restent facultatifs dans cet exercice. Pour cette première manipulation sur une table, les fiches renseignent au plus une nationalité et une langue. La proposition « 50 × N » sera à reprendre lors du travail sur les relations.
+
+### Mise en pratique SQL du groupe de jour
+
+Le [script de la classe de jour](preparation/session_03_personne_jour.sql) crée la table et y ajoute quatre fiches fictives. Exécutez `SELECT COUNT(*) FROM personne;` et vérifiez que vous obtenez 4. Une ligne représente une personne et une même personne peut avoir des informations relevant de plusieurs profils.
+
+Suivez cet exemple dans l’ordre. La lecture avant la modification permet de vérifier que la condition désigne une seule fiche. La lecture suivante permet de contrôler la valeur modifiée.
+
+```sql
+INSERT INTO personne (nom, prenom) VALUES ('Martin', 'Lou');
+SELECT nom, prenom, pseudonyme FROM personne WHERE nom = 'Martin' AND prenom = 'Lou';
+UPDATE personne SET pseudonyme = 'Lune' WHERE nom = 'Martin' AND prenom = 'Lou';
+SELECT nom, prenom, pseudonyme FROM personne WHERE nom = 'Martin' AND prenom = 'Lou';
+DELETE FROM personne WHERE nom = 'Martin' AND prenom = 'Lou';
+SELECT nom, prenom FROM personne WHERE nom = 'Martin' AND prenom = 'Lou';
+```
+
+La dernière lecture doit renvoyer zéro ligne. Enlevez ensuite cet exemple du bloc « Query SQL ». Pour les dix consignes suivantes, écrivez une requête par consigne dans `session_03.sql`. Gardez les requêtes dans l’ordre dans « Query SQL » pour reprendre les modifications à chaque exécution.
+
+1. Affichez le prénom et le début de carrière de la personne dont le nom est `Lopez Depp`.
+2. Retrouvez le titre dans la bibliographie de la personne qui signe `Silex`.
+3. Affichez le rôle et le niveau de permission de Camille Roy. Dans la requête MySQL, écrivez le nom de colonne `` `role` `` avec les accents graves.
+4. Affichez le prénom et l’adresse de facturation de chaque personne nommée Roy.
+5. Iris Roy change d’adresse de facturation. Enregistrez `18 rue du Canal, 1000 Bruxelles` sur sa fiche.
+6. Reprenez la lecture de l’étape 4 et vérifiez les deux fiches.
+7. Ajoutez une fiche pour Alix Morel, qui signe aussi `Silex`.
+8. Affichez les noms et prénoms de toutes les personnes qui signent `Silex`.
+9. Supprimez uniquement la fiche provisoire d’Alix Morel.
+10. Relancez la recherche de l’étape 8. Expliquez pourquoi le pseudonyme seul aurait été un mauvais critère de suppression.
+
+**Correction en classe.** À l’étape 1, Noa a débuté en 2014. À l’étape 2, la bibliographie indique *Les Rives*. Camille Roy assure la relecture avec le niveau de permission `lecture`. Après l’étape 5, Iris a la nouvelle adresse et l’adresse de facturation de Camille reste inconnue (`NULL`). À l’étape 8, la recherche renvoie Sam Vidal et Alix Morel. À l’étape 10, elle renvoie uniquement Sam Vidal.
+
+</details>
+
+<a name="tableau--personne--construit-en-classe"></a>
+
+<details>
+<summary>Classe du soir — 23 champs dans la table personne</summary>
 
 Les cases vides correspondent aux indications laissées en blanc en classe. La dernière colonne, intitulée ici « Contexte », reprend les mentions « acteur » et « patient ».
 
@@ -126,13 +197,11 @@ Les cases vides correspondent aux indications laissées en blanc en classe. La d
 | `antecedent` | | | | | |
 | `allergies` | | | | | |
 
-## Pause
+### Mise en pratique SQL du groupe du soir
 
-Pendant la pause, l’enseignant ouvre un DB Fiddle vide en MySQL 8 et colle le [script de création et de remplissage de la table de la classe](preparation/session_03_personne_classe.sql) dans « Schema SQL ». Le script crée les 23 colonnes et charge 24 fiches de l’histoire du calcul et de l’informatique. Pour les exercices, `date_de_naissance` contient l’année seule. Les fonctions éditoriales, les droits, les votes et les adresses sont fictifs.
+Le [script de la classe du soir](preparation/session_03_personne_classe.sql) crée les 23 colonnes et charge 24 fiches de l’histoire du calcul et de l’informatique. Pour les exercices, `date_de_naissance` contient l’année seule. Les fonctions éditoriales, les droits, les votes et les adresses sont fictifs.
 
-## 5. Utiliser les données avec SQL
-
-Ouvrez le lien DB Fiddle partagé par l’enseignant. Dans « Query SQL », exécutez `SELECT COUNT(*) FROM personne;` pour vérifier que les 24 fiches sont présentes avant de commencer. Les quatre exemples utilisent les deux colonnes obligatoires du tableau, `nom_prenom` et `fonction_editeur`. Un texte s’écrit entre apostrophes. Chaque requête se termine par un point-virgule.
+Exécutez `SELECT COUNT(*) FROM personne;` pour vérifier que les 24 fiches sont présentes avant de commencer. Les quatre exemples utilisent les deux colonnes obligatoires du tableau, `nom_prenom` et `fonction_editeur`. Un texte s’écrit entre apostrophes. Chaque requête se termine par un point-virgule.
 
 ### Quatre exemples à suivre
 
@@ -190,6 +259,8 @@ Partez des 24 fiches de la table `personne`. Écrivez **une requête par consign
 - **Exercices 1 à 3.** La bibliographie de Mary Allen Wilkes indique `LAP6 Handbook`. Le prix Turing 2008 mène à Barbara Liskov. Pour `Hidden Figures`, vérifiez les deux interprétations dans vos résultats. Taraji P. Henson joue Katherine Johnson et Octavia Spencer joue Dorothy Vaughan.
 - **Exercices 4 à 6.** Alan Turing et Grace Hopper commencent chacun avec 12 votes. Après la mise à jour, Grace Hopper en a 13. Relancez la requête 4 pour vérifier qu’Alan Turing en a toujours 12. Pourquoi la condition `popularite = 12` aurait-elle modifié deux fiches à l’étape 5 ?
 - **Exercices 7 à 10.** La même recherche par film donne d’abord deux fiches, celle d’Alan Turing et celle de Benedict Cumberbatch. Après la suppression, elle renvoie uniquement celle d’Alan Turing. Expliquez pourquoi le titre du film convenait pour la recherche et pourquoi vous avez choisi le nom pour la suppression.
+
+</details>
 
 ## 6. Bilan et questions
 

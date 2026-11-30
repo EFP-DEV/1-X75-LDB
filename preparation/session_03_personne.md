@@ -1,8 +1,8 @@
 # Séance 3 — Exemple de table personne à construire par contextes
 
-[Cours](../session_03.md) · [Table de la classe et 24 fiches pour DB Fiddle](session_03_personne_classe.sql) · [Exemple à 58 champs](session_03_personne.sql) · [Référentiel](../referentiel.md)
+[Cours](../session_03.md) · [SQL de la classe de jour](session_03_personne_jour.sql) · [SQL de la classe du soir](session_03_personne_classe.sql) · [Exemple à 58 champs](session_03_personne.sql) · [Référentiel](../referentiel.md)
 
-Avant la pause, la classe combine les schémas des huit exercices de séance 2 et travaille sur des tables vides. Les exercices du cours utilisent les 23 champs du tableau construit en classe. Le jeu à 58 champs décrit ci-dessous sert de variante et prépare la comparaison des adresses en séance 4.
+Avant la pause, chaque classe a combiné les schémas des huit exercices de séance 2 en travaillant sur des tables vides. Les exercices SQL reprennent les 18 champs proposés en classe de jour ou les 23 champs proposés en classe du soir. Le jeu à 58 champs décrit ci-dessous sert de variante et prépare la comparaison des adresses en séance 4.
 
 **Une table de 58 champs et 24 fiches de précurseurs et pionniers du calcul et de l’informatique, dont dix femmes.** Le parcours va d’Al-Khwarizmi aux ordinateurs, aux langages, aux bases de données, au Web et aux cryptomonnaies. Une même personne revient dans plusieurs contextes. On ajoute les propriétés nécessaires à ces usages sans créer une nouvelle ligne pour chaque activité de la personne.
 
@@ -93,9 +93,14 @@ Une fiche indiquée « présentation commune » reste une personne à présenter
 
 ## Pendant la pause
 
-Le fichier [session_03_personne.sql](session_03_personne.sql) contient la création de la table et les 24 fiches. Choisir MySQL 8 dans l’environnement utilisé et placer le script dans la partie de préparation du schéma et des données. Le lancement reste à effectuer par l’enseignant ; le script n’a pas été exécuté lors de sa rédaction.
+Pour les exercices du cours, ouvrir un DB Fiddle MySQL 8 vide et charger le script de la classe dans « Schema SQL ». Vérifier le nombre de fiches avec `SELECT COUNT(*) FROM personne;`.
 
-Pour les exercices du cours, charger le [script à 23 champs](session_03_personne_classe.sql) dans un DB Fiddle vide. La requête `SELECT COUNT(*) FROM personne;` doit alors renvoyer 24. Les manipulations ci-dessous utilisent la variante à 58 champs, à charger dans un autre DB Fiddle.
+| Classe | Script | Nombre de fiches attendu |
+|---|---|---|
+| Jour | [Table à 18 champs](session_03_personne_jour.sql) | 4 |
+| Soir | [Table à 23 champs](session_03_personne_classe.sql) | 24 |
+
+Les manipulations ci-dessous utilisent la [variante à 58 champs et 24 fiches](session_03_personne.sql), à charger dans un autre DB Fiddle.
 
 ## CRUD sur les mêmes personnes
 
