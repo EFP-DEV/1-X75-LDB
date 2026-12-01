@@ -1,4 +1,4 @@
-CREATE TABLE personne_matricule (
+CREATE TABLE prenom_personne (
     nom_complet VARCHAR(200) NOT NULL,
     date_naissance DATE,
     email VARCHAR(254),

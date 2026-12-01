@@ -1,6 +1,6 @@
--- Séance 4. Remplacez personne_matricule par le nom de votre table personnelle.
+-- Séance 4. Remplacez prenom_personne par le nom de votre table personnelle.
 -- Chargez ce lot une seule fois, dans le carnet vide à sept colonnes.
-INSERT INTO personne_matricule
+INSERT INTO prenom_personne
     (nom_complet, date_naissance, email, telephone, ville, adresse_contact, langue_parlee)
 VALUES
     ('Camille Laurent', '1996-12-01', 'atelier@mail.com', '0000 00 01 01', 'Namur', '8 rue des Ateliers, 5000 Namur', 'français'),

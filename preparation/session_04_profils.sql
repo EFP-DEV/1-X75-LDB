@@ -1,4 +1,4 @@
-CREATE TABLE acteur_matricule (
+CREATE TABLE prenom_acteur (
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
     telephone VARCHAR(40),
@@ -19,7 +19,7 @@ CREATE TABLE acteur_matricule (
     interprete_de_la_personne VARCHAR(150)
 );
 
-CREATE TABLE editeur_matricule (
+CREATE TABLE prenom_editeur (
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
     telephone VARCHAR(40),

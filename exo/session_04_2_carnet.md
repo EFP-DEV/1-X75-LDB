@@ -6,28 +6,28 @@ Vous tenez le carnet de contacts d’une association culturelle. Chaque ligne co
 
 ### Saisir, modifier et supprimer deux fiches provisoires
 
-Ouvrez la base de la classe et choisissez l’onglet **SQL**. Tout le monde utilise le même compte. Choisissez un nom de table libre qui contient votre matricule, par exemple `personne_12345`. Dans toutes les requêtes, remplacez `personne_matricule` par ce nom. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
+Ouvrez la base de la classe et choisissez l’onglet **SQL**. Tout le monde utilise le même compte. Utilisez votre prénom en minuscules et sans accents comme préfixe. Par exemple, Léa remplace `prenom_personne` par `lea_personne` dans toutes les requêtes. Vérifiez que le nom est libre avant de créer la table. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
 
 [Créer la table du carnet (.sql)](../preparation/session_04_carnet.sql)
 
 L’accueil vous donne deux fiches provisoires. Exécutez cet `INSERT` pour saisir la première.
 
 ```sql
-INSERT INTO personne_matricule (nom_complet, email, telephone, ville)
+INSERT INTO prenom_personne (nom_complet, email, telephone, ville)
 VALUES ('Alice Martin', 'alice@mail.com', '0000 00 00 01', 'Namur');
 ```
 
-1. Saisissez la fiche de **Sami Diallo** sur le même modèle. Il habite à Liège, son e-mail est `sami@mail.com` et son téléphone est le `0000 00 00 02`. Affichez vos deux fiches avec `SELECT * FROM personne_matricule;`.
+1. Saisissez la fiche de **Sami Diallo** sur le même modèle. Il habite à Liège, son e-mail est `sami@mail.com` et son téléphone est le `0000 00 00 02`. Affichez vos deux fiches avec `SELECT * FROM prenom_personne;`.
 2. Alice rappelle pour donner son nouveau numéro, le `0000 00 00 03`. Écrivez un `UPDATE` en ciblant sa fiche avec `WHERE nom_complet = 'Alice Martin'`. Relancez le même `SELECT` et lisez les deux numéros.
 3. Les deux fiches provisoires peuvent être retirées. Supprimez celle d’Alice, puis celle de Sami, avec un `DELETE` ciblé pour chacune. Relancez le `SELECT` pour vérifier que votre carnet est vide.
 
 ### Charger les 23 fiches de l’association
 
-Ouvrez le fichier des 23 fiches. Copiez son `INSERT` dans l’onglet SQL, remplacez `personne_matricule` par le nom de votre table et exécutez l’insertion une seule fois. [Lot des 23 membres](../preparation/session_04_23_fiches.sql)
+Ouvrez le fichier des 23 fiches. Copiez son `INSERT` dans l’onglet SQL, remplacez `prenom_personne` par le nom de votre table et exécutez l’insertion une seule fois. [Lot des 23 membres](../preparation/session_04_23_fiches.sql)
 
 ```sql
 SELECT COUNT(*) AS nombre_de_membres
-FROM personne_matricule;
+FROM prenom_personne;
 ```
 
 Avant de commencer les recherches, vérifiez que la colonne `nombre_de_membres` du résultat contient **23**.
@@ -42,14 +42,14 @@ Exécutez chaque recherche séparément. Pour chacune, relevez les colonnes affi
 
 ```sql
 SELECT *
-FROM personne_matricule;
+FROM prenom_personne;
 ```
 
 **2. Annuaire téléphonique**
 
 ```sql
 SELECT nom_complet, ville, telephone
-FROM personne_matricule;
+FROM prenom_personne;
 ```
 
 **3. Recherche par e-mail**
@@ -58,7 +58,7 @@ L’accueil a reçu un message de `lina@mail.com`. Quelles coordonnées retrouve
 
 ```sql
 SELECT nom_complet, ville, telephone
-FROM personne_matricule
+FROM prenom_personne
 WHERE email = 'lina@mail.com';
 ```
 
@@ -66,7 +66,7 @@ WHERE email = 'lina@mail.com';
 
 ```sql
 SELECT nom_complet, telephone
-FROM personne_matricule
+FROM prenom_personne
 WHERE ville = 'Liège';
 ```
 
@@ -74,7 +74,7 @@ WHERE ville = 'Liège';
 
 ```sql
 SELECT nom_complet, telephone
-FROM personne_matricule
+FROM prenom_personne
 WHERE ville = 'Liège' AND langue_parlee = 'français';
 ```
 

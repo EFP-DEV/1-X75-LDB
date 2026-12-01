@@ -5,7 +5,7 @@
 - Dans le fichier `session_04.sql`, conservez vos requêtes dans l’ordre.
 - Dans l’onglet **SQL** de phpMyAdmin, exécutez seulement la requête en cours. La base conserve les modifications d’une exécution à l’autre.
 
-Ouvrez la base de la classe. Dans chaque requête, remplacez `matricule` par votre matricule. Par exemple, avec le matricule `12345`, la première table s’appelle `personne_complete_12345`. Créez votre table avec le code ci-dessous. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
+Ouvrez la base de la classe. Dans chaque nom de table, remplacez le préfixe `prenom_` par votre prénom en minuscules et sans accents, suivi de `_`. Par exemple, Léa crée la table `lea_personne_complete`. Créez votre table avec le code ci-dessous. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
 
 [Créer la table de 68 colonnes (.sql)](../preparation/session_04_personne_complete.sql)
 
@@ -23,11 +23,11 @@ Repérez les quatre colonnes à remplir et notez les intitulés que vous avez d�
 <summary>Comparer avec vos requêtes après votre essai</summary>
 
 ```sql
-INSERT INTO personne_complete_matricule (nom_complet, titre_film, telephone, email)
+INSERT INTO prenom_personne_complete (nom_complet, titre_film, telephone, email)
 VALUES ('Camille Martin', 'Le Passage', '0000 00 00 42', 'camille@mail.com');
 
 SELECT telephone
-FROM personne_complete_matricule
+FROM prenom_personne_complete
 WHERE nom_complet = 'Camille Martin';
 ```
 
@@ -43,19 +43,19 @@ Vous avez rempli **4 champs sur 68 (5,9 %)**. Les 64 autres sont vides sur cette
 
 Camille joue **Inès** dans *Le Passage*. Elle travaille aussi comme éditrice pour une revue de cinéma, où elle assure la **relecture** de l’article « Filmer de nuit ». Elle donne le même téléphone et le même e-mail à l’équipe du film et à la rédaction.
 
-Créez les deux tables ci-dessous en remplaçant `matricule` par votre matricule. Repérez les quatre colonnes communes aux deux tables. Dans quelle colonne inscrirez-vous « Inès » ? Et « relecture » ?
+Créez les deux tables ci-dessous avec le même préfixe (par exemple, `lea_acteur` et `lea_editeur`). Repérez les quatre colonnes communes aux deux tables. Dans quelle colonne inscrirez-vous « Inès » ? Et « relecture » ?
 
 [Créer les tables acteur et éditeur (.sql)](../preparation/session_04_profils.sql)
 
 Exécutez ces deux `INSERT` sur vos tables et conservez-les dans `session_04.sql`. Quelles sont les quatre valeurs que vous avez saisies deux fois ?
 
 ```sql
-INSERT INTO acteur_matricule
+INSERT INTO prenom_acteur
     (nom, prenom, telephone, email, titre_film, role_interprete_dans_le_film)
 VALUES
     ('Martin', 'Camille', '0000 00 00 42', 'camille@mail.com', 'Le Passage', 'Inès');
 
-INSERT INTO editeur_matricule
+INSERT INTO prenom_editeur
     (nom, prenom, telephone, email, fonction_editeur, titre_article, role_editorial_sur_l_article)
 VALUES
     ('Martin', 'Camille', '0000 00 00 42', 'camille@mail.com', 'Éditrice', 'Filmer de nuit', 'relecture');
@@ -65,11 +65,11 @@ Vérifiez les deux fiches. Quel personnage l’équipe du film retrouve-t-elle p
 
 ```sql
 SELECT titre_film, role_interprete_dans_le_film
-FROM acteur_matricule
+FROM prenom_acteur
 WHERE nom = 'Martin' AND prenom = 'Camille';
 
 SELECT titre_article, role_editorial_sur_l_article
-FROM editeur_matricule
+FROM prenom_editeur
 WHERE nom = 'Martin' AND prenom = 'Camille';
 ```
 
@@ -82,7 +82,7 @@ Camille communique sa nouvelle adresse, `camille.martin@mail.com`, pour ses deux
 1. Exécutez la mise à jour faite par la rédaction.
 
    ```sql
-   UPDATE editeur_matricule
+   UPDATE prenom_editeur
    SET email = 'camille.martin@mail.com'
    WHERE nom = 'Martin' AND prenom = 'Camille';
    ```
@@ -91,8 +91,8 @@ Camille communique sa nouvelle adresse, `camille.martin@mail.com`, pour ses deux
 3. Exécutez les deux recherches l’une après l’autre. Comparez chaque adresse affichée avec votre prévision.
 
    ```sql
-   SELECT email FROM editeur_matricule WHERE nom = 'Martin' AND prenom = 'Camille';
-   SELECT email FROM acteur_matricule WHERE nom = 'Martin' AND prenom = 'Camille';
+   SELECT email FROM prenom_editeur WHERE nom = 'Martin' AND prenom = 'Camille';
+   SELECT email FROM prenom_acteur WHERE nom = 'Martin' AND prenom = 'Camille';
    ```
 
 4. Quelle équipe écrirait encore à l’ancienne adresse ? Écrivez et exécutez la requête `UPDATE` qui corrige sa fiche. Relancez les deux `SELECT` et vérifiez que chacun renvoie la nouvelle adresse.

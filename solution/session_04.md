@@ -20,7 +20,7 @@ Après les deux `INSERT`, on doit voir Alice Martin à Namur et Sami Diallo à L
 
 ```sql
 SELECT nom_complet, date_naissance
-FROM personne_matricule
+FROM prenom_personne
 WHERE date_naissance LIKE '%-11-25';
 ```
 
@@ -30,7 +30,7 @@ Le 25 novembre, la liste comprend Maël Dubois (25/11/1994) et Sarah Leroy (25/1
 
 ```sql
 SELECT nom_complet, adresse_contact
-FROM personne_matricule
+FROM prenom_personne
 WHERE ville = 'Liège';
 ```
 
@@ -45,19 +45,19 @@ WHERE ville = 'Liège';
 Une traduction possible des quatre premiers messages utilise les noms signés. Chacune de ces conditions désigne une seule fiche dans le lot.
 
 ```sql
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET telephone = '0000 00 02 11'
 WHERE nom_complet = 'Jules Adam';
 
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET langue_parlee = 'néerlandais'
 WHERE nom_complet = 'Mila Denis';
 
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET adresse_contact = '11 rue du Marché, 5000 Namur'
 WHERE nom_complet = 'Yara Fontaine';
 
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET date_naissance = '1998-09-15'
 WHERE nom_complet = 'Nina Lemaire';
 ```
@@ -65,12 +65,12 @@ WHERE nom_complet = 'Nina Lemaire';
 **5. Le téléphone de Camille Laurent.** Le carnet contient deux fiches au nom de Camille Laurent. L’adresse d’expédition du message permet de retrouver la personne qui a écrit.
 
 ```sql
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET telephone = '0000 00 02 14'
 WHERE nom_complet = 'Camille Laurent' AND email = 'camille.liege@mail.com';
 
 SELECT nom_complet, ville, email, telephone
-FROM personne_matricule
+FROM prenom_personne
 WHERE nom_complet = 'Camille Laurent';
 ```
 
@@ -79,7 +79,7 @@ Sur la fiche de Liège, le téléphone passe du `0000 00 01 02` au `0000 00 02 1
 **6. Le déménagement d’Inès Moreau.** Sur son ancienne fiche, Inès habite à Namur et reçoit son courrier au 9 rue Haute, 5000 Namur. Son message indique son nouveau domicile et demande d’y recevoir les invitations.
 
 ```sql
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET ville = 'Liège',
     adresse_contact = '18 rue du Parc, 4000 Liège'
 WHERE nom_complet = 'Inès Moreau';
@@ -98,7 +98,7 @@ Demander à l’élève de montrer le champ qui fait entrer Inès dans la liste 
 **7. L’adresse de Lila Bernard.** Le message vient de `lila@mail.com`. Lila demande que la correspondance soit envoyée à `lina@mail.com`.
 
 ```sql
-UPDATE personne_matricule
+UPDATE prenom_personne
 SET email = 'lina@mail.com'
 WHERE nom_complet = 'Lila Bernard' AND email = 'lila@mail.com';
 ```

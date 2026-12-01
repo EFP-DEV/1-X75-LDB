@@ -1,4 +1,4 @@
-CREATE TABLE personne_complete_matricule (
+CREATE TABLE prenom_personne_complete (
     -- Identité
     nom VARCHAR(100),
     prenom VARCHAR(100),
