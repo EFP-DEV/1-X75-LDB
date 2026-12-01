@@ -172,34 +172,7 @@ Pour les exemples suivants, nous utiliserons un modèle simplifié de gestion de
 
 Définition des tables:
 
-```sql
--- Structure des tables
-CREATE TABLE client (
-    id INT PRIMARY KEY,
-    nom VARCHAR(100),
-    email VARCHAR(100)
-);
-
-CREATE TABLE commande (
-    id INT PRIMARY KEY,
-    client_id INT,
-    date_commande DATE,
-    montant DECIMAL(10,2),
-    FOREIGN KEY (client_id) REFERENCES client(id)
-);
-
--- Données exemple
-INSERT INTO client VALUES 
-    (1, 'Dupont', 'dupont@email.com'),
-    (2, 'Martin', 'martin@email.com'),
-    (3, 'Durand', 'durand@email.com');
-
-INSERT INTO commande VALUES 
-    (101, 1, '2023-01-15', 150.50),
-    (102, 1, '2023-02-20', 75.25),
-    (103, 2, '2023-01-25', 220.00),
-    (104, NULL, '2023-03-10', 45.99);  -- Commande sans client (orpheline)
-```
+[Tables client et commande avec leurs données (.sql)](clients_commandes.sql)
 
 ### INNER JOIN
 
@@ -317,22 +290,7 @@ NULL    | 104         | 2023-03-10    | 45.99
 
 Le SELF JOIN permet de joindre une table avec elle-même:
 
-```sql
--- Structure de la table
-CREATE TABLE employe_hierarchie (
-    id INT PRIMARY KEY,
-    nom VARCHAR(100),
-    manager_id INT,              -- Référence à un autre employé
-    FOREIGN KEY (manager_id) REFERENCES employe_hierarchie(id)
-);
-
--- Données exemple
-INSERT INTO employe_hierarchie VALUES 
-    (1, 'Jean Dupont', NULL),    -- CEO (sans manager)
-    (2, 'Marie Martin', 1),      -- Rapporte au CEO
-    (3, 'Pierre Dubois', 1),     -- Rapporte au CEO
-    (4, 'Sophie Laurent', 2);    -- Rapporte à Marie
-```
+[Table des employés et de leurs responsables avec ses données (.sql)](employe_hierarchie.sql)
 
 Requête pour obtenir chaque employé avec son manager:
 

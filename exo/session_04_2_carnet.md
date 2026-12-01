@@ -8,17 +8,7 @@ Vous tenez le carnet de contacts d’une association culturelle. Chaque ligne co
 
 Ouvrez la base de la classe et choisissez l’onglet **SQL**. Tout le monde utilise le même compte. Choisissez un nom de table libre qui contient votre matricule, par exemple `personne_12345`. Dans toutes les requêtes, remplacez `personne_matricule` par ce nom. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
 
-```sql
-CREATE TABLE personne_matricule (
-    nom_complet VARCHAR(200) NOT NULL,
-    date_naissance DATE,
-    email VARCHAR(254),
-    telephone VARCHAR(40),
-    ville VARCHAR(100),
-    adresse_contact VARCHAR(350),
-    langue_parlee VARCHAR(60)
-);
-```
+[Créer la table du carnet (.sql)](../preparation/session_04_carnet.sql)
 
 L’accueil vous donne deux fiches provisoires. Exécutez cet `INSERT` pour saisir la première.
 
