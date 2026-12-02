@@ -16,15 +16,15 @@ Après les deux `INSERT`, on doit voir Alice Martin à Namur et Sami Diallo à L
 
 ## Demandes de l’accueil
 
-**Anniversaires du jour.** Pour la séance du 25 novembre, recherchez les dates qui se terminent par `-11-25`. Pour celle du 1er décembre, utilisez le motif `'%-12-01'`.
+**Recherche par date de naissance.**
 
 ```sql
 SELECT nom_complet, date_naissance
 FROM prenom_personne
-WHERE date_naissance LIKE '%-11-25';
+WHERE date_naissance = '1994-11-25';
 ```
 
-Le 25 novembre, la liste comprend Maël Dubois (25/11/1994) et Sarah Leroy (25/11/1990). Le 1er décembre, elle comprend Camille Laurent (01/12/1996) et Lila Bernard (01/12/2001). Un autre jour, une liste vide peut être la bonne réponse.
+La requête renvoie une fiche, celle de Maël Dubois, né le 25 novembre 1994.
 
 **Étiquettes pour la Fête de la musique.** L’invitation concerne les membres domiciliés à Liège. L’adresse imprimée vient de leur fiche.
 

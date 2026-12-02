@@ -85,7 +85,7 @@ WHERE ville = 'Liège' AND langue_parlee = 'français';
 
 Écrivez vous-même les deux `SELECT` et gardez leurs résultats.
 
-1. **Anniversaires du jour.** « À qui souhaitons-nous un bon anniversaire aujourd’hui ? J’ai besoin du nom et de la date de naissance. » Les dates s’affichent au format `AAAA-MM-JJ`. Utilisez `LIKE` avec un motif qui se termine par le mois et le jour de la séance. Le caractère `%` représente l’année dans ce motif.
+1. **Recherche par date de naissance.** « Qui est né le 25 novembre 1994 ? J’ai besoin du nom et de la date de naissance. » Utilisez `=` pour comparer la date de naissance à la date demandée, écrite au format `AAAA-MM-JJ`.
 2. **Étiquettes de Liège.** « Pour la Fête de la musique, nous invitons par courrier tous les membres qui habitent à Liège. Peux-tu préparer les étiquettes pour les enveloppes ? Il me faut le nom et l’adresse postale de chaque destinataire. »
 
 Les trois recherches **Annuaire téléphonique**, **Étiquettes de Liège** et **Recherche par e-mail** serviront à la relève. Avant de traiter les messages, vérifiez que vous avez conservé deux éléments pour chacune.
