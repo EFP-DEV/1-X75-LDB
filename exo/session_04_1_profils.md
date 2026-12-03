@@ -7,7 +7,7 @@
 
 Ouvrez la base de la classe. Dans chaque nom de table, remplacez le préfixe `prenom_` par votre prénom en minuscules et sans accents, suivi de `_`. Par exemple, Léa crée la table `lea_personne_complete`. Créez votre table avec le code ci-dessous. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
 
-[Créer la table de 68 colonnes (.sql)](../preparation/session_04_personne_complete.sql)
+[Créer la table de 68 colonnes (.sql)](session_04_personne_complete.sql)
 
 ### Retrouver le téléphone de Camille
 
@@ -45,7 +45,7 @@ Camille joue **Inès** dans *Le Passage*. Elle travaille aussi comme éditrice p
 
 Créez les deux tables ci-dessous avec le même préfixe (par exemple, `lea_acteur` et `lea_editeur`). Repérez les quatre colonnes communes aux deux tables. Dans quelle colonne inscrirez-vous « Inès » ? Et « relecture » ?
 
-[Créer les tables acteur et éditeur (.sql)](../preparation/session_04_profils.sql)
+[Créer les tables acteur et éditeur (.sql)](session_04_profils.sql)
 
 Exécutez ces deux `INSERT` sur vos tables et conservez-les dans `session_04.sql`. Quelles sont les quatre valeurs que vous avez saisies deux fois ?
 

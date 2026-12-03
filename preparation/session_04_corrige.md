@@ -1,6 +1,6 @@
 # Séance 4 — Corrigé de la permanence dans phpMyAdmin
 
-Pendant la mise en commun, partir des listes que les élèves ont réellement obtenues. Les résultats ci-dessous supposent un seul chargement du lot dans le carnet vide de l’élève. [Fiche 2 — Préparer le carnet](../exo/session_04_2_carnet.md) · [Fiche 3 — Assurer la permanence](../exo/session_04_3_permanence.md) · [Lot de départ](../preparation/session_04_23_fiches.sql)
+Pendant la mise en commun, partir des listes que les élèves ont réellement obtenues. Les résultats ci-dessous supposent un seul chargement du lot dans le carnet vide de l’élève. [Fiche 2 — Préparer le carnet](../exo/session_04_2_carnet.md) · [Fiche 3 — Assurer la permanence](../exo/session_04_3_permanence.md) · [Lot de départ](../exo/session_04_23_fiches.sql)
 
 ## Saisie et premières lectures
 

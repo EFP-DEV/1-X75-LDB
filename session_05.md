@@ -5,32 +5,42 @@
 - [Désigner un enregistrement](#désigner-un-enregistrement)
   1. [Distinguer les lignes d’une table](#1-distinguer-les-lignes-dune-table)
   2. [Choisir le type du champ](#2-choisir-le-type-du-champ)
-  3. [Numéroter les enregistrements à l’insertion](#3-numéroter-les-enregistrements-à-linsertion)
-  4. [Nommer le champ et déclarer son rôle](#4-nommer-le-champ-et-déclarer-son-rôle)
+  3. [Déclarer la clé primaire](#3-déclarer-la-clé-primaire)
+  4. [Numéroter les enregistrements à l’insertion](#4-numéroter-les-enregistrements-à-linsertion)
+  5. [Atelier dans phpMyAdmin — Numéroter le carnet et reprendre les mises à jour](exo/session_05_carnet.md)
 - [Les points de contact](#les-points-de-contact)
   1. [Retrouver le client](#1-retrouver-le-client)
   2. [Placer la référence](#2-placer-la-référence)
-- [Atelier dans phpMyAdmin — Numéroter le carnet et reprendre les mises à jour](exo/session_05_carnet.md)
+  3. [Vérifier le client d’une adresse](#3-vérifier-le-client-dune-adresse)
+  4. [Afficher l’adresse et son destinataire](#4-afficher-ladresse-et-son-destinataire)
 
 ## Désigner un enregistrement
 
+### 1. Distinguer les lignes d’une table
+
 Camille Laurent a communiqué son nouveau numéro de téléphone. Dans `prenom_personne`, notre `UPDATE` avec la condition `WHERE nom_complet = 'Camille Laurent'` a remplacé le numéro sur deux fiches. Camille de Liège avait écrit. Camille de Namur s’est retrouvée avec le numéro de quelqu’un d’autre.
 
-L’adresse e-mail de l’expéditrice permettait de distinguer les deux Camille. Pouvait-on alors se servir de l’e-mail pour identifier chaque membre ? Dans le dernier message de la permanence, Lila Bernard demandait à recevoir son courrier à l’adresse de Lina Vermeulen. Après cette mise à jour, la condition `WHERE email = 'lina@mail.com'` retrouve les deux membres. [Séance 4 — Préparer la relève](exo/session_04_3_permanence.md#préparer-la-relève)
+Reprenez le message nº 5 de la permanence. **Quelle information permettait de distinguer les deux Camille avant de modifier le téléphone ?** [Séance 4 — Traiter les sept messages](exo/session_04_3_permanence.md#traiter-les-sept-messages)
+
+L’adresse e-mail de l’expéditrice permettait de distinguer les deux Camille. Pouvait-on alors se servir de l’e-mail pour identifier chaque membre ? Dans le dernier message de la permanence, Lila Bernard demandait à recevoir son courrier à l’adresse de Lina Vermeulen. Après cette mise à jour, la condition `WHERE email = 'lina@mail.com'` retrouve les deux membres.
 
 Un numéro de téléphone peut aussi être réattribué. Le problème se pose même avec un numéro conçu pour identifier quelque chose. Si une bibliothèque possède deux exemplaires de la même édition d’un livre, les deux portent le même ISBN. Lequel des deux exemplaires a-t-on prêté ? [Agence internationale de l’ISBN](https://www.isbn-international.org/content/what-isbn)
 
-### 1. Distinguer les lignes d’une table
-
-Que l’on enregistre des personnes, des livres ou des commandes, on veut pouvoir désigner une ligne précise ou plusieurs lignes que l’on a choisies. Comment retrouver chacune d’elles, même si les données qu’elle contient changent ? On pourrait lui attribuer une valeur de notre choix et la conserver avec elle.
-
-**Où conserve-t-on une valeur dans une ligne de la table ?**
-
-Le nom est dans un champ, le téléphone dans un autre. Pour conserver cette nouvelle valeur, il nous faut donc un champ. Nous savons déjà décrire un champ par son nom, son type et son caractère obligatoire.
-
-Pourrait-on le laisser vide ? La ligne qui en serait dépourvue serait justement celle qu’on ne pourrait pas désigner par ce moyen. Il faut donc une valeur pour **chaque ligne**. Et si deux lignes reçoivent la même valeur ? On retrouve le problème des deux Camille. La valeur doit être **unique dans la table**. C’est ce qu’on attend de notre identifiant interne.
+Dans le carnet, nous voulons pouvoir retrouver **chaque fiche** même si le membre change de nom, de téléphone ou d’adresse e-mail. Ajoutons un champ pour y conserver une valeur propre à chaque fiche, son **identifiant interne**.
 
 ### 2. Choisir le type du champ
+
+**Que pourrait-on mettre dans ce champ pour distinguer chaque fiche ?**
+
+Proposez une valeur pour Camille de Liège et une autre pour Camille de Namur. Comparez vos propositions en classe. Si Camille de Liège déménage à Namur, comment votre solution permet-elle de retrouver sa fiche ?
+
+<details>
+<summary>Après les propositions de la classe</summary>
+
+On pourrait attribuer `A` à la première fiche et `B` à la deuxième, ou encore `1` et `2`. Dans les deux cas, chaque Camille garde sa valeur quand elle déménage. Pour le carnet, choisissons de numéroter les fiches à partir de `1`. Le type MySQL `INT UNSIGNED` convient à ce choix. Il permet de stocker des nombres entiers positifs ou nuls.
+
+<details>
+<summary>Si la question se pose en classe — combien de fiches peut-on numéroter sur 32 ou 64 bits ?</summary>
 
 Quelle est la plus petite unité d’information que nous connaissons ? Un **bit**. Avec ses deux valeurs, on peut déjà distinguer deux enregistrements. Le premier reçoit `0`, le deuxième `1`. Que reste-t-il pour le troisième ?
 
@@ -44,40 +54,63 @@ Avec un **entier**, on peut attribuer `1` au premier enregistrement, `2` au deux
 
 Quatre milliards de numéros, est-ce assez pour Amazon, Temu ou AliExpress ? Cela dépend de ce que représente une ligne. Pour la seule année 2025, les vendeurs indépendants établis aux États-Unis ont vendu plus de 4,6 milliards d’articles sur Amazon. Si on créait une ligne par unité vendue dans une même table, on dépasserait déjà la capacité d’un `INT UNSIGNED`. Dans un catalogue, mille exemplaires vendus peuvent correspondre à une seule référence. [Rapport 2025 d’Amazon sur les vendeurs indépendants](https://cdn-sellingpartners.aboutamazon.com/b2/13/5095e06e4689acedd33672e047d9/small-business-empowerment-report-2025.pdf#page=3)
 
-Une chaîne de caractères conviendrait-elle ? On pourrait appeler deux enregistrements `A` et `B`. Que pourrait-on désigner de plus qu’avec `1` et `2` ? Pour notre usage, un entier suffit.
 
-**Donner un numéro à chaque fiche.** Voici un premier essai de numérotation.
+Ces mêmes 64 bits peuvent servir à représenter l’une ou l’autre des valeurs suivantes.
 
-| Numéro proposé | Nom | Ville |
-|---|---|---|
+- Une chaîne de huit caractères, comme `DATABASE`, si chaque caractère est codé sur un octet.
+- Un entier non signé compris entre 0 et 18 446 744 073 709 551 615. Chaque bit peut prendre deux valeurs, donc 64 bits permettent de représenter 2⁶⁴ entiers différents.
+
+Imaginons que l’on attribue chaque seconde un milliard de nouveaux identifiants dans le catalogue. À ce rythme, il faudrait environ 585 ans pour utiliser tous les identifiants positifs d’une colonne de type `BIGINT UNSIGNED`. Chaque identifiant n’occuperait que huit octets.
+
+</details>
+
+</details>
+
+#### Exemple
+
+**Numéroter les fiches.** Voici un premier essai sur papier, avec trois fiches du carnet.
+
+| `numero` | `nom_complet` | `ville` |
+|---:|---|---|
 | 12 | Camille Laurent | Liège |
 | 12 | Camille Laurent | Namur |
 | *(vide)* | Noé Simon | Namur |
 
-Gardez le `12` de Camille de Liège. Corrigez les deux autres cases pour que chaque fiche ait son propre numéro. Quel numéro donneriez-vous maintenant pour faire modifier uniquement le téléphone de Camille de Namur ?
+Gardez le `12` de Camille de Liège. Corrigez les deux autres cases, puis écrivez la condition `WHERE` qui permet de modifier uniquement son téléphone. Quelles règles auraient empêché le doublon et la case vide ?
 
 <details>
-<summary>Vérifier la numérotation</summary>
+<summary>Vérifier la correction</summary>
 
-Une solution est de donner `19` à Camille de Namur et `20` à Noé. Dans ce cas, « corriger le téléphone de la fiche 19 » désigne uniquement Camille de Namur. D’autres numéros conviennent si chaque fiche en a un et qu’il apparaît une seule fois.
+On peut donner `19` à Camille de Namur et `20` à Noé. D’autres numéros conviennent si chaque fiche en a un et qu’il apparaît une seule fois. Avant la correction, `WHERE numero = 12` sélectionnait les deux Camille. Après la correction, seule la fiche de Liège porte le numéro `12`.
 
 </details>
 
-### 3. Numéroter les enregistrements à l’insertion
+### 3. Déclarer la clé primaire
 
-Le premier enregistrement reçoit `1`, le deuxième `2`. Comment obtenir `3` à partir de ce qui se trouve déjà dans la table ? On lit le plus grand numéro avec `MAX`, on ajoute 1 et on insère la ligne avec ce numéro. Si les enregistrements sont ajoutés l’un après l’autre, la règle paraît suffisante.
+Chaque fiche doit porter un numéro et ce numéro doit être unique dans la table. En choisissant le champ `numero` comme **clé primaire**, on demande à MySQL de faire respecter ces deux règles. Dans la définition de la table, on écrit `PRIMARY KEY (numero)`. Si une fiche porte déjà le numéro `12`, que se passe-t-il quand une autre inscription propose aussi `12` ? [Clé primaire dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table.html)
 
-**Deux inscriptions à l’accueil.** Deux personnes, A et B, ajoutent chacune une fiche. Au départ, le plus grand numéro enregistré est `23`. Quel numéro B choisit-elle dans chacun des deux cas ?
+**Quel nom donneriez-vous à ce champ dans votre table ?** Comment adapteriez-vous la déclaration ?
 
-| Ordre des opérations | Numéro choisi par A | Numéro choisi par B |
-|---|---:|---:|
-| A enregistre sa nouvelle fiche. Ensuite, B consulte la table. | 24 | … |
-| A choisit son numéro. B consulte la table. A enregistre ensuite sa fiche. | 24 | … |
+<details>
+<summary>Comparer les déclarations</summary>
+
+MySQL refuse le doublon. Si vous appelez le champ `numero_interne`, vous écrivez `PRIMARY KEY (numero_interne)`. Pour le carnet, nous choisissons `id` et nous déclarons `PRIMARY KEY (id)`.
+
+Dans notre exemple sur papier, `WHERE id = 12` désigne la fiche de Camille de Liège, même si son téléphone change. Avec la numérotation proposée, `WHERE id IN (12, 19)` sélectionne les deux Camille.
+
+</details>
+
+### 4. Numéroter les enregistrements à l’insertion
+
+**Deux inscriptions à l’accueil.** À 9 h 01, le plus grand numéro du carnet est `23`. Deux inscriptions commencent à deux guichets. À chaque guichet, on lit le plus grand numéro enregistré avec `MAX` et on ajoute 1.
+
+1. Les deux guichets consultent le carnet avant qu’une des deux fiches soit enregistrée. Quel numéro chacun choisit-il ? Avec la clé primaire, MySQL pourra-t-il enregistrer les deux fiches avec ce numéro ?
+2. Le premier guichet enregistre sa fiche. Le second consulte ensuite le carnet. Quel numéro choisit-il ?
 
 <details>
 <summary>Comparer les deux résultats</summary>
 
-Dans le premier cas, B voit la fiche `24` et choisit `25`. Dans le second, le plus grand numéro visible est encore `23`. B choisit donc `24`, tout comme A. Le résultat dépend de l’ordre des lectures et des insertions. C’est une **condition de concurrence** (*race condition*).
+Dans le premier cas, les deux guichets lisent `23` et choisissent `24`. La première fiche enregistrée reçoit ce numéro. MySQL refuse la seconde insertion, car elle ferait apparaître `24` deux fois dans la clé primaire. Dans le second cas, le premier guichet enregistre la fiche `24`. Le second voit alors `24` et choisit `25`. Le résultat dépend de l’ordre des lectures et des insertions. C’est une **condition de concurrence** (*race condition*).
 
 </details>
 
@@ -85,37 +118,15 @@ Même avec une seule insertion à la fois, il reste des cas à traiter. Dans une
 
 MySQL peut se charger de la numérotation. **`AUTO_INCREMENT` est un attribut du champ entier.** Lors d’un `INSERT`, on fournit les données du nouvel enregistrement et on omet ce champ. MySQL attribue le numéro et coordonne les insertions simultanées. Une suppression ou une insertion annulée peut laisser un numéro inutilisé. Les lignes `1`, `2` et `5` restent parfaitement identifiables. [Numérotation automatique dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/example-auto-increment.html) · [Attribution des numéros par InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html)
 
-### 4. Nommer le champ et déclarer son rôle
+### 5. Numéroter le carnet et reprendre les mises à jour
 
-Notre champ contient maintenant un entier. Chaque nouvel enregistrement reçoit sa valeur. **Quel nom donneriez-vous à ce champ ?**
-
-<details>
-<summary>Après les propositions de la classe</summary>
-
-`id`, `identifiant`, `numero_interne`… Plusieurs noms conviennent. Imaginons qu’une autre personne reprenne notre table et y trouve plusieurs champs entiers. Comment lui indiquer lequel identifie l’enregistrement ? Comment l’indiquer aussi à MySQL, quel que soit le nom que nous avons choisi ?
-
-C’est le rôle de la **clé primaire**. Si nous appelons le champ `id`, nous le déclarons dans la définition de la table par `PRIMARY KEY (id)`. Avec le nom `numero_interne`, la déclaration devient `PRIMARY KEY (numero_interne)`.
-
-Que se passe-t-il si la ligne `12` existe et qu’on essaie d’insérer une autre ligne avec le numéro `12` ? MySQL refuse l’insertion. `AUTO_INCREMENT` s’occupe de l’attribution des numéros. La clé primaire impose une valeur à chaque ligne et garantit son unicité dans cette table. Deux lignes peuvent avoir les mêmes valeurs dans tous leurs autres champs et rester deux enregistrements distincts. [Clé primaire dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table.html)
-
-Revenons à notre `UPDATE`. Si la fiche de Camille de Liège porte le numéro `12`, la condition `WHERE id = 12` limite la correction du téléphone à sa fiche. Pour modifier ensemble les fiches `12` et `19`, la condition `WHERE id IN (12, 19)` sélectionne précisément ces deux enregistrements. On conserve le numéro d’une fiche quand son nom ou son téléphone change. La même valeur continue ainsi de désigner la même ligne.
-
-</details>
+Quels numéros MySQL attribue-t-il aux deux Camille dans votre carnet de 23 membres ? Dans l’atelier, utilisez les identifiants lus dans votre table pour corriger le téléphone de Camille de Liège, puis la langue parlée sur sa fiche et sur celle de Noé. Inscrivez ensuite Samira et retrouvez le numéro que MySQL vient de lui attribuer. [Atelier dans phpMyAdmin](exo/session_05_carnet.md)
 
 ## Les points de contact
 
-Dans la table de 68 champs, la rue figure plusieurs fois. On la trouve dans `adresse_domicile_rue`, dans `adresse_livraison_1_rue`, dans `adresse_facturation_rue`. Pour chaque adresse, on retrouve aussi le code postal, la ville, le pays, le téléphone et une note. Une grande partie de la table sert à conserver ces coordonnées. [Table de la séance 4](preparation/session_04_personne_complete.sql)
+Dans votre carnet personnel, vous avez retrouvé la fiche de Camille de Liège grâce à son identifiant pour corriger son téléphone. Elle souhaite maintenant recevoir ses colis chez elle ou au bureau. **Comment enregistrer ses deux adresses de livraison en gardant une seule fiche pour Camille ?**
 
-Reprenons ces champs dans une nouvelle table, `contact_point`. Une ligne contient la rue, le code postal, la ville, le pays, le téléphone et la note d’un point de contact. Nous avons conservé toutes ces valeurs. Pourtant, en lisant la ligne, il nous manque un renseignement que l’ancienne table nous donnait.
-
-**Quelle information les anciens noms de champs permettaient-ils de lire ?**
-
-<details>
-<summary>Reprendre la question après les premières réponses</summary>
-
-Dans `adresse_facturation_rue`, le mot « facturation » indiquait à quoi servait l’adresse. Avec le seul champ `rue`, on a perdu cet usage. Comment conserver « facturation », « domicile » ou « livraison » ? Nous savons déjà enregistrer ces valeurs. Ce sont des chaînes de caractères. Ajoutons un champ `type` dans `contact_point`. Chaque ligne peut maintenant indiquer à quoi sert le point de contact.
-
-Ce changement a un coût. Dans l’ancienne table, « facturation » était écrit une fois dans le nom du champ de rue. Toutes les lignes de la table utilisaient ce nom. Désormais, on enregistre la valeur `facturation` dans chaque ligne qui décrit une adresse de facturation.
+La table de 68 champs de la séance 4 prévoit déjà ces deux adresses. Si Camille en donne une troisième, combien de colonnes faudrait-il ajouter pour sa rue, son code postal, sa ville, son pays, son téléphone et sa consigne ? Cherchez sur papier une façon de l’enregistrer en gardant les mêmes colonnes. Pour comparer vos propositions, utilisez les numéros de l’exemple commun à toute la classe. [Question de la séance 4](session_04.md#une-deuxième-adresse-de-livraison) · [Structure à 68 champs](exo/session_04_personne_complete.sql)
 
 **Passer d’une fiche à deux lignes.** Voici deux champs d’une même fiche.
 
@@ -123,18 +134,25 @@ Ce changement a un coût. Dans l’ancienne table, « facturation » était écr
 |---|---|
 | 4 rue du Verger | 6 rue du Pont |
 
-Les deux rues ont été reprises dans `contact_point`. Complétez les deux cases du champ `type`. Vérifiez ensuite que la ligne de livraison donne bien la rue prévue pour le colis dans l’ancienne fiche.
+Essayez une disposition où chaque ligne représente une adresse. Quelle information lisiez-vous dans les anciens noms de champs ? Nommez la deuxième colonne et remplissez ses deux cases. Demandez ensuite à un camarade où envoyer le colis en lui montrant seulement votre nouveau tableau. Vérifiez sa réponse sur la fiche d’origine.
 
-| `rue` | `type` |
+| `rue` | … |
 |---|---|
 | 6 rue du Pont | … |
 | 4 rue du Verger | … |
+
+<details>
+<summary>Vérifier les deux adresses</summary>
+
+Dans l’ancienne table, il fallait ajouter six colonnes pour la troisième adresse. Dans la nouvelle table, `contact_point`, une adresse supplémentaire occupe une ligne. Les mêmes colonnes contiennent la rue, le code postal, la ville, le pays, le téléphone et la consigne de cette adresse.
+
+La deuxième colonne de notre extrait indique l’**usage** de l’adresse. Appelons-la `type`. La rue du Pont porte la valeur `livraison` et la rue du Verger la valeur `facturation`. Le colis va donc au 6 rue du Pont. Dans l’ancienne fiche, « facturation » figurait dans le nom du champ. Désormais cette chaîne de caractères figure sur chaque ligne qui décrit une adresse de facturation.
 
 </details>
 
 ### 1. Retrouver le client
 
-Qu’avons-nous gagné pour l’instant ? Nous avons une fiche client dans la table `customer` et une adresse dans `contact_point`. Nous savons à quoi sert cette adresse. **À quel client appartient-elle ?** Rien, dans les deux tables, ne nous permet encore de le dire.
+Dans cet exemple, nous appelons `customer` la table où une ligne décrit un client, et `contact_point` celle où une ligne décrit une adresse. Nous savons maintenant à quoi sert chaque adresse. **À quel client appartient-elle ?** Dans l’ancienne table, on lisait les coordonnées sur la fiche du client. Quel renseignement faut-il conserver quand l’adresse occupe sa propre ligne ?
 
 On pourrait ajouter le nom du client au point de contact. Que se passe-t-il si deux clients portent le même nom ? On pourrait alors copier les autres renseignements de la fiche. Mais si le client change de nom, il faut corriger la fiche et chacune de ses adresses. Si l’on oublie une copie, laquelle fait foi ? Nous avons besoin d’une seule fiche de référence pour les renseignements du client.
 
@@ -142,36 +160,116 @@ Comment désigner un client ou un point de contact sans recopier sa fiche ? Nous
 
 ### 2. Placer la référence
 
-Pour relier deux enregistrements, on peut donc conserver dans l’un la valeur de la clé primaire de l’autre. Il nous faut un champ. Nous connaissons déjà son type puisque les deux tables utilisent des identifiants de type `INT UNSIGNED`. Reste à choisir son nom. Pour cela, il faut d’abord décider dans quelle table il se trouve.
-
-Plaçons le champ dans `customer`. Que contient-il, du point de vue du client ? Le numéro de son point de contact. Appelons-le `ref_contact_point`. Il permet de retrouver une adresse. Où placer celle de livraison si le champ contient déjà celle de facturation ? Il faut un deuxième champ, puis un troisième pour une deuxième adresse de livraison. Pour les distinguer, nous voilà revenus aux noms de champs qui précisent l’usage et le numéro de l’adresse. Le nombre d’adresses prévu dépend de nouveau du nombre de champs.
-
-Essayons dans l’autre sens. Plaçons le champ dans `contact_point`. Du point de vue de cette adresse, quelle est la question ? « À quel client appartient-elle ? » La valeur à conserver est donc celle de `customer.id`. Appelons ce champ `ref_customer`.
-
-Comment indiquer à la base ce que désigne ce numéro ? Dans la définition de `contact_point`, on déclare `FOREIGN KEY (ref_customer) REFERENCES customer(id)`. Le champ `ref_customer` est ici une **clé étrangère**. Si une adresse porte la valeur `12` dans ce champ, il doit exister un client dont la clé primaire vaut `12`. MySQL refuse une insertion qui ferait référence à un numéro de client inexistant. [Clés étrangères dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
-
-**Rattacher une adresse.** Voici les deux fiches de `customer`.
+Voici les deux fiches de `customer` avec leurs numéros dans l’exemple commun.
 
 | `id` | `nom_complet` | `ville` |
 |---:|---|---|
 | 19 | Camille Laurent | Namur |
 | 12 | Camille Laurent | Liège |
 
-Dans `contact_point`, l’adresse de livraison de la rue du Pont appartient à Camille de Liège. Quel numéro manque dans la dernière case ? Partez ensuite de la fiche de Camille de Liège et retrouvez les numéros de ses deux points de contact.
+La table `contact_point` contient déjà trois adresses. Camille de Liège reçoit ses factures rue du Verger et ses colis rue du Pont. Camille de Namur habite rue des Ateliers.
+
+| `id` | `rue` | `type` |
+|---:|---|---|
+| 31 | 4 rue du Verger | facturation |
+| 32 | 8 rue des Ateliers | domicile |
+| 33 | 6 rue du Pont | livraison |
+
+**Une deuxième adresse de livraison.** Camille de Liège souhaite aussi recevoir des colis à son bureau, au 15 rue du Moulin. Elle garde ses adresses actuelles. Le nouveau point de contact reçoit le numéro `34`.
+
+Essayez les deux façons de rattacher les adresses à leur client. Gardez une seule fiche par client et un seul numéro par case.
+
+1. Dans `customer`, le champ `ref_contact_point` contient le numéro d’une adresse. Comment conserver sur la fiche de Camille de Liège les références de ses adresses actuelles, puis celle du bureau ?
+2. Repartez des deux tables de départ. Cette fois, chaque adresse porte un champ `ref_customer`. Complétez ce champ pour les trois adresses et ajoutez celle du bureau. Sur cette nouvelle ligne, quel numéro vient d’être attribué à l’adresse ? Où avez-vous trouvé le numéro du client ?
+
+Dans chaque cas, quelles lignes ou colonnes avez-vous dû ajouter pour enregistrer l’adresse du bureau ? Partez de la fiche `12` et retrouvez les deux rues où Camille peut recevoir ses colis.
+
+<details>
+<summary>Comparer les deux solutions</summary>
+
+Avec la référence dans `customer`, la fiche `12` a déjà besoin de deux colonnes pour les adresses `31` et `33`. Pour le bureau, il faut ajouter la ligne `34` dans `contact_point` et une troisième colonne de référence dans `customer`.
+
+Avec la référence dans `contact_point`, une seule ligne supplémentaire suffit pour le bureau. Retrouvez le numéro de Camille de Liège sur chacune de ses adresses.
 
 | `id` | `rue` | `type` | `ref_customer` |
 |---:|---|---|---:|
 | 31 | 4 rue du Verger | facturation | 12 |
 | 32 | 8 rue des Ateliers | domicile | 19 |
-| 33 | 6 rue du Pont | livraison | … |
+| 33 | 6 rue du Pont | livraison | 12 |
+| 34 | 15 rue du Moulin | livraison | 12 |
 
-<details>
-<summary>Suivre les deux liens</summary>
-
-La case manquante contient `12`, le numéro de Camille de Liège dans `customer`. En suivant ce `12` dans la colonne `ref_customer`, on retrouve les points de contact `31` et `33`. Chacun a son propre numéro, et tous deux renvoient à la même fiche client.
+Pour le client `12`, les deux lignes de type `livraison` donnent le 6 rue du Pont et le 15 rue du Moulin. C’est une **relation un-à-plusieurs**. Un client peut avoir plusieurs points de contact et chacun de ces points de contact appartient à un seul client.
 
 </details>
 
-Un même client peut donc avoir « une infinité d’adresses ».
+### 3. Vérifier le client d’une adresse
 
-**Qu’est-ce qui nous le permet ? Prouvez-moi que j’ai tort.**
+L’adresse du bureau porte le numéro `34`. Que devrait-il se passer si on laisse son numéro de client vide (`NULL`), si on saisit `99` ou si on choisit `19` ? Pour chaque proposition, prévoyez ce que MySQL peut vérifier et ce que vous devrez vérifier dans la demande de Camille.
+
+Dans la définition de `contact_point`, `ref_customer INT UNSIGNED NOT NULL` donne à la référence le même type que `customer.id` et rend sa présence obligatoire. La **clé étrangère** `FOREIGN KEY (ref_customer) REFERENCES customer(id)` exige que le numéro saisi existe dans la table des clients. [Clés étrangères dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+
+**Essai dans phpMyAdmin.** Copiez le script dans l’onglet **SQL**. Remplacez partout `prenom_` par le préfixe de votre carnet et exécutez le script une fois. Vous disposez alors de vos deux tables avec les clients et les quatre adresses de l’exemple commun. Utilisez le même préfixe dans les requêtes suivantes. [Préparer les clients et leurs adresses](exo/session_05_points_contact.sql)
+
+1. Exécutez cet `UPDATE` seul. Relevez le message de MySQL, puis exécutez le `SELECT` pour voir quel numéro de client figure sur l’adresse du bureau.
+
+   ```sql
+   UPDATE prenom_contact_point
+   SET ref_customer = NULL
+   WHERE id = 34;
+   ```
+
+   ```sql
+   SELECT id, rue, ref_customer
+   FROM prenom_contact_point
+   WHERE id = 34;
+   ```
+
+2. Refaites l’essai en remplaçant `NULL` par `99`, puis par `19`. Après chaque tentative, relancez le même `SELECT` et comparez la valeur lue à votre prévision.
+3. Relevez le numéro de client sur l’adresse `34` après le dernier essai. Écrivez un second `SELECT` pour retrouver le nom et la ville de cette personne dans `prenom_customer`. À quelle Camille le bureau est-il rattaché ? Gardez la référence `19` pour la prochaine lecture.
+
+<details>
+<summary>Comparer les résultats des trois essais</summary>
+
+| Valeur essayée | Résultat de la mise à jour | Client relu sur l’adresse `34` |
+|---|---|---:|
+| `NULL` | Refus. `NOT NULL` impose de renseigner le client. | 12 |
+| `99` | Refus. La clé étrangère exige un client existant. | 12 |
+| `19` | Le client existe. MySQL accepte le rattachement à Camille de Namur. | 19 |
+
+</details>
+
+### 4. Afficher l’adresse et son destinataire
+
+**Pour l’adresse du 15 rue du Moulin, comment afficher en une seule requête la rue, le nom du client et sa ville ?**
+
+Reprenez vos deux lectures. Quelle valeur avez-vous lue sur la fiche de l’adresse ? Dans quelle colonne avez-vous cherché cette valeur sur la fiche du client ? Écrivez l’égalité au tableau en précisant, de chaque côté, le nom de la table et celui de la colonne.
+
+<details>
+<summary>Après la mise en commun, traduire l’égalité en SQL</summary>
+
+Une **jointure** permet d’afficher ensemble les valeurs des deux lignes que vous venez d’associer. Après `JOIN`, on nomme la table des clients. Après `ON`, on écrit l’égalité qui relie chaque adresse à son client. La notation `table.colonne` précise où lire chaque valeur. Ici, la rue vient du point de contact et la ville vient de la fiche du client.
+
+```sql
+SELECT prenom_contact_point.rue, prenom_customer.nom_complet, prenom_customer.ville
+FROM prenom_contact_point
+JOIN prenom_customer ON prenom_contact_point.ref_customer = prenom_customer.id
+WHERE prenom_contact_point.id = 34;
+```
+
+</details>
+
+1. Remplacez `prenom_` par votre préfixe et exécutez cette jointure pendant que l’adresse `34` porte la référence `19`. Relevez les trois valeurs affichées.
+2. La demande de livraison vient de Camille de Liège. Reprenez votre `UPDATE` sur l’adresse `34` pour corriger `ref_customer` de `19` à `12`. Avant de relancer la lecture, prévoyez quelle valeur affichée va changer.
+3. Exécutez **exactement la même jointure** et comparez les deux lignes obtenues. Quelle colonne permet de vérifier que le colis est maintenant destiné à la bonne Camille ?
+
+<details>
+<summary>Comparer la livraison avant et après la correction</summary>
+
+| Lecture | Rue | Nom du client | Ville du client |
+|---|---|---|---|
+| Avant la correction | 15 rue du Moulin | Camille Laurent | Namur |
+| Après la correction | 15 rue du Moulin | Camille Laurent | Liège |
+
+Le colis doit toujours être livré au 15 rue du Moulin. La correction a rattaché cette adresse à la fiche de Camille de Liège. Les deux clientes portent le même nom. C’est leur ville qui rend le changement visible.
+
+</details>

@@ -8,7 +8,7 @@ Vous tenez le carnet de contacts d’une association culturelle. Chaque ligne co
 
 Ouvrez la base de la classe et choisissez l’onglet **SQL**. Tout le monde utilise le même compte. Utilisez votre prénom en minuscules et sans accents comme préfixe. Par exemple, Léa remplace `prenom_personne` par `lea_personne` dans toutes les requêtes. Vérifiez que le nom est libre avant de créer la table. [Ouvrir phpMyAdmin](https://db.lareponse.net/phpmyadmin/)
 
-[Créer la table du carnet (.sql)](../preparation/session_04_carnet.sql)
+[Créer la table du carnet (.sql)](session_04_carnet.sql)
 
 L’accueil vous donne deux fiches provisoires. Exécutez cet `INSERT` pour saisir la première.
 
@@ -23,7 +23,7 @@ VALUES ('Alice Martin', 'alice@mail.com', '0000 00 00 01', 'Namur');
 
 ### Charger les 23 fiches de l’association
 
-Ouvrez le fichier des 23 fiches. Copiez son `INSERT` dans l’onglet SQL, remplacez `prenom_personne` par le nom de votre table et exécutez l’insertion une seule fois. [Lot des 23 membres](../preparation/session_04_23_fiches.sql)
+Ouvrez le fichier des 23 fiches. Copiez son `INSERT` dans l’onglet SQL, remplacez `prenom_personne` par le nom de votre table et exécutez l’insertion une seule fois. [Lot des 23 membres](session_04_23_fiches.sql)
 
 ```sql
 SELECT COUNT(*) AS nombre_de_membres

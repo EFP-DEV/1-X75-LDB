@@ -1,6 +1,6 @@
 # Séance 3 — Exemple de table personne à construire par contextes
 
-[Cours](../session_03.md) · [SQL de la classe de jour](session_03_personne_jour.sql) · [SQL de la classe du soir](session_03_personne_classe.sql) · [Exemple à 58 champs](session_03_personne.sql) · [Référentiel](../referentiel.md)
+[Cours](../session_03.md) · [SQL de la classe de jour](../exo/session_03_personne_jour.sql) · [SQL de la classe du soir](../exo/session_03_personne_classe.sql) · [Exemple à 58 champs](session_03_personne.sql) · [Référentiel](../referentiel.md)
 
 Avant la pause, chaque classe a combiné les schémas des huit exercices de séance 2 en travaillant sur des tables vides. Les exercices SQL reprennent les 18 champs proposés en classe de jour ou les 23 champs proposés en classe du soir. Le jeu à 58 champs décrit ci-dessous sert de variante et prépare la comparaison des adresses en séance 4.
 
@@ -97,8 +97,8 @@ Pour les exercices du cours, ouvrir un DB Fiddle MySQL 8 vide et charger le scri
 
 | Classe | Script | Nombre de fiches attendu |
 |---|---|---|
-| Jour | [Table à 18 champs](session_03_personne_jour.sql) | 4 |
-| Soir | [Table à 23 champs](session_03_personne_classe.sql) | 24 |
+| Jour | [Table à 18 champs](../exo/session_03_personne_jour.sql) | 4 |
+| Soir | [Table à 23 champs](../exo/session_03_personne_classe.sql) | 24 |
 
 Les manipulations ci-dessous utilisent la [variante à 58 champs et 24 fiches](session_03_personne.sql), à charger dans un autre DB Fiddle.
 

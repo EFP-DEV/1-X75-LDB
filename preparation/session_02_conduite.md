@@ -1,6 +1,6 @@
 # Séance 2 Aide à la conduite du cours
 
-[Préparation](session_02.md) · [Cours](../session_02.md) · [Exercice](../exo/session_02.md) · [Corrigé](../solution/session_02.md)
+[Préparation](session_02.md) · [Cours](../session_02.md) · [Exercice](../exo/session_02.md) · [Corrigé](session_02_corrige.md)
 
 ## Reprendre la première partie réalisée
 

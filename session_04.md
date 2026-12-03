@@ -6,7 +6,7 @@ Avant la pause, vous inscrivez Camille Martin comme actrice et comme éditrice, 
 
 Les huit projets de la séance 2 avaient chacun leurs utilisateurs et leurs besoins. En séance 3, nous avons comparé les champs proposés et nous les avons réunis dans la table `personne` pour pratiquer les quatre opérations du CRUD. 
 
-[Énoncés des huit exercices](exo/session_02.md#3-dessiner-et-décrire-des-tables) · [Correction collective](solution/session_02.md)
+[Énoncés des huit exercices](exo/session_02.md#3-dessiner-et-décrire-des-tables) · [Correction collective en séance 3](session_03.md#3-correction-collective-des-huit-scénarios-de-séance-2)
 
 ### Quels champs faut-il rendre obligatoires ?
 
@@ -52,7 +52,7 @@ Dans l’exercice de commerce, un client peut faire livrer un colis chez lui ou 
 
 La table ci-dessous reprend les champs proposés par les deux classes en séance 3. Les commentaires SQL indiquent qui a proposé les champs et comment lire certaines valeurs. [Relevé de la classe de jour](session_03.md#relevé-du-groupe-de-jour) · [Relevé de la classe du soir](session_03.md#tableau--personne--construit-en-classe)
 
-[Structure commentée de la table personne (.sql)](preparation/session_04_personne.sql)
+[Structure commentée de la table personne (.sql)](exo/session_04_personne.sql)
 
 ### Une deuxième adresse de livraison
 

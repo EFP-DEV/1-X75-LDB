@@ -1,6 +1,6 @@
 # Préparation de la séance 2
 
-[Exercice](../exo/session_02.md) · [Cours](../session_02.md) · [Aide à la conduite](session_02_conduite.md) · [Corrigé](../solution/session_02.md) · [Référentiel](../referentiel.md)
+[Exercice](../exo/session_02.md) · [Cours](../session_02.md) · [Aide à la conduite](session_02_conduite.md) · [Corrigé](session_02_corrige.md) · [Référentiel](../referentiel.md)
 
 ## Première partie réalisée avec la papeterie
 

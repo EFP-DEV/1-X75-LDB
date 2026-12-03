@@ -65,7 +65,7 @@ Chaque binôme devait travailler sur un scénario librement choisi, avec deux ta
 
 Avant la discussion, choisissez en binôme un champ de votre scénario. Préparez une phrase pour expliquer à quelle question du client il répond et pourquoi vous avez choisi ce type. Si le choix reste ouvert, formulez la question que vous poseriez au client.
 
-Pendant la correction, proposez votre réponse ou votre question. Pour les autres scénarios, utilisez les mêmes repères pour discuter les choix proposés. Le [guide de questionnement des huit situations](solution/session_02.md) accompagne la discussion.
+Pendant la correction, proposez votre réponse ou votre question. Pour les autres scénarios, utilisez les mêmes repères pour discuter les choix proposés.
 
 | Situation | Travail de la classe |
 |---|---|
@@ -134,7 +134,7 @@ Pour la manipulation SQL, nous utilisons une seule table `personne` et des fiche
 
 ### Mise en pratique SQL du groupe de jour
 
-Le [script de la classe de jour](preparation/session_03_personne_jour.sql) crée la table et y ajoute quatre fiches fictives. Exécutez `SELECT COUNT(*) FROM personne;` et vérifiez que vous obtenez 4. Une ligne représente une personne et une même personne peut avoir des informations relevant de plusieurs profils.
+Le [script de la classe de jour](exo/session_03_personne_jour.sql) crée la table et y ajoute quatre fiches fictives. Exécutez `SELECT COUNT(*) FROM personne;` et vérifiez que vous obtenez 4. Une ligne représente une personne et une même personne peut avoir des informations relevant de plusieurs profils.
 
 Suivez cet exemple dans l’ordre. La lecture avant la modification permet de vérifier que la condition désigne une seule fiche. La lecture suivante permet de contrôler la valeur modifiée.
 
@@ -199,7 +199,7 @@ Les cases vides correspondent aux indications laissées en blanc en classe. La d
 
 ### Mise en pratique SQL du groupe du soir
 
-Le [script de la classe du soir](preparation/session_03_personne_classe.sql) crée les 23 colonnes et charge 24 fiches de l’histoire du calcul et de l’informatique. Pour les exercices, `date_de_naissance` contient l’année seule. Les fonctions éditoriales, les droits, les votes et les adresses sont fictifs.
+Le [script de la classe du soir](exo/session_03_personne_classe.sql) crée les 23 colonnes et charge 24 fiches de l’histoire du calcul et de l’informatique. Pour les exercices, `date_de_naissance` contient l’année seule. Les fonctions éditoriales, les droits, les votes et les adresses sont fictifs.
 
 Exécutez `SELECT COUNT(*) FROM personne;` pour vérifier que les 24 fiches sont présentes avant de commencer. Les quatre exemples utilisent les deux colonnes obligatoires du tableau, `nom_prenom` et `fonction_editeur`. Un texte s’écrit entre apostrophes. Chaque requête se termine par un point-virgule.
 

@@ -291,8 +291,6 @@ Votre première tâche est de **classer librement les documents**, avant de pass
 
 Une fois le classement terminé, le formateur vous pose treize questions de recherche. Répondez dans l’ordre, à partir de votre classement. Gardez les documents à leur place et ne rechargez pas la page pendant les recherches.
 
-[Questions de recherche — document formateur](preparation/session_01_questions.md).
-
 Pour chaque question, notez :
 
 - la réponse, avec les titres ou les références permettant de retrouver les documents ;
