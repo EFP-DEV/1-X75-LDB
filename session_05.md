@@ -235,7 +235,7 @@ Laissez **Null** décochée pour les colonnes obligatoires (`id`, `nom_complet`,
 
 **Relier les adresses aux clients.** Ouvrez `prenom_contact_point`, puis **Structure → Vue relationnelle**. Sous **Contraintes de clé étrangère**, choisissez la colonne `ref_customer`. Comme destination, sélectionnez la base de la classe, votre table `prenom_customer` et sa colonne `id`. Enregistrez. Dans la requête générée par phpMyAdmin, retrouvez les deux colonnes que vous venez de relier. Cette **clé étrangère** impose que le numéro de client saisi sur une adresse existe dans la table des clients. [Clés étrangères dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
 
-**Charger les fiches de l’exemple.** Dans l’onglet **SQL**, copiez les deux insertions du fichier, remplacez `prenom_` par votre préfixe et exécutez-les une fois, dans l’ordre du fichier. Ouvrez chaque table dans **Parcourir**. Vous devez retrouver deux clientes et quatre adresses. Utilisez le même préfixe dans les requêtes suivantes. [Données des clientes et des adresses](exo/session_05_points_contact.sql)
+**Charger les fiches de l’exemple.** Dans l’onglet **SQL**, copiez les deux insertions du fichier, remplacez `prenom_` par votre préfixe et exécutez-les une fois, dans l’ordre du fichier. Ouvrez chaque table dans **Parcourir**. Vous devez retrouver deux clientes et quatre adresses. Utilisez le même préfixe dans les requêtes suivantes. [Données des clientes et des adresses](exo/session_05_contact_points.sql)
 
 1. Exécutez cet `UPDATE` seul. Relevez le message de MySQL, puis exécutez le `SELECT` pour voir quel numéro de client figure sur l’adresse du bureau.
 
