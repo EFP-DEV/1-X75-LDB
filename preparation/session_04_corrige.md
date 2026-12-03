@@ -62,19 +62,21 @@ SET date_naissance = '1998-09-15'
 WHERE nom_complet = 'Nina Lemaire';
 ```
 
-**5. Le téléphone de Camille Laurent.** Le carnet contient deux fiches au nom de Camille Laurent. L’adresse d’expédition du message permet de retrouver la personne qui a écrit.
+**5. Le téléphone de Camille Laurent.** Avec `WHERE nom_complet = 'Camille Laurent'`, phpMyAdmin indique deux lignes modifiées. Faire comparer les deux fiches avec l’annuaire de départ. Quelle demande justifie chacun des changements ?
+
+Lorsque les élèves demandent laquelle des deux Camille a écrit, leur donner l’adresse d’expédition du message, `camille.liege@mail.com`. C’est donc la fiche de Liège qui doit porter le nouveau numéro. Si les deux fiches ont été modifiées, faire retrouver le numéro de Camille de Namur dans le premier annuaire, puis écrire la correction.
 
 ```sql
 UPDATE prenom_personne
-SET telephone = '0000 00 02 14'
-WHERE nom_complet = 'Camille Laurent' AND email = 'camille.liege@mail.com';
+SET telephone = '0000 00 01 01'
+WHERE nom_complet = 'Camille Laurent' AND ville = 'Namur';
 
 SELECT nom_complet, ville, email, telephone
 FROM prenom_personne
 WHERE nom_complet = 'Camille Laurent';
 ```
 
-Sur la fiche de Liège, le téléphone passe du `0000 00 01 02` au `0000 00 02 14`. Sur celle de Namur, il reste le `0000 00 01 01`. Si un élève a utilisé le nom seul, les deux lignes portent le nouveau numéro. Lui faire retrouver l’ancien numéro dans son premier annuaire, puis rétablir la fiche avec `WHERE nom_complet = 'Camille Laurent' AND ville = 'Namur'`. Relancer la lecture des deux fiches. Si les numéros sont déjà corrects, faire montrer l’information du message qui a permis de choisir la bonne ligne.
+Si un élève a repéré les deux Camille avant la mise à jour et demandé une précision, il peut cibler la fiche de Liège avec l’adresse confirmée. Dans les deux cas, vérifier les numéros avec le `SELECT`. Camille de Liège doit avoir le `0000 00 02 14` et Camille de Namur le `0000 00 01 01`.
 
 **6. Le déménagement d’Inès Moreau.** Sur son ancienne fiche, Inès habite à Namur et reçoit son courrier au 9 rue Haute, 5000 Namur. Son message indique son nouveau domicile et demande d’y recevoir les invitations.
 
@@ -95,12 +97,12 @@ Reprendre le `SELECT` des étiquettes. Le résultat dépend de ce que l’élèv
 
 Demander à l’élève de montrer le champ qui fait entrer Inès dans la liste et celui qui fournit le texte de l’étiquette. S’il manque une des deux modifications, compléter la fiche à partir du message et vérifier l’étiquette d’Inès en relançant la recherche.
 
-**7. L’adresse de Lila Bernard.** Le message vient de `lila@mail.com`. Lila demande que la correspondance soit envoyée à `lina@mail.com`.
+**7. L’adresse de Lila Bernard.** Lila demande que la correspondance soit envoyée à `lina@mail.com`. Une seule fiche porte son nom.
 
 ```sql
 UPDATE prenom_personne
 SET email = 'lina@mail.com'
-WHERE nom_complet = 'Lila Bernard' AND email = 'lila@mail.com';
+WHERE nom_complet = 'Lila Bernard';
 ```
 
 Reprendre la recherche guidée 3 à l’identique. Si la demande a été exécutée, elle renvoie maintenant deux contacts.

@@ -18,11 +18,11 @@
 
 ### 1. Distinguer les lignes d’une table
 
-Camille Laurent a communiqué son nouveau numéro de téléphone. Dans `prenom_personne`, notre `UPDATE` avec la condition `WHERE nom_complet = 'Camille Laurent'` a remplacé le numéro sur deux fiches. Camille de Liège avait écrit. Camille de Namur s’est retrouvée avec le numéro de quelqu’un d’autre.
+Reprenez le message nº 5 de la permanence et vos deux annuaires. Camille Laurent a communiqué un nouveau numéro de téléphone. **Pourquoi l’`UPDATE` avec la condition `WHERE nom_complet = 'Camille Laurent'` modifie-t-il deux fiches pour une seule demande ?** [Séance 4 — Traiter les sept messages](exo/session_04_3_permanence.md#traiter-les-sept-messages)
 
-Reprenez le message nº 5 de la permanence. **Quelle information permettait de distinguer les deux Camille avant de modifier le téléphone ?** [Séance 4 — Traiter les sept messages](exo/session_04_3_permanence.md#traiter-les-sept-messages)
+Les fiches de Liège et de Namur portent toutes deux le nom « Camille Laurent ». À la correction, l’adresse d’expédition a permis de retrouver Camille de Liège. Si les deux fiches ont reçu le nouveau numéro, où avez-vous retrouvé l’ancien numéro de Camille de Namur ?
 
-L’adresse e-mail de l’expéditrice permettait de distinguer les deux Camille. Pouvait-on alors se servir de l’e-mail pour identifier chaque membre ? Dans le dernier message de la permanence, Lila Bernard demandait à recevoir son courrier à l’adresse de Lina Vermeulen. Après cette mise à jour, la condition `WHERE email = 'lina@mail.com'` retrouve les deux membres.
+Peut-on se servir de l’e-mail pour identifier chaque membre ? Dans le dernier message de la permanence, Lila Bernard demandait à recevoir son courrier à l’adresse de Lina Vermeulen. Après cette mise à jour, la condition `WHERE email = 'lina@mail.com'` retrouve les deux membres.
 
 Un numéro de téléphone peut aussi être réattribué. Le problème se pose même avec un numéro conçu pour identifier quelque chose. Si une bibliothèque possède deux exemplaires de la même édition d’un livre, les deux portent le même ISBN. Lequel des deux exemplaires a-t-on prêté ? [Agence internationale de l’ISBN](https://www.isbn-international.org/content/what-isbn)
 
