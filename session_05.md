@@ -30,21 +30,25 @@ Dans le carnet, nous voulons pouvoir retrouver **chaque fiche** même si le memb
 
 ### 2. Choisir le type du champ
 
-**Que pourrait-on mettre dans ce champ pour distinguer chaque fiche ?**
+Le carnet compte 23 membres. Chaque fiche doit avoir son propre identifiant et le garder si le membre déménage. Examinez les possibilités dans l’ordre.
 
-Proposez une valeur pour Camille de Liège et une autre pour Camille de Namur. Comparez vos propositions en classe. Si Camille de Liège déménage à Namur, comment votre solution permet-elle de retrouver sa fiche ?
+1. **Un bit suffit-il ?** Attribuez une valeur à Camille de Liège et une autre à Camille de Namur. Quelle valeur reste-t-il pour Noé ?
+2. **Un entier suffit-il ?** Proposez un numéro pour chacune de ces trois fiches. Comment poursuivez-vous jusqu’à la 23ᵉ, puis à l’inscription suivante ? Si Camille de Liège déménage à Namur, quel numéro garde-t-elle ?
+3. **Faut-il une chaîne de caractères ?** Imaginez que l’association imprime sur ses cartes les codes `A012` et `B012`. Que perdriez-vous en conservant seulement le nombre `12` ? Pour l’identifiant interne du carnet, avons-nous un tel code à conserver ?
+
+Quel est le premier type qui suffit pour notre carnet ? Justifiez votre choix avec les valeurs que vous avez attribuées.
 
 <details>
 <summary>Après les propositions de la classe</summary>
 
-On pourrait attribuer `A` à la première fiche et `B` à la deuxième, ou encore `1` et `2`. Dans les deux cas, chaque Camille garde sa valeur quand elle déménage. Pour le carnet, choisissons de numéroter les fiches à partir de `1`. Le type MySQL `INT UNSIGNED` convient à ce choix. Il permet de stocker des nombres entiers positifs ou nuls.
+Un bit donne deux valeurs, `0` et `1`. Dès la troisième fiche, les deux sont prises. Un entier suffit pour le carnet. On peut attribuer `1` à Camille de Liège, `2` à Camille de Namur et `3` à Noé, puis poursuivre la numérotation. Camille de Liège garde le numéro `1` si elle déménage. Pour ces numéros attribués à partir de 1, nous choisissons le type MySQL `INT UNSIGNED`.
+
+Si le champ devait conserver les codes imprimés sur les cartes, une chaîne permettrait de garder la lettre et le zéro initial. Le nombre `12` seul ne permettrait plus de distinguer les deux cartes.
 
 <details>
 <summary>Si la question se pose en classe — combien de fiches peut-on numéroter sur 32 ou 64 bits ?</summary>
 
-Quelle est la plus petite unité d’information que nous connaissons ? Un **bit**. Avec ses deux valeurs, on peut déjà distinguer deux enregistrements. Le premier reçoit `0`, le deuxième `1`. Que reste-t-il pour le troisième ?
-
-Avec un **entier**, on peut attribuer `1` au premier enregistrement, `2` au deuxième, `3` au troisième. Jusqu’où peut-on aller ? En séance 1, nous avons vu que chaque bit supplémentaire double le nombre de valeurs possibles. Dans MySQL, un `INT` occupe 32 bits, ce qui donne 2³² valeurs. Un entier signé en réserve la moitié aux nombres négatifs. Pour numéroter à partir de 1, on peut choisir un entier non signé (`UNSIGNED`). [Types entiers de MySQL](https://dev.mysql.com/doc/refman/8.4/en/integer-types.html)
+En séance 1, nous avons vu que chaque bit supplémentaire double le nombre de valeurs possibles. Dans MySQL, un `INT` occupe 32 bits, ce qui donne 2³² valeurs. Un entier signé en réserve la moitié aux nombres négatifs. Pour numéroter à partir de 1, on peut choisir un entier non signé (`UNSIGNED`). [Types entiers de MySQL](https://dev.mysql.com/doc/refman/8.4/en/integer-types.html)
 
 | Type | Taille | Plus grand numéro possible |
 |---|---|---:|

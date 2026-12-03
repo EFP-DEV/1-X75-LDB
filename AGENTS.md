@@ -19,3 +19,7 @@ Do not view images. Image inspection takes too much time; rely on available text
 - Include opportunities to perform the operations, verify their results and explain the choices made.
 - Use [index.md](index.md) for the planned sequence of lessons and the module organisation.
 - If a lesson or the planned sequence conflicts with the référentiel, use the référentiel to determine the required coverage and flag the discrepancy.
+
+# Teaching field type selection
+
+When teaching the choice between a bit, an integer and a string, keep the questions in that order in the main student activity. Ask whether a bit suffices, whether an integer suffices and whether the field needs a string. Have students try concrete values and justify the first type that meets the need before presenting the SQL type.
