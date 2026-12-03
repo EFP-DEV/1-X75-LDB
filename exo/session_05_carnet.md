@@ -1,18 +1,17 @@
 # Séance 5 — Numéroter le carnet et reprendre les mises à jour
 
-Dans phpMyAdmin, ouvrez votre table personnelle de 23 membres. Remplacez `prenom_personne` dans chaque requête par son nom. Si vous devez reconstituer le carnet, utilisez la [structure à sept colonnes](session_04_carnet.sql), puis chargez le [lot des 23 membres](session_04_23_fiches.sql) une fois dans votre table vide. Conservez vos requêtes dans `session_05.sql`.
+Dans phpMyAdmin, ouvrez la base de la classe, puis votre table personnelle de 23 membres. Remplacez `prenom_personne` dans chaque requête par le nom de votre table. Conservez vos requêtes dans `session_05.sql`.
+
+Si vous devez reconstituer le carnet, préparez une copie des deux fichiers de la séance 4 avec votre nom de table. Dans la base de la classe, ouvrez **Importer** et chargez la [structure à sept colonnes](session_04_carnet.sql), puis le [lot des 23 membres](session_04_23_fiches.sql) une fois dans la table vide.
 
 ## Donner un numéro aux fiches
 
-Dans l’onglet **SQL**, ajoutez la colonne au carnet existant. Cette opération se fait une seule fois.
+1. Dans l’onglet **Structure** de votre table, ajoutez une colonne. Nommez-la `id`, choisissez le type **INT** et l’attribut **UNSIGNED**.
+2. Dans **Index**, choisissez **PRIMARY**. Cochez **A_I** pour activer la numérotation automatique, puis enregistrez.
+3. Lisez la requête générée par phpMyAdmin. Où retrouvez-vous le nom de la colonne, la clé primaire et la numérotation automatique ?
+4. Dans l’onglet **Parcourir**, retrouvez les deux fiches de Camille Laurent. Quel numéro a reçu la fiche de Liège ? Et celle de Namur ?
 
-```sql
-ALTER TABLE prenom_personne
-    ADD COLUMN id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    ADD PRIMARY KEY (id);
-```
-
-Les 23 membres étaient déjà inscrits quand vous avez ajouté la colonne. Quels numéros MySQL a-t-il attribués aux deux Camille ?
+Comparez les numéros relevés avec le résultat de cette recherche.
 
 ```sql
 SELECT id, nom_complet, ville, telephone, langue_parlee
@@ -76,7 +75,7 @@ WHERE id = LAST_INSERT_ID();
 
 Relevez le numéro renvoyé et vérifiez que la ligne indique bien Samira Diallo, à Mons. Chaque connexion conserve son propre résultat de `LAST_INSERT_ID()`. Si un seul `INSERT` ajoute plusieurs membres à la fois, la fonction donne le premier identifiant généré par cette instruction. [Identifiants générés dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html#function_last-insert-id)
 
-Exécutez `SELECT COUNT(*) AS nombre_de_membres FROM prenom_personne;`. Le carnet doit maintenant contenir 24 membres. Dans l’onglet **Structure**, ou avec `SHOW CREATE TABLE prenom_personne;`, retrouvez la déclaration qui a permis à MySQL d’attribuer un numéro à Samira et celle qui garantit l’unicité de ce numéro.
+Exécutez `SELECT COUNT(*) AS nombre_de_membres FROM prenom_personne;`. Le carnet doit maintenant contenir 24 membres. Dans l’onglet **Structure**, regardez la ligne `id` et la liste des **Index**. Quel réglage a permis à MySQL d’attribuer un numéro à Samira ? Lequel garantit que ce numéro est unique ?
 
 **À discuter à l’oral.** Si un collègue inscrivait Samira une deuxième fois avec le même nom et la même ville, que garantirait la clé primaire ?
 

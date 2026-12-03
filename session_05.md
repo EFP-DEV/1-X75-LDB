@@ -91,16 +91,18 @@ On peut donner `19` à Camille de Namur et `20` à Noé. D’autres numéros con
 
 ### 3. Déclarer la clé primaire
 
-Chaque fiche doit porter un numéro et ce numéro doit être unique dans la table. En choisissant le champ `numero` comme **clé primaire**, on demande à MySQL de faire respecter ces deux règles. Dans la définition de la table, on écrit `PRIMARY KEY (numero)`. Si une fiche porte déjà le numéro `12`, que se passe-t-il quand une autre inscription propose aussi `12` ? [Clé primaire dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table.html)
+Chaque fiche doit porter un numéro et ce numéro doit être unique dans la table. En choisissant la colonne du numéro comme **clé primaire**, on demande à MySQL de faire respecter ces deux règles. Si une fiche porte déjà le numéro `12`, que se passe-t-il quand une autre inscription propose aussi `12` ? [Clé primaire dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table.html)
 
-**Quel nom donneriez-vous à ce champ dans votre table ?** Comment adapteriez-vous la déclaration ?
+**Quel nom donneriez-vous à la colonne qui porte ce numéro ?**
 
 <details>
-<summary>Comparer les déclarations</summary>
+<summary>Vérifier la réponse</summary>
 
-MySQL refuse le doublon. Si vous appelez le champ `numero_interne`, vous écrivez `PRIMARY KEY (numero_interne)`. Pour le carnet, nous choisissons `id` et nous déclarons `PRIMARY KEY (id)`.
+Les deux clientes peuvent s’appeler Camille Laurent. Chacune doit avoir son propre numéro de fiche. Si la fiche de Liège porte déjà le numéro `12`, MySQL refuse d’enregistrer la fiche de Namur avec ce même numéro.
 
-Dans notre exemple sur papier, `WHERE id = 12` désigne la fiche de Camille de Liège, même si son téléphone change. Avec la numérotation proposée, `WHERE id IN (12, 19)` sélectionne les deux Camille.
+Dans le carnet, la colonne du numéro de fiche s’appelle `id`. Quand vous l’ajouterez dans l’onglet **Structure** de phpMyAdmin, choisissez **PRIMARY** dans le menu **Index** de cette colonne.
+
+Dans l’exemple corrigé, Camille de Liège a le numéro `12` et Camille de Namur le `19`. Pour modifier le téléphone de Camille de Liège, on utilise `WHERE id = 12`. Son numéro de fiche reste le même après la mise à jour.
 
 </details>
 
@@ -120,7 +122,7 @@ Dans le premier cas, les deux guichets lisent `23` et choisissent `24`. La premi
 
 Même avec une seule insertion à la fois, il reste des cas à traiter. Dans une table vide, `MAX` renvoie `NULL` et ajouter 1 à `NULL` donne encore `NULL`. Il faut prévoir le premier numéro. Si on supprime la ligne `24` et que `23` redevient le maximum, notre calcul attribuera `24` à un nouvel enregistrement. L’ancien numéro désignera alors une autre ligne.
 
-MySQL peut se charger de la numérotation. **`AUTO_INCREMENT` est un attribut du champ entier.** Lors d’un `INSERT`, on fournit les données du nouvel enregistrement et on omet ce champ. MySQL attribue le numéro et coordonne les insertions simultanées. Une suppression ou une insertion annulée peut laisser un numéro inutilisé. Les lignes `1`, `2` et `5` restent parfaitement identifiables. [Numérotation automatique dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/example-auto-increment.html) · [Attribution des numéros par InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html)
+MySQL peut se charger de la numérotation. Dans phpMyAdmin, la case **A_I** active la numérotation automatique de la colonne `id`. Lors d’un `INSERT`, on fournit les données du nouvel enregistrement et on omet ce champ. MySQL attribue le numéro et coordonne les insertions simultanées. Une suppression ou une insertion annulée peut laisser un numéro inutilisé. Les lignes `1`, `2` et `5` restent parfaitement identifiables. [Numérotation automatique dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/example-auto-increment.html) · [Attribution des numéros par InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html)
 
 ### 5. Numéroter le carnet et reprendre les mises à jour
 
@@ -130,7 +132,7 @@ Quels numéros MySQL attribue-t-il aux deux Camille dans votre carnet de 23 memb
 
 Dans votre carnet personnel, vous avez retrouvé la fiche de Camille de Liège grâce à son identifiant pour corriger son téléphone. Elle souhaite maintenant recevoir ses colis chez elle ou au bureau. **Comment enregistrer ses deux adresses de livraison en gardant une seule fiche pour Camille ?**
 
-La table de 68 champs de la séance 4 prévoit déjà ces deux adresses. Si Camille en donne une troisième, combien de colonnes faudrait-il ajouter pour sa rue, son code postal, sa ville, son pays, son téléphone et sa consigne ? Cherchez sur papier une façon de l’enregistrer en gardant les mêmes colonnes. Pour comparer vos propositions, utilisez les numéros de l’exemple commun à toute la classe. [Question de la séance 4](session_04.md#une-deuxième-adresse-de-livraison) · [Structure à 68 champs](exo/session_04_personne_complete.sql)
+La table de 68 champs de la séance 4 prévoit déjà ces deux adresses. Vous pouvez retrouver leurs colonnes dans l’onglet **Structure** de votre table `prenom_personne_complete`. Si Camille en donne une troisième, combien de colonnes faudrait-il ajouter pour sa rue, son code postal, sa ville, son pays, son téléphone et sa consigne ? Cherchez sur papier une façon de l’enregistrer en gardant les mêmes colonnes. Pour comparer vos propositions, utilisez les numéros de l’exemple commun à toute la classe. [Question de la séance 4](session_04.md#une-deuxième-adresse-de-livraison)
 
 **Passer d’une fiche à deux lignes.** Voici deux champs d’une même fiche.
 
@@ -210,9 +212,30 @@ Pour le client `12`, les deux lignes de type `livraison` donnent le 6 rue du Pon
 
 L’adresse du bureau porte le numéro `34`. Que devrait-il se passer si on laisse son numéro de client vide (`NULL`), si on saisit `99` ou si on choisit `19` ? Pour chaque proposition, prévoyez ce que MySQL peut vérifier et ce que vous devrez vérifier dans la demande de Camille.
 
-Dans la définition de `contact_point`, `ref_customer INT UNSIGNED NOT NULL` donne à la référence le même type que `customer.id` et rend sa présence obligatoire. La **clé étrangère** `FOREIGN KEY (ref_customer) REFERENCES customer(id)` exige que le numéro saisi existe dans la table des clients. [Clés étrangères dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+**Créer les deux tables.** Dans phpMyAdmin, ouvrez la base de la classe. Dans **Structure**, choisissez **Nouvelle table**. Créez d’abord `prenom_customer` (3 colonnes), puis `prenom_contact_point` (9 colonnes). Remplacez `prenom_` par le préfixe de votre carnet. Pour chaque table, choisissez le moteur **InnoDB** et un interclassement commençant par `utf8mb4_`.
 
-**Essai dans phpMyAdmin.** Copiez le script dans l’onglet **SQL**. Remplacez partout `prenom_` par le préfixe de votre carnet et exécutez le script une fois. Vous disposez alors de vos deux tables avec les clients et les quatre adresses de l’exemple commun. Utilisez le même préfixe dans les requêtes suivantes. [Préparer les clients et leurs adresses](exo/session_05_points_contact.sql)
+| Table | Colonne | Type | Taille |
+|---|---|---|---|
+| `prenom_customer` | `id` | INT | |
+| | `nom_complet` | VARCHAR | 200 |
+| | `ville` | VARCHAR | 100 |
+| `prenom_contact_point` | `id` | INT | |
+| | `rue` | VARCHAR | 200 |
+| | `code_postal` | VARCHAR | 20 |
+| | `ville` | VARCHAR | 100 |
+| | `pays` | VARCHAR | 3 |
+| | `telephone` | VARCHAR | 40 |
+| | `memo` | TEXT | |
+| | `type` | VARCHAR | 30 |
+| | `ref_customer` | INT | |
+
+Pour chaque `id`, choisissez l’attribut **UNSIGNED** et l’index **PRIMARY**, puis cochez **A_I**. Pour `ref_customer`, choisissez **UNSIGNED** et laissez **A_I** décochée. Chaque adresse reprend le numéro d’un client déjà inscrit.
+
+Laissez **Null** décochée pour les colonnes obligatoires (`id`, `nom_complet`, `type` et `ref_customer`). Cochez-la pour les autres colonnes, puis enregistrez chaque table.
+
+**Relier les adresses aux clients.** Ouvrez `prenom_contact_point`, puis **Structure → Vue relationnelle**. Sous **Contraintes de clé étrangère**, choisissez la colonne `ref_customer`. Comme destination, sélectionnez la base de la classe, votre table `prenom_customer` et sa colonne `id`. Enregistrez. Dans la requête générée par phpMyAdmin, retrouvez les deux colonnes que vous venez de relier. Cette **clé étrangère** impose que le numéro de client saisi sur une adresse existe dans la table des clients. [Clés étrangères dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+
+**Charger les fiches de l’exemple.** Dans l’onglet **SQL**, copiez les deux insertions du fichier, remplacez `prenom_` par votre préfixe et exécutez-les une fois, dans l’ordre du fichier. Ouvrez chaque table dans **Parcourir**. Vous devez retrouver deux clientes et quatre adresses. Utilisez le même préfixe dans les requêtes suivantes. [Données des clientes et des adresses](exo/session_05_points_contact.sql)
 
 1. Exécutez cet `UPDATE` seul. Relevez le message de MySQL, puis exécutez le `SELECT` pour voir quel numéro de client figure sur l’adresse du bureau.
 
@@ -236,7 +259,7 @@ Dans la définition de `contact_point`, `ref_customer INT UNSIGNED NOT NULL` don
 
 | Valeur essayée | Résultat de la mise à jour | Client relu sur l’adresse `34` |
 |---|---|---:|
-| `NULL` | Refus. `NOT NULL` impose de renseigner le client. | 12 |
+| `NULL` | Refus. Le numéro de client est obligatoire. | 12 |
 | `99` | Refus. La clé étrangère exige un client existant. | 12 |
 | `19` | Le client existe. MySQL accepte le rattachement à Camille de Namur. | 19 |
 
