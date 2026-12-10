@@ -123,7 +123,7 @@ Les textes doivent conserver les accents, les espaces et la ponctuation nécessa
 
 Un client peut passer plusieurs commandes ; un patient peut avoir plusieurs consultations ; un pays peut avoir plusieurs langues officielles. Ces besoins ne disparaissent pas parce que les relations n’ont pas encore été étudiées.
 
-À cette étape, on relève les objets et événements qui nécessiteront des tables supplémentaires et on les nomme. Décrire leurs champs au-delà des deux tables principales relève de l’approfondissement facultatif. Les liens, clés étrangères et cardinalités seront formalisés en séance 5. Un compteur de commandes ne conserve ni leurs dates individuelles ni leur contenu. Une seule allergie ne représente pas un dossier qui doit en conserver plusieurs.
+À cette étape, on relève les objets et événements qui nécessiteront des tables supplémentaires et on les nomme. Décrire leurs champs au-delà des deux tables principales relève de l’approfondissement facultatif. La séance 5 aborde les clés et les relations entre tables. En séance 6, on placera les multiplicités sur le diagramme de classes UML de Pinterest. Un compteur de commandes ne conserve ni leurs dates individuelles ni leur contenu. Une seule allergie ne représente pas un dossier qui doit en conserver plusieurs.
 
 ## 6. Vérifier les propositions sur des exemples
 
