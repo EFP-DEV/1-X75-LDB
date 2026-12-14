@@ -274,7 +274,7 @@ Les bits permettent de représenter des nombres. Une convention comme ASCII asso
 
 Comment organiser de nombreux documents pour y retrouver des informations ?
 
-En groupe, ouvrez l’[interface web de classement](https://efp-dev.github.io/1-X75-LDB/exo/session_01.html) sur un ordinateur connecté à Internet. Vous disposez de **42 documents culturels** : couvertures, pochettes, affiches, documents de théâtre, billets, cartes postales et photographies de lieux. Ces objets peuvent être publiés et réunis en collections dans le projet du module.
+En groupe, ouvrez l’[interface web de classement](https://efp-dev.github.io/1-X75-LDB/exo/session_01/session_01.html) sur un ordinateur connecté à Internet. Vous disposez de **42 documents culturels** : couvertures, pochettes, affiches, documents de théâtre, billets, cartes postales et photographies de lieux. Ces objets peuvent être publiés et réunis en collections dans le projet du module.
 
 Déplacez les images par glisser-déposer. Cliquez sur une image pour l’agrandir et lire ses inscriptions. **Les positions ne sont pas sauvegardées : recharger la page rétablit la disposition initiale.**
 
@@ -305,7 +305,7 @@ Signalez les recherches inachevées pour les reprendre lors de la recherche dans
 
 ## 6. Comparer les classements
 
-[Exercice : comparer les classements](exo/session_01_comparer_classements.md).
+[Exercice : comparer les classements](exo/session_01/session_01_comparer_classements.md).
 
 ## 7. Chercher autrement dans les mêmes documents
 
@@ -323,7 +323,7 @@ Les images possèdent déjà des descriptions textuelles dans leur attribut `alt
 Pour reprendre la question 1, cherchez `1.99`. La description du document 04 permet de retrouver la pochette de Tanita Tikaram :
 
 ```html
-<img src="../asset/session_01/04-tanita-tikaram.jpg"
+<img src="../../asset/session_01/04-tanita-tikaram.jpg"
      alt="Pochette de disque : le CD « Twist in My Sobriety (Full Length Version) » de Tanita Tikaram. Fond blanc, motif géométrique coloré en bas à gauche, photographie de l’artiste près de son nom et carré rouge portant la mention « Special Price £1.99 »."
      draggable="false">
 ```
@@ -338,7 +338,7 @@ Avec une recherche sans distinction entre majuscules et minuscules, `Megadeth` d
 
 Le nombre affiché par la recherche est donc un **nombre d’occurrences du texte recherché**. Un même document peut contenir plusieurs occurrences : comptez chaque document une seule fois.
 
-Dans l’onglet du code source de `exo/session_01.html`, reprenez les trois comptages en cherchant successivement `Couverture de livre`, `Pochette de disque` et `Affiche de cinéma`. Chaque description concernée commence par l’une de ces expressions, présente une seule fois par document. Comparez les résultats à vos comptages visuels et retrouvez les documents qui les justifient.
+Dans l’onglet du code source de `exo/session_01/session_01.html`, reprenez les trois comptages en cherchant successivement `Couverture de livre`, `Pochette de disque` et `Affiche de cinéma`. Chaque description concernée commence par l’une de ces expressions, présente une seule fois par document. Comparez les résultats à vos comptages visuels et retrouvez les documents qui les justifient.
 
 Essayez aussi `livre` seul : ce texte apparaît dans `livret d’accompagnement du DVD`, au document 13. De même, `affiche` apparaît dans certains chemins d’images. Expliquez pourquoi une formulation plus précise change le résultat et répond mieux à la question posée.
 

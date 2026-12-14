@@ -1,6 +1,6 @@
 # Séance 2 — Construire les questions qui conduisent aux tables
 
-[Énoncé](../exo/session_02.md#3-dessiner-et-décrire-des-tables) · [Correction collective en séance 3](../session_03.md#3-correction-collective-des-huit-scénarios-de-séance-2)
+[Énoncé](../exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables) · [Correction collective en séance 3](../session_03.md#3-correction-collective-des-huit-scénarios-de-séance-2)
 
 Ce guide accompagne la correction collective des huit scénarios en séance 3, après la présentation de la méthode de choix des champs. Les retours brefs pendant les exercices de séance 2 servent à accompagner les binômes ; ils ne remplacent pas cette correction. En séance 2, chaque binôme doit traiter un seul scénario librement choisi : deux tables principales et deux enregistrements fictifs par table. Les autres tables sont simplement notées ; approfondir ou traiter un autre scénario est facultatif. Aucun devoir ni achèvement à domicile n’est demandé. Accueillir les propositions inachevées et faire participer chacun aux scénarios qu’il n’a pas préparés. Les pistes ci-dessous dépassent donc le minimum individuel demandé.
 

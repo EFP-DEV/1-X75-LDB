@@ -2,7 +2,7 @@
 
 Dans phpMyAdmin, ouvrez la base de la classe, puis votre table personnelle de 23 membres. Remplacez `prenom_personne` dans chaque requête par le nom de votre table. Conservez vos requêtes dans `session_05.sql`.
 
-Si vous devez reconstituer le carnet, préparez une copie des deux fichiers de la séance 4 avec votre nom de table. Dans la base de la classe, ouvrez **Importer** et chargez la [structure à sept colonnes](session_04_carnet.sql), puis le [lot des 23 membres](session_04_23_fiches.sql) une fois dans la table vide.
+Si vous devez reconstituer le carnet, préparez une copie des deux fichiers de la séance 4 avec votre nom de table. Dans la base de la classe, ouvrez **Importer** et chargez la [structure à sept colonnes](../session_04/session_04_carnet.sql), puis le [lot des 23 membres](../session_04/session_04_23_fiches.sql) une fois dans la table vide.
 
 ## Donner un numéro aux fiches
 
@@ -86,4 +86,4 @@ Les deux insertions recevraient deux `id` distincts. La clé primaire permettrai
 
 </details>
 
-[Poursuivre avec les adresses de livraison de Camille](../session_05.md#les-points-de-contact)
+[Poursuivre avec les adresses de livraison de Camille](../../session_05.md#les-points-de-contact)

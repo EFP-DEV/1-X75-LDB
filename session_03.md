@@ -2,7 +2,7 @@
 
 Pourquoi conserver un champ plutôt qu’un autre ? Comment savoir si notre description suffit ? Une fois les données enregistrées, comment retrouver celles qui répondent à un besoin, les compléter ou les corriger ?
 
-Cette séance prolonge l’[exercice de séance 2](exo/session_02.md#3-dessiner-et-décrire-des-tables). Nous allons combiner les propositions des huit exercices pour construire ensemble une table `personne`, puis utiliser SQL pour ajouter, lire, modifier et supprimer des fiches. Ces quatre opérations forment le **CRUD**.
+Cette séance prolonge l’[exercice de séance 2](exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables). Nous allons combiner les propositions des huit exercices pour construire ensemble une table `personne`, puis utiliser SQL pour ajouter, lire, modifier et supprimer des fiches. Ces quatre opérations forment le **CRUD**.
 
 À la fin, vous devez pouvoir justifier le choix d’un champ, écrire une requête simple à partir d’une demande et vérifier son résultat.
 
@@ -82,7 +82,7 @@ Pendant la correction, proposez votre réponse ou votre question. Pour les autre
 
 ### Reprendre les huit exercices
 
-1. Rassemblez les schémas discutés pendant la correction des [huit exercices de séance 2](exo/session_02.md#3-dessiner-et-décrire-des-tables) : cinéma, librairie, blog, transport, langues, commerce, hôpital et école.
+1. Rassemblez les schémas discutés pendant la correction des [huit exercices de séance 2](exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables) : cinéma, librairie, blog, transport, langues, commerce, hôpital et école.
 2. Pour chaque table, terminez la phrase « Une ligne de cette table représente… ». Travaillez uniquement sur les noms des tables et leurs champs. Laissez les tables vides.
 
 ### Construire un schéma commun
@@ -134,7 +134,7 @@ Pour la manipulation SQL, nous utilisons une seule table `personne` et des fiche
 
 ### Mise en pratique SQL du groupe de jour
 
-Le [script de la classe de jour](exo/session_03_personne_jour.sql) crée la table et y ajoute quatre fiches fictives. Exécutez `SELECT COUNT(*) FROM personne;` et vérifiez que vous obtenez 4. Une ligne représente une personne et une même personne peut avoir des informations relevant de plusieurs profils.
+Le [script de la classe de jour](exo/session_03/session_03_personne_jour.sql) crée la table et y ajoute quatre fiches fictives. Exécutez `SELECT COUNT(*) FROM personne;` et vérifiez que vous obtenez 4. Une ligne représente une personne et une même personne peut avoir des informations relevant de plusieurs profils.
 
 Suivez cet exemple dans l’ordre. La lecture avant la modification permet de vérifier que la condition désigne une seule fiche. La lecture suivante permet de contrôler la valeur modifiée.
 
@@ -199,7 +199,7 @@ Les cases vides correspondent aux indications laissées en blanc en classe. La d
 
 ### Mise en pratique SQL du groupe du soir
 
-Le [script de la classe du soir](exo/session_03_personne_classe.sql) crée les 23 colonnes et charge 24 fiches de l’histoire du calcul et de l’informatique. Pour les exercices, `date_de_naissance` contient l’année seule. Les fonctions éditoriales, les droits, les votes et les adresses sont fictifs.
+Le [script de la classe du soir](exo/session_03/session_03_personne_classe.sql) crée les 23 colonnes et charge 24 fiches de l’histoire du calcul et de l’informatique. Pour les exercices, `date_de_naissance` contient l’année seule. Les fonctions éditoriales, les droits, les votes et les adresses sont fictifs.
 
 Exécutez `SELECT COUNT(*) FROM personne;` pour vérifier que les 24 fiches sont présentes avant de commencer. Les quatre exemples utilisent les deux colonnes obligatoires du tableau, `nom_prenom` et `fonction_editeur`. Un texte s’écrit entre apostrophes. Chaque requête se termine par un point-virgule.
 

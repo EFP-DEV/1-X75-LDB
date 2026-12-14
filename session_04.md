@@ -6,7 +6,7 @@ Avant la pause, vous inscrivez Camille Martin comme actrice et comme éditrice, 
 
 Les huit projets de la séance 2 avaient chacun leurs utilisateurs et leurs besoins. En séance 3, nous avons comparé les champs proposés et nous les avons réunis dans la table `personne` pour pratiquer les quatre opérations du CRUD. 
 
-[Énoncés des huit exercices](exo/session_02.md#3-dessiner-et-décrire-des-tables) · [Correction collective en séance 3](session_03.md#3-correction-collective-des-huit-scénarios-de-séance-2)
+[Énoncés des huit exercices](exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables) · [Correction collective en séance 3](session_03.md#3-correction-collective-des-huit-scénarios-de-séance-2)
 
 ### Quels champs faut-il rendre obligatoires ?
 
@@ -52,7 +52,7 @@ Dans l’exercice de commerce, un client peut faire livrer un colis chez lui ou 
 
 La table ci-dessous reprend les champs proposés par les deux classes en séance 3. Les commentaires SQL indiquent qui a proposé les champs et comment lire certaines valeurs. [Relevé de la classe de jour](session_03.md#relevé-du-groupe-de-jour) · [Relevé de la classe du soir](session_03.md#tableau--personne--construit-en-classe)
 
-[Structure commentée de la table personne (.sql)](exo/session_04_personne.sql)
+[Structure commentée de la table personne (.sql)](exo/session_04/session_04_personne.sql)
 
 ### Une deuxième adresse de livraison
 
@@ -62,7 +62,7 @@ La table passe de **52 à 68 colonnes**. Combien en faut-il pour les adresses ? 
 
 Supposons que Camille ne renseigne que sa première adresse de livraison. Combien de champs restent vides sur sa fiche pour la deuxième adresse ? Un autre client veut en enregistrer une troisième, avec un numéro de téléphone et un mémo. Combien de colonnes faudra-t-il ajouter à la table ?
 
-[Exo 1 — Comparer les fiches par profil](exo/session_04_1_profils.md)
+[Exo 1 — Comparer les fiches par profil](exo/session_04/session_04_1_profils.md)
 
 ## Pause de 15 minutes
 
@@ -70,8 +70,8 @@ Supposons que Camille ne renseigne que sa première adresse de livraison. Combie
 
 À l’accueil d’une association culturelle, vous commencez par constituer le carnet des membres. Après la saisie de la fiche d’Alice, vous reprenez cet exemple pour inscrire Sami. Une fois les 23 membres chargés, l’enseignant vous guide dans cinq recherches avant que vous répondiez aux deux demandes de l’accueil.
 
-[Exo 2 — Préparer le carnet de l’association](exo/session_04_2_carnet.md)
+[Exo 2 — Préparer le carnet de l’association](exo/session_04/session_04_2_carnet.md)
 
 Pendant la permanence, sept membres demandent de modifier leur fiche. À la relève, vous reprenez les listes de départ pour expliquer les effets de vos mises à jour.
 
-[Exo 3 — Assurer la permanence et préparer la relève](exo/session_04_3_permanence.md)
+[Exo 3 — Assurer la permanence et préparer la relève](exo/session_04/session_04_3_permanence.md)

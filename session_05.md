@@ -7,7 +7,7 @@
   2. [Choisir le type du champ](#2-choisir-le-type-du-champ)
   3. [Déclarer la clé primaire](#3-déclarer-la-clé-primaire)
   4. [Numéroter les enregistrements à l’insertion](#4-numéroter-les-enregistrements-à-linsertion)
-  5. [Atelier dans phpMyAdmin — Numéroter le carnet et reprendre les mises à jour](exo/session_05_carnet.md)
+  5. [Atelier dans phpMyAdmin — Numéroter le carnet et reprendre les mises à jour](exo/session_05/session_05_carnet.md)
 - [Les points de contact](#les-points-de-contact)
   1. [Retrouver le client](#1-retrouver-le-client)
   2. [Placer la référence](#2-placer-la-référence)
@@ -18,7 +18,7 @@
 
 ### 1. Distinguer les lignes d’une table
 
-Reprenez le message nº 5 de la permanence et vos deux annuaires. Camille Laurent a communiqué un nouveau numéro de téléphone. **Pourquoi l’`UPDATE` avec la condition `WHERE nom_complet = 'Camille Laurent'` modifie-t-il deux fiches pour une seule demande ?** [Séance 4 — Traiter les sept messages](exo/session_04_3_permanence.md#traiter-les-sept-messages)
+Reprenez le message nº 5 de la permanence et vos deux annuaires. Camille Laurent a communiqué un nouveau numéro de téléphone. **Pourquoi l’`UPDATE` avec la condition `WHERE nom_complet = 'Camille Laurent'` modifie-t-il deux fiches pour une seule demande ?** [Séance 4 — Traiter les sept messages](exo/session_04/session_04_3_permanence.md#traiter-les-sept-messages)
 
 Les fiches de Liège et de Namur portent toutes deux le nom « Camille Laurent ». À la correction, l’adresse d’expédition a permis de retrouver Camille de Liège. Si les deux fiches ont reçu le nouveau numéro, où avez-vous retrouvé l’ancien numéro de Camille de Namur ?
 
@@ -126,7 +126,7 @@ MySQL peut se charger de la numérotation. Dans phpMyAdmin, la case **A_I** acti
 
 ### 5. Numéroter le carnet et reprendre les mises à jour
 
-Quels numéros MySQL attribue-t-il aux deux Camille dans votre carnet de 23 membres ? Dans l’atelier, utilisez les identifiants lus dans votre table pour corriger le téléphone de Camille de Liège, puis la langue parlée sur sa fiche et sur celle de Noé. Inscrivez ensuite Samira et retrouvez le numéro que MySQL vient de lui attribuer. [Atelier dans phpMyAdmin](exo/session_05_carnet.md)
+Quels numéros MySQL attribue-t-il aux deux Camille dans votre carnet de 23 membres ? Dans l’atelier, utilisez les identifiants lus dans votre table pour corriger le téléphone de Camille de Liège, puis la langue parlée sur sa fiche et sur celle de Noé. Inscrivez ensuite Samira et retrouvez le numéro que MySQL vient de lui attribuer. [Atelier dans phpMyAdmin](exo/session_05/session_05_carnet.md)
 
 ## Les points de contact
 
@@ -235,7 +235,7 @@ Laissez **Null** décochée pour les colonnes obligatoires (`id`, `nom_complet`,
 
 **Relier les adresses aux clients.** Ouvrez `prenom_contact_point`, puis **Structure → Vue relationnelle**. Sous **Contraintes de clé étrangère**, choisissez la colonne `ref_customer`. Comme destination, sélectionnez la base de la classe, votre table `prenom_customer` et sa colonne `id`. Enregistrez. Dans la requête générée par phpMyAdmin, retrouvez les deux colonnes que vous venez de relier. Cette **clé étrangère** impose que le numéro de client saisi sur une adresse existe dans la table des clients. [Clés étrangères dans MySQL](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
 
-**Charger les fiches de l’exemple.** Dans l’onglet **SQL**, copiez les deux insertions du fichier, remplacez `prenom_` par votre préfixe et exécutez-les une fois, dans l’ordre du fichier. Ouvrez chaque table dans **Parcourir**. Vous devez retrouver deux clientes et quatre adresses. Utilisez le même préfixe dans les requêtes suivantes. [Données des clientes et des adresses](exo/session_05_contact_points.sql)
+**Charger les fiches de l’exemple.** Dans l’onglet **SQL**, copiez les deux insertions du fichier, remplacez `prenom_` par votre préfixe et exécutez-les une fois, dans l’ordre du fichier. Ouvrez chaque table dans **Parcourir**. Vous devez retrouver deux clientes et quatre adresses. Utilisez le même préfixe dans les requêtes suivantes. [Données des clientes et des adresses](exo/session_05/session_05_contact_points.sql)
 
 1. Exécutez cet `UPDATE` seul. Relevez le message de MySQL, puis exécutez le `SELECT` pour voir quel numéro de client figure sur l’adresse du bureau.
 

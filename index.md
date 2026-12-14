@@ -31,7 +31,7 @@ Après les exercices sur Pinterest ou Steam, huit documents du corpus alimentent
 |---|---|---|---|
 | 5 | [Clés et relations](session_05.md) | 03/12 | Distinguer les deux Camille, numéroter les fiches et cibler une mise à jour. [Essayer les deux sens de la référence](session_05.md#les-points-de-contact) pour rattacher plusieurs adresses à une personne. Vérifier le destinataire d’un colis avec une première jointure. |
 | 6 | Des écritures aux jointures | [09/12](session_06_pinterest_X75A.md) | Début du travail sur [Pinterest](session_06_pinterest_X75A.md). |
-| 7 | Des écritures aux jointures | [10/12](session_06_pinterest_X75A.md) | Bilan des deux séances sur [Pinterest](session_06_pinterest_X75A.md) : [structure de la base](exo/session_06_pinterest.sql) et manipulation des données réalisées. Le MCD reste à dessiner. |
+| 7 | Des écritures aux jointures | [10/12](session_06_pinterest_X75A.md) | Bilan des deux séances sur [Pinterest](session_06_pinterest_X75A.md) : [structure de la base](exo/session_06/session_06_pinterest.sql) et manipulation des données réalisées. Le MCD reste à dessiner. |
 | 8 | Interroger plusieurs tables | 16/12 | Trouver les deux colonnes qui relient chaque fiche du catalogue à son responsable. Trier et paginer les publications, puis compter les fiches par support ou par responsable, y compris un compte à zéro. |
 | 9 | Analyser les besoins du catalogue | 17/12 | Expliquer l’écart entre les compteurs public et administratif. Définir les règles et le dictionnaire, puis transmettre et réimporter quatre mots-clés en CSV. |
 | 10 | Modéliser les relations du catalogue | 07/01 | Construire le MCD du catalogue sous forme de diagramme de classes UML. Déduire les multiplicités des demandes de classement et de retrait, puis traduire les associations en clés et en tables pour le MLD. Comparer les effets d’une correction dans deux modèles de données. |
@@ -59,7 +59,7 @@ Les activités doivent permettre de réaliser les opérations, de vérifier leur
 
 Au cours du travail sur les séances 6 et 7, X75 A a pratiqué la manipulation des données sur Pinterest et X75 B a construit le MCD de Steam. Lors de l’analyse des besoins, les étudiants manipulent le CSV. Ils construisent ensuite le MCD et le MLD du catalogue et comparent le modèle relationnel avec des bases documentaires, clé-valeur et graphes. Lors de la construction du catalogue, les étudiants créent le schéma, observent l’index de la clé primaire, consultent la documentation de leur outil et comparent une sauvegarde à sa restauration.
 
-La pratique qui dépend de l’infrastructure de l’EFP reste reportée à l’atelier ADB, sous réserve de sa disponibilité. La [fiche d’exploitation](exo/adb_exploitation.md) prévoit l’installation locale, la configuration, les comptes et leurs droits, la connexion distante chiffrée et la restauration sur une base distincte. Un résultat effectivement obtenu et une opération encore à réaliser se consignent séparément.
+La pratique qui dépend de l’infrastructure de l’EFP reste reportée à l’atelier ADB, sous réserve de sa disponibilité. La [fiche d’exploitation](exo/catalogue/adb_exploitation.md) prévoit l’installation locale, la configuration, les comptes et leurs droits, la connexion distante chiffrée et la restauration sur une base distincte. Un résultat effectivement obtenu et une opération encore à réaliser se consignent séparément.
 
 ## Évaluation
 

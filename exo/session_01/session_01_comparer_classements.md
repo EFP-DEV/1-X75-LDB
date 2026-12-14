@@ -1,6 +1,6 @@
 # Séance 1 : Comparer les classements
 
-[Retour à la séance 1](../session_01.md#6-comparer-les-classements)
+[Retour à la séance 1](../../session_01.md#6-comparer-les-classements)
 
 À réaliser après les recherches dans votre classement.
 

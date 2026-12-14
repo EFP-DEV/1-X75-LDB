@@ -44,7 +44,7 @@ Le [corrigé formateur](session_01_questions_ctrl_f.md) donne les réponses, les
 
 ## Accès par GitHub Pages
 
-Ouvrir le [plateau de classement](https://efp-dev.github.io/1-X75-LDB/exo/session_01.html) sur un ordinateur connecté à Internet. Les recherches visuelles et dans le code source portent sur cette même page et sur le même corpus complet. Les questions sont conservées dans le document formateur et posées après le classement libre.
+Ouvrir le [plateau de classement](https://efp-dev.github.io/1-X75-LDB/exo/session_01/session_01.html) sur un ordinateur connecté à Internet. Les recherches visuelles et dans le code source portent sur cette même page et sur le même corpus complet. Les questions sont conservées dans le document formateur et posées après le classement libre.
 
 ## Conventions de recherche et de comptage
 
@@ -72,7 +72,7 @@ Commencer par `1.99` : la recherche conduit au document 04, la pochette de **Twi
 
 Chercher ensuite `Megadeth` sans distinction entre majuscules et minuscules : les quatre occurrences correspondent à deux documents, la pochette 06 et le billet 16. Le nom figure dans le texte alternatif et dans le chemin de chaque image. La recherche `B12`, utilisée pour la question 9, permet de retrouver précisément le billet.
 
-Terminer la démonstration par `Couverture de livre`, pour reprendre la question 3. Pendant la pratique, reprendre aussi les questions 7 et 11 dans le même onglet du code source de `exo/session_01.html`. Chaque description concernée commence par l’expression correspondante, écrite une seule fois par document. Lire le nombre de résultats de la recherche, puis retrouver les numéros dans les attributs `data-id` :
+Terminer la démonstration par `Couverture de livre`, pour reprendre la question 3. Pendant la pratique, reprendre aussi les questions 7 et 11 dans le même onglet du code source de `exo/session_01/session_01.html`. Chaque description concernée commence par l’expression correspondante, écrite une seule fois par document. Lire le nombre de résultats de la recherche, puis retrouver les numéros dans les attributs `data-id` :
 
 | Recherche dans le code source | Nombre de documents | Numéros des documents (`data-id`) |
 |---|---:|---|

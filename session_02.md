@@ -10,7 +10,7 @@ En séance 1, nous avons utilisé des propriétés pour classer et retrouver des
 
 À la fin de la séance, vous devez pouvoir définir un champ sans ambiguïté, choisir une représentation adaptée à son usage, formuler une règle vérifiable et expliquer les conséquences de vos choix à partir d’un document.
 
-L’[exercice](exo/session_02.md) comprend deux parties : A1 et A2 du lot A de la Papeterie du Canal pour définir les champs puis saisir les deux commandes, et un scénario de conception de tables à choisir parmi les huit repris de 2025-2026. Le premier travail produit `papeterie_champs.xlsx` ; le second produit des dessins de tables accompagnés de la description de leurs champs.
+L’[exercice](exo/session_02/session_02.md) comprend deux parties : A1 et A2 du lot A de la Papeterie du Canal pour définir les champs puis saisir les deux commandes, et un scénario de conception de tables à choisir parmi les huit repris de 2025-2026. Le premier travail produit `papeterie_champs.xlsx` ; le second produit des dessins de tables accompagnés de la description de leurs champs.
 
 ## Des chiffres ou des lettres
 
@@ -93,9 +93,9 @@ Comparez les valeurs aux deux documents : leur sens et leur précision sont-ils 
 
 ## 3. Regrouper les champs dans des tables
 
-La seconde partie de l’[exercice](exo/session_02.md#3-dessiner-et-décrire-des-tables) reprend les scénarios de cinéma, librairie, blog, transport, langues, commerce, hôpital et école.
+La seconde partie de l’[exercice](exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables) reprend les scénarios de cinéma, librairie, blog, transport, langues, commerce, hôpital et école.
 
-**Minimum en binôme :** choisir un scénario et décrire deux tables principales, avec deux enregistrements fictifs par table (quatre au total), vérification et justification. Les tables supplémentaires et les relations nécessaires sont simplement notées. Après ce minimum, approfondir le même scénario ou en choisir un autre est facultatif. Les [consignes détaillées](exo/session_02.md#3-dessiner-et-décrire-des-tables) précisent les livrables.
+**Minimum en binôme :** choisir un scénario et décrire deux tables principales, avec deux enregistrements fictifs par table (quatre au total), vérification et justification. Les tables supplémentaires et les relations nécessaires sont simplement notées. Après ce minimum, approfondir le même scénario ou en choisir un autre est facultatif. Les [consignes détaillées](exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables) précisent les livrables.
 
 Une **entité** est un objet ou un concept sur lequel on conserve des renseignements : un film, une personne, un produit. Un événement, comme une consultation, peut aussi nécessiter sa propre table. On commence par préciser ce que représente une ligne de chaque table.
 

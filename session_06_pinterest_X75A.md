@@ -11,7 +11,7 @@ En séance 5, vous avez suivi le numéro de client d’une adresse pour retrouve
 **Fichier à remettre · `session_06.sql`**  
 Recopiez chaque référence sur sa propre ligne, avec le préfixe `-- `. Commencez la requête sur la ligne suivante. Après son point-virgule, appuyez deux fois sur Entrée pour laisser **une ligne vide** avant la référence suivante. Présentez les requêtes dans l’ordre des consignes.
 
-Votre compte et votre tableau existent déjà. Travaillez dans la base commune. Adaptez et exécutez une requête à la fois. Le texte des épingles et des commentaires est libre. Les identifiants doivent venir des lignes que vous avez lues. Pendant cette partie, chaque `SELECT` porte sur une seule table. [Structure SQL construite en classe](exo/session_06_pinterest.sql)
+Votre compte et votre tableau existent déjà. Travaillez dans la base commune. Adaptez et exécutez une requête à la fois. Le texte des épingles et des commentaires est libre. Les identifiants doivent venir des lignes que vous avez lues. Pendant cette partie, chaque `SELECT` porte sur une seule table. [Structure SQL construite en classe](exo/session_06/session_06_pinterest.sql)
 
 ### Retrouver les deux comptes et les deux tableaux
 

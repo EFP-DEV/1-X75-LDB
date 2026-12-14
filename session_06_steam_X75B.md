@@ -9,7 +9,7 @@ Le groupe a construit la [base Steam collaborative](steam_collaborative.sql) et 
 **Quelle est la dernière actualité d’un jeu qui propose des sous-titres en français ?** Vous allez publier des actualités pour les jeux de votre partenaire, corriger une erreur de classement, puis écrire la requête qui répond à cette question.
 
 **Fichier à remettre · `session_07_steam.sql`**  
-Enregistrez une copie du [fichier à compléter](exo/session_07_steam_a_completer.sql) sous ce nom. Chaque commentaire `-- ` identifie une question. Écrivez votre requête sur la ligne suivante, terminez-la par un point-virgule et laissez une ligne vide avant la référence suivante. Gardez les références dans l’ordre. À la dernière référence, rédigez votre justification en commentaires SQL.
+Enregistrez une copie du [fichier à compléter](exo/session_07/session_07_steam_a_completer.sql) sous ce nom. Chaque commentaire `-- ` identifie une question. Écrivez votre requête sur la ligne suivante, terminez-la par un point-virgule et laissez une ligne vide avant la référence suivante. Gardez les références dans l’ordre. À la dernière référence, rédigez votre justification en commentaires SQL.
 
 ### Le schéma de travail
 

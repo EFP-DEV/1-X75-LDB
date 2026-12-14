@@ -4,7 +4,7 @@
 
 Le catalogue contient huit documents du corpus de la séance 1. L’administration veut afficher pour chaque fiche son numéro, son titre et le pseudo de son responsable. Les comptes, les statuts et les dates de publication sont fictifs. [Corpus de la séance 1](asset/session_01/README.md)
 
-Dans phpMyAdmin, ouvrez la base du catalogue si elle a été préparée pour la classe. Un accès en lecture suffit pour cette séance. Pour la préparer vous-même, sélectionnez **une base d’exercice vide** sur MySQL 8.0.16 ou ultérieur. Dans l’onglet **Importer**, chargez d’abord la [structure](exo/catalogue_structure.sql), puis le [jeu de données](exo/catalogue_donnees.sql), une fois chacun. La table `fiche` doit contenir huit lignes.
+Dans phpMyAdmin, ouvrez la base du catalogue si elle a été préparée pour la classe. Un accès en lecture suffit pour cette séance. Pour la préparer vous-même, sélectionnez **une base d’exercice vide** sur MySQL 8.0.16 ou ultérieur. Dans l’onglet **Importer**, chargez d’abord la [structure](exo/catalogue/catalogue_structure.sql), puis le [jeu de données](exo/catalogue/catalogue_donnees.sql), une fois chacun. La table `fiche` doit contenir huit lignes.
 
 1. Dans l’onglet **Parcourir**, examinez les colonnes de `fiche` et d’`utilisateur`. Partez de la fiche `12` et retrouvez le pseudo de son responsable. Faites de même pour la fiche `14`. Quelles colonnes avez-vous comparées pour passer d’une table à l’autre ?
 2. Écrivez l’égalité entre ces deux colonnes, avec le nom de leur table. Utilisez-la dans une jointure pour obtenir la liste demandée pour les huit fiches, brouillons compris. Vérifiez le nombre de lignes et les deux pseudos que vous venez de relever.

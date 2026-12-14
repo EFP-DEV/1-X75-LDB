@@ -1,6 +1,6 @@
 # Préparation de la séance 2
 
-[Exercice](../exo/session_02.md) · [Cours](../session_02.md) · [Aide à la conduite](session_02_conduite.md) · [Corrigé](session_02_corrige.md) · [Référentiel](../referentiel.md)
+[Exercice](../exo/session_02/session_02.md) · [Cours](../session_02.md) · [Aide à la conduite](session_02_conduite.md) · [Corrigé](session_02_corrige.md) · [Référentiel](../referentiel.md)
 
 ## Première partie réalisée avec la papeterie
 
@@ -16,7 +16,7 @@ Avant les scénarios, prévoir **10 minutes** pour le passage du dictionnaire au
 
 Faire comparer les enregistrements aux sources pour vérifier le sens et la précision des valeurs. Les types proposés ne configurent pas automatiquement les cellules d’Excel. Faire noter dans `decisions` les définitions à revoir et leur justification, puis ajuster le dictionnaire et les en-têtes concernés. Ce bref retour sur la saisie ne remplace pas la correction collective des scénarios, prévue en séance 3 après la présentation de la méthode de choix des champs.
 
-La suite reprend les **huit scénarios de l’exercice de 2025-2026**, intégrés dans l’[exercice actuel](../exo/session_02.md#3-dessiner-et-décrire-des-tables). Les lots B, C et D ne constituent plus la suite de la séance ; ils restent disponibles comme documents complémentaires.
+La suite reprend les **huit scénarios de l’exercice de 2025-2026**, intégrés dans l’[exercice actuel](../exo/session_02/session_02.md#3-dessiner-et-décrire-des-tables). Les lots B, C et D ne constituent plus la suite de la séance ; ils restent disponibles comme documents complémentaires.
 
 Faire conserver le classeur de la première partie, puis commencer `session_02_tables` sur papier ou dans un document. Chaque binôme choisit un seul scénario parmi les huit. Le minimum est de décrire deux tables principales : cadres, sens d’une ligne et description de chaque champ (nom, type, longueur, caractère obligatoire et commentaire). Deux enregistrements fictifs par table, soit quatre au total, permettent une vérification manuelle et une justification. Les autres tables et relations nécessaires sont simplement notées.
 
@@ -35,7 +35,7 @@ Les contextes sont : cinéma, librairie, blog, transport, langues du monde, comm
 
 ## Écart de progression dans le support ancien
 
-L’ancien exercice annonce des tables simples, mais plusieurs contraintes exigent des relations : langues officielles multiples, commandes d’un client, consultations, résultats académiques. La séance actuelle demande d’identifier ces besoins et de proposer les tables ; elle n’exige pas encore les clés étrangères, les cardinalités ou le SQL.
+L’ancien exercice annonce des tables simples, mais plusieurs contraintes exigent des relations : langues officielles multiples, commandes d’un client, consultations, résultats académiques. La séance actuelle demande d’identifier ces besoins et de proposer les tables ; elle n’exige pas encore les clés étrangères, les multiplicités UML ou le SQL.
 
 Le corrigé ancien réduit parfois ces besoins à une valeur principale ou à un compteur. Ces réductions ne couvrent pas les scénarios complets. Le guide actuel fait émerger ces besoins par des questions sur des situations successives, conformément au référentiel sur la modélisation, les relations et la normalisation.
 

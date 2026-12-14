@@ -1,6 +1,6 @@
 # Séance 2 : Des documents aux champs puis aux tables
 
-[Documents de la Papeterie du Canal](session_02_documents.html) · [Cours](../session_02.md)
+[Documents de la Papeterie du Canal](session_02_documents.html) · [Cours](../../session_02.md)
 
 La papeterie reçoit ses commandes par mail, courrier et téléphone. Elle souhaite conserver les renseignements nécessaires pour préparer les articles, joindre la personne et livrer à la bonne adresse. Chaque demande de cet exercice concerne un seul article, commandé en plusieurs exemplaires si nécessaire. Tous les prix sont unitaires, en euros TTC.
 
@@ -57,7 +57,7 @@ Comparez les deux enregistrements à A1 et A2 : chaque valeur a-t-elle conservé
 
 ## 3. Dessiner et décrire des tables
 
-La seconde partie reprend les huit scénarios de l’[exercice de modélisation de 2025-2026](../2025-2026/exo/session_02.md). On passe des champs relevés dans les commandes à des tables regroupant les renseignements sur un même sujet.
+La seconde partie reprend les huit scénarios de l’[exercice de modélisation de 2025-2026](../../2025-2026/exo/session_02.md). On passe des champs relevés dans les commandes à des tables regroupant les renseignements sur un même sujet.
 
 ### Minimum à terminer pendant la séance
 
@@ -85,7 +85,7 @@ Apportez `papeterie_champs.xlsx` et `session_02_tables`, y compris les propositi
 
 Les types restent exprimés en mots : texte, nombre entier, nombre décimal, date ou date et heure selon le besoin. Aucun script SQL n’est demandé. Une longueur de texte s’exprime en caractères ; lorsqu’aucune limite n’est justifiée, on écrit « à déterminer » avec la question à résoudre.
 
-Les clés et les relations seront formalisées en séance 5. Lorsqu’un besoin implique plusieurs valeurs ou plusieurs événements, on le note et on nomme les tables supplémentaires nécessaires, sans devoir décrire leurs champs dans le minimum demandé. Les clés étrangères et les cardinalités ne sont pas exigées ici. Un historique complet ne se réduit pas à un compteur et à une dernière date.
+Les clés et les relations seront formalisées en séance 5. Lorsqu’un besoin implique plusieurs valeurs ou plusieurs événements, on le note et on nomme les tables supplémentaires nécessaires, sans devoir décrire leurs champs dans le minimum demandé. Les clés étrangères et les multiplicités UML ne sont pas exigées ici. Un historique complet ne se réduit pas à un compteur et à une dernière date.
 
 ### Tableau guide
 
