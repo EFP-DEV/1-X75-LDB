@@ -20,6 +20,19 @@ Do not view images. Image inspection takes too much time; rely on available text
 - Use [index.md](index.md) for the planned sequence of lessons and the module organisation.
 - If a lesson or the planned sequence conflicts with the référentiel, use the référentiel to determine the required coverage and flag the discrepancy.
 
+# Data modelling notation
+
+Use UML class diagrams for conceptual data models in this module. For a binary association, place each multiplicity beside the class whose instances are being counted. Translate the conceptual model (MCD) into a relational schema for the logical model (MLD).
+
 # Teaching field type selection
 
 When teaching the choice between a bit, an integer and a string, keep the questions in that order in the main student activity. Ask whether a bit suffices, whether an integer suffices and whether the field needs a string. Have students try concrete values and justify the first type that meets the need before presenting the SQL type.
+
+# `coplan`
+
+When the user invokes `coplan`, provide commands within 10 seconds that the user can run to commit all pending work locally and leave the worktree clean. Run only inspection commands. Leave staging and committing to the user.
+
+- Start by inspecting `git status --short --untracked-files=all`, `git diff --cached --stat` and `git diff --stat`.
+- Group related changes into meaningful commits. Stage whole files only in the proposed commands and preserve all pending work.
+- Read targeted diffs or new-file excerpts only when needed and time permits. Stop inspecting once every pending file has a group. Use broader groups if needed to meet the time limit. Skip code review, tests, unrelated files and repeat reads of unchanged files.
+- Return one copyable shell block without extra explanation. Start with `cd /var/www/EFP/1-X75-LDB`, separate commit groups with blank lines and finish with `git status --short --untracked-files=all`.
