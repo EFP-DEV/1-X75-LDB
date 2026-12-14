@@ -48,7 +48,7 @@ CREATE TABLE `user` (
   password varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- Dans chaque table, id est la clé primaire qui identifie une ligne.
+-- Dans les cinq tables ci-dessus, id est la clé primaire qui identifie une ligne.
 ALTER TABLE board
   ADD PRIMARY KEY (id);
 
@@ -79,3 +79,12 @@ ALTER TABLE pin
 
 ALTER TABLE `user`
   MODIFY id int NOT NULL AUTO_INCREMENT;
+
+-- Chaque ligne associe un tableau à un utilisateur qui y collabore.
+CREATE TABLE board_user (
+  board_id int UNSIGNED NOT NULL,
+  user_id int NOT NULL,
+  PRIMARY KEY (board_id, user_id),
+  FOREIGN KEY (board_id) REFERENCES board (id),
+  FOREIGN KEY (user_id) REFERENCES `user` (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
