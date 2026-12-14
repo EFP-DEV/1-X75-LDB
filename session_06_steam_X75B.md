@@ -15,7 +15,7 @@ Le professeur importe [steam.sql](steam.sql) dans une base de classe vide. Ouvre
 | Table | Que représente une ligne ? | Champs à retrouver après `id` |
 |---|---|---|
 | `user` | Un compte. | `nickname`, `full_name`, `email`, `password` |
-| `game` | Un jeu dont un compte a créé la fiche. | `title`, `description`, `creator_id` (créateur de la fiche) |
+| `game` | Un jeu dont un compte a créé la fiche. | `title`, `description`, `img_src` (source de l’image), `creator_id` (créateur de la fiche) |
 | `collaboration` | La participation d’un compte à un jeu dans un rôle donné. | `game_id` (jeu), `user_id` (collaborateur), `role` (`dev` ou `edit`) |
 | `like` | Une mention « J’aime » sur un jeu. | `game_id` (jeu aimé), `user_id` (compte qui l’aime), `created_on` |
 | `comment` | Un message écrit sous la fiche d’un jeu. | `label` (texte), `game_id` (jeu commenté), `user_id` (auteur), `created_on` |
@@ -57,7 +57,7 @@ Remettez votre [fichier de requêtes](exo/session_07/session_07_steam_a_complete
 #### Choisir deux jeux du catalogue en binôme
 
 1. `-- select-user-id` · Utilisez votre numéro de compte pour vérifier votre pseudo.
-2. `-- select-game-id` · Retrouvez les sept jeux avec le numéro de **sam**. Lisez leurs descriptions et choisissez un jeu par personne, différent de celui de votre partenaire. Appelez votre choix **A**. Notez son numéro, son titre et un détail qui vous a donné envie d’y jouer.
+2. `-- select-game-id` · Retrouvez les sept jeux avec le numéro de **sam**. Lisez leurs descriptions et choisissez un jeu par personne, différent de celui de votre partenaire. Appelez votre choix **A**. Notez son numéro, son titre, sa valeur de `img_src` et un détail qui vous a donné envie d’y jouer.
 
 ```mermaid
 classDiagram
@@ -80,10 +80,10 @@ classDiagram
     }
 ```
 
-6. `-- insert-game-b` · Imaginez un nouveau jeu, appelé **B**. Créez sa fiche avec un titre, une courte description et votre identifiant comme `creator_id`.
-7. `-- select-game-b` · Retrouvez le jeu que vous venez de créer en cherchant votre numéro de compte dans `game.creator_id`. Notez le numéro, le titre et la description de B.
-8. `-- update-game-b-description` · Modifiez la description de B en ciblant son numéro.
-9. `-- select-games-after-update` · Relisez vos jeux A et B par leurs deux numéros. Comparez leurs descriptions avec celles des étapes 2 et 7. Laquelle a changé ?
+6. `-- insert-game-b` · Imaginez un nouveau jeu, appelé **B**. Créez sa fiche avec un titre, une courte description, `b.jpg` dans `img_src` et votre identifiant comme `creator_id`.
+7. `-- select-game-b` · Retrouvez B en cherchant votre numéro de compte dans `game.creator_id`. Relevez son numéro et vérifiez que `img_src` contient `b.jpg`.
+8. `-- update-game-b-image` · Remplacez `b.jpg` par `b2.jpg` dans `img_src`. Ciblez le jeu B dans `WHERE` avec le numéro relevé à l’étape 7.
+9. `-- select-games-after-update` · Affichez `id`, `title` et `img_src` pour A et B en utilisant leurs deux numéros. Comparez avec les étapes 2 et 7. Vérifiez que seule l’image de B a changé.
 10. `-- select-partner-game-b` · Dès que votre partenaire a créé B, retrouvez-le par son numéro de créateur. Notez le numéro et lisez la description de ce jeu.
 
 #### Aimer un jeu et échanger des commentaires

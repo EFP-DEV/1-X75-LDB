@@ -5,14 +5,14 @@ Sur Pinterest, Sam (11) travaille avec Léa (12). Leurs épingles A et B portent
 | Étape | Pinterest · X75 A | Steam · X75 B |
 |---|---|---|
 | 1 | ``SELECT id, nickname FROM `user` WHERE nickname = 'sam';`` | ``SELECT id, nickname FROM `user` WHERE id = 11;`` |
-| 2 | ``SELECT id, label FROM board WHERE creator_id = 11;`` | ``SELECT id, title, description FROM `game` WHERE creator_id = 1 ORDER BY title;`` |
+| 2 | ``SELECT id, label FROM board WHERE creator_id = 11;`` | ``SELECT id, title, description, img_src FROM `game` WHERE creator_id = 1 ORDER BY title;`` |
 | 3 | ``SELECT id, nickname FROM `user` WHERE nickname = 'lea';`` | ``SELECT id, nickname FROM `user` WHERE id = 12;`` |
 | 4 | ``SELECT id, label FROM board WHERE creator_id = 12;`` | ``SELECT id, title, description FROM `game` WHERE id = 4;`` |
 | 5 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('A', 'a.jpg', 11);`` | ``INSERT INTO `collaboration` (game_id, user_id, `role`) VALUES (1, 11, 'dev'), (4, 11, 'edit');`` |
-| 6 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('B', 'b.jpg', 11);`` | ``INSERT INTO `game` (title, description, creator_id) VALUES ('Les îles', 'Un jeu de navigation.', 11);`` |
-| 7 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT id, title, description FROM `game` WHERE creator_id = 11;`` |
-| 8 | ``UPDATE pin SET img_src = 'b2.jpg' WHERE id = 102;`` | ``UPDATE `game` SET description = 'Explorez trois archipels.' WHERE id = 102;`` |
-| 9 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT id, title, description FROM `game` WHERE id IN (1, 102);`` |
+| 6 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('B', 'b.jpg', 11);`` | ``INSERT INTO `game` (title, description, img_src, creator_id) VALUES ('Les îles', 'Un jeu de navigation.', 'b.jpg', 11);`` |
+| 7 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT id, title, img_src FROM `game` WHERE creator_id = 11;`` |
+| 8 | ``UPDATE pin SET img_src = 'b2.jpg' WHERE id = 102;`` | ``UPDATE `game` SET img_src = 'b2.jpg' WHERE id = 102;`` |
+| 9 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT id, title, img_src FROM `game` WHERE id IN (1, 102);`` |
 | 10 | ``SELECT id, label, creator_id FROM pin WHERE creator_id = 12;`` | ``SELECT id, title, description FROM `game` WHERE creator_id = 12;`` |
 | 11 | ``INSERT INTO `like` (user_id, pin_id) VALUES (11, 201);`` | ``INSERT INTO `like` (user_id, game_id) VALUES (11, 4);`` |
 | 12 | ``INSERT INTO `comment` (label, user_id, pin_id) VALUES ('Quelle est la date de sortie ?', 11, 201);`` | ``INSERT INTO `comment` (label, user_id, game_id) VALUES ('Qui faut-il interroger sur le pont du ferry ?', 11, 4);`` |

@@ -23,6 +23,7 @@ CREATE TABLE `game` (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   title VARCHAR(320) NOT NULL,
   description TEXT NULL,
+  img_src VARCHAR(255) NULL,
   creator_id INT UNSIGNED NOT NULL COMMENT 'Compte qui a créé le jeu',
 
   PRIMARY KEY (id)
@@ -72,13 +73,13 @@ SELECT id, nickname FROM `user` WHERE nickname = 'sam';
 -- On attend l’identifiant 1 pour sam, premier compte inséré après la création des tables.
 -- Les SELECT permettent de vérifier cette hypothèse à l’écran. Même si la valeur affichée
 -- est différente, l’INSERT ci-dessous utilise 1 pour les sept jeux.
-INSERT INTO `game` (title, description, creator_id) VALUES
-  ('Orin méje', 'À Lagos, reconstituez une émission de radio à partir de sept bandes de musique de rue. Entre deux morceaux, la voix d’un receveur de bus s’éloigne sur une bande et se rapproche sur la suivante.', 1),
-  ('No mesmo embalo', 'Deux équipes de skate échangent leurs films entre São Paulo et Marseille. Ajustez la vitesse et l’angle de chaque figure pour qu’un saut commencé dans une ville se termine dans l’autre.', 1),
-  ('織りかけの手紙', 'Entre Kyoto et Glasgow, deux branches d’une famille s’envoient une étoffe inachevée. À chaque tour, prolongez le motif sur l’endroit et tissez une lettre sur l’envers.', 1),
-  ('Tadı damağımda', 'À bord d’un ferry d’Istanbul, retrouvez à deux la recette du cuisinier parti à la retraite. En cuisine, l’un goûte le bouillon. Sur le pont, l’autre interroge les habitués.', 1),
-  ('Cuando baja el agua', 'Chaque été, les eaux d’un réservoir andin se retirent et découvrent les rues d’un village. Explorez-les à pied et choisissez un lieu à rebâtir sur les hauteurs pour ses anciens habitants.', 1),
-  ('Nebenan auf Seite B', 'Dans une collection de disques passée de Detroit à Berlin, retrouvez deux soirées où le même morceau a été joué. Superposez les enregistrements et écoutez leur écho pour retracer l’agrandissement du club.', 1),
-  ('Ngā matapihi', 'Inclinez un plateau en bois pour guider le dernier tram postal sur les collines de Wellington. À chaque lettre livrée, une fenêtre s’allume et révèle la pente du prochain tronçon.', 1);
+INSERT INTO `game` (title, description, img_src, creator_id) VALUES
+  ('Orin méje', 'À Lagos, reconstituez une émission de radio à partir de sept bandes de musique de rue. Entre deux morceaux, la voix d’un receveur de bus s’éloigne sur une bande et se rapproche sur la suivante.', 'radio.jpg', 1),
+  ('No mesmo embalo', 'Deux équipes de skate échangent leurs films entre São Paulo et Marseille. Ajustez la vitesse et l’angle de chaque figure pour qu’un saut commencé dans une ville se termine dans l’autre.', 'skate.jpg', 1),
+  ('織りかけの手紙', 'Entre Kyoto et Glasgow, deux branches d’une famille s’envoient une étoffe inachevée. À chaque tour, prolongez le motif sur l’endroit et tissez une lettre sur l’envers.', 'etoffe.jpg', 1),
+  ('Tadı damağımda', 'À bord d’un ferry d’Istanbul, retrouvez à deux la recette du cuisinier parti à la retraite. En cuisine, l’un goûte le bouillon. Sur le pont, l’autre interroge les habitués.', 'ferry.jpg', 1),
+  ('Cuando baja el agua', 'Chaque été, les eaux d’un réservoir andin se retirent et découvrent les rues d’un village. Explorez-les à pied et choisissez un lieu à rebâtir sur les hauteurs pour ses anciens habitants.', 'village.jpg', 1),
+  ('Nebenan auf Seite B', 'Dans une collection de disques passée de Detroit à Berlin, retrouvez deux soirées où le même morceau a été joué. Superposez les enregistrements et écoutez leur écho pour retracer l’agrandissement du club.', 'disque.jpg', 1),
+  ('Ngā matapihi', 'Inclinez un plateau en bois pour guider le dernier tram postal sur les collines de Wellington. À chaque lettre livrée, une fenêtre s’allume et révèle la pente du prochain tronçon.', 'tram.jpg', 1);
 
 COMMIT;
