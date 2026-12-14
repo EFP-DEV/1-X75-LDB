@@ -107,7 +107,7 @@ classDiagram
 
 #### Dernière lecture individuelle
 
-20. `-- select-partner-game-a-comments` · Relisez l’échange de votre binôme sous le jeu A du partenaire. Filtrez sur le numéro du jeu et sur vos deux numéros d’auteur avec `user_id IN (..., ...)`. Triez par `created_on`, puis par `id`. Vérifiez la succession question, réponse, remerciement. Gardez le texte de la réponse pour vérifier la jointure de l’après-midi.
+20. `-- select-partner-game-a-comments` · Relisez l’échange de votre binôme sous le jeu A du partenaire. Filtrez sur le numéro du jeu et sur vos deux numéros d’auteur avec `user_id IN (..., ...)`. Triez par `created_on`, puis par `id`. Vérifiez la succession question, réponse, remerciement. Gardez le texte de la réponse pour retrouver son auteur cet après-midi.
 21. `-- select-partner-game-b-comments` · Avec les mêmes auteurs et le même tri, relisez les commentaires de son jeu B. Vérifiez que la question déplacée porte toujours le numéro relevé à l’étape 18.
 
 ```mermaid
@@ -115,4 +115,4 @@ classDiagram
     Jeu "1" -- "0..*" Commentaire : reçoit
 ```
 
-Remettez `session_07_steam.sql` et gardez votre copie pour les [jointures de l’après-midi](session_07_steam_X75B.md).
+Remettez `session_07_steam.sql` et gardez votre copie pour les [lectures de l’après-midi](session_07_steam_X75B.md).
