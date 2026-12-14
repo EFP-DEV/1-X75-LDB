@@ -46,8 +46,4 @@ Vous apprendrez à réaliser ces opérations, à vérifier leurs résultats et �
 
 ## Organisation
 
-Le cours comprend **12 séances** :
-
-- **10 séances d’apprentissage et de pratique** ;
-- **1 séance de révision générale**, sans matière nouvelle ;
-- **1 examen pratique individuel**.
+Chaque groupe dispose de **12 séances de 4 heures**. Les onze premières sont consacrées aux apprentissages et aux travaux pratiques. Le travail prévu pour la séance 6 se déroule sur deux jours et constitue les séances 6 et 7. La douzième séance est l’examen pratique individuel.

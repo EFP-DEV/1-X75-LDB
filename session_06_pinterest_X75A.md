@@ -1,4 +1,8 @@
-# Séance 6 — Des écritures aux jointures sur Pinterest
+# Séances 6 et 7 — Des écritures aux jointures sur Pinterest
+
+X75 A · 09/12 et 10/12 · soir
+
+Le groupe a construit la structure de la base Pinterest et manipulé les données. Le MCD reste à dessiner.
 
 En séance 5, vous avez suivi le numéro de client d’une adresse pour retrouver son destinataire. Aujourd’hui, vous suivrez le numéro d’auteur d’un commentaire pour retrouver son pseudo. [Jointure entre une adresse et son destinataire](session_05.md#4-afficher-ladresse-et-son-destinataire)
 

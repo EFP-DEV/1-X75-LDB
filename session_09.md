@@ -136,6 +136,6 @@ Les bases **documentaires** font partie des familles dites **NoSQL**. D’autres
 
 ### Repère pour la séance 10
 
-Reprenez le MCD du catalogue que vous venez de dessiner. Pour préparer son MLD, placez la référence au propriétaire dans `collection` et celle au responsable dans `fiche`. Retrouvez sur le dessin les deux associations qui donnent `fiche_tag` et `collection_fiche`. Dans chacune de ces tables, le couple des références forme une clé primaire composée. Retirer un lien conserve les deux éléments qu’il reliait. Le `LEFT JOIN` utilisé pour l’épingle sans mention en [séance 6](session_06.md) permet aussi de retrouver la collection « À découvrir » avec zéro fiche.
+Reprenez le MCD du catalogue que vous venez de dessiner. Pour préparer son MLD, placez la référence au propriétaire dans `collection` et celle au responsable dans `fiche`. Retrouvez sur le dessin les deux associations qui donnent `fiche_tag` et `collection_fiche`. Dans chacune de ces tables, le couple des références forme une clé primaire composée. Retirer un lien conserve les deux éléments qu’il reliait. Le `LEFT JOIN` utilisé pour l’épingle sans mention en [séance 6](session_06_pinterest_X75A.md) permet aussi de retrouver la collection « À découvrir » avec zéro fiche.
 
 Conservez ce MLD avec les règles de publication et de suppression du catalogue. Vous les traduirez en SQL en [séance 10](session_10.md).
