@@ -37,4 +37,4 @@ When the user invokes `coplan`, provide commands within 10 seconds that the user
 - Start by inspecting `git status --short --untracked-files=all`, `git diff --cached --stat` and `git diff --stat`.
 - Group related changes into meaningful commits. Stage whole files only in the proposed commands and preserve all pending work.
 - Read targeted diffs or new-file excerpts only when needed and time permits. Stop inspecting once every pending file has a group. Use broader groups if needed to meet the time limit. Skip code review, tests, unrelated files and repeat reads of unchanged files.
-- Return one copyable shell block without extra explanation. Start with `cd /var/www/EFP/1-X75-LDB`, separate commit groups with blank lines and finish with `git status --short --untracked-files=all`.
+- Return one copyable shell block without extra explanation. Start with `cd /var/www/EFP/1-X75-LDB`, separate commit groups with blank lines and finish with `codex`.
