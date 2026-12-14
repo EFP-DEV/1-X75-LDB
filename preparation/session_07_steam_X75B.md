@@ -44,7 +44,7 @@ ORDER BY mentions DESC, g.id;
 
 Pour la troisième requête, faire prévoir le résultat si on relie `collaboration` par `user_id` seul. Les deux participations de l’élève correspondraient à sa mention. En ajoutant `game_id`, on retrouve uniquement son rôle sur le jeu aimé.
 
-Les sept fiches de sam restent visibles. Le total de leurs mentions correspond au nombre d’élèves ayant réalisé l’étape 11 une fois. Le jeu A du partenaire en reçoit au moins une. Plusieurs binômes peuvent avoir aimé le même jeu. Pour B, la jointure conserve une ligne dont `l.user_id` vaut `NULL`. Les deux comptages donnent respectivement 1 et 0 pour B. Garder les huit totaux pour la troisième intervention.
+Les sept fiches de sam restent visibles. Le total de leurs mentions correspond au nombre d’élèves ayant réalisé l’étape 11 une fois. Le jeu A du partenaire en reçoit au moins une. Plusieurs binômes peuvent avoir aimé le même jeu. Pour B, la jointure conserve une ligne dont `l.user_id` vaut `NULL`. Les deux comptages donnent respectivement 1 et 0 pour B. Avant la première intervention, indiquer à la classe le nombre d’élèves ayant ajouté leur mention, le numéro du jeu B du binôme de démonstration et son compteur.
 
 ## Intervention 1 · Trois fiches de jeu arrivent
 
@@ -110,4 +110,4 @@ INSERT INTO `like` (user_id, game_id)
 VALUES (id_utilisateur, id_jeu_b_partenaire);
 ```
 
-Indiquer à toute la classe le numéro du jeu B du binôme de démonstration. Reprendre la cinquième requête avec ce numéro. B passe de zéro à une mention. Comparer les sept autres totaux avec ceux relevés avant les interventions. Joindre `like` à `user` pour lire le pseudo et à `game` pour afficher le titre.
+Reprendre la cinquième requête avec le numéro du jeu B de démonstration relevé au départ. Faire comparer les deux comptages de mentions pour ce jeu. B passe de zéro à une mention. Joindre `like` à `user` pour lire le pseudo et à `game` pour afficher le titre.
