@@ -19,6 +19,7 @@ Do not view images. Image inspection takes too much time; rely on available text
 - Read it before creating or updating lessons, exercises, demonstrations, revision material or assessments.
 - Align learning objectives and activities with its requirements. Ensure that the course as a whole covers all listed competencies; each lesson contributes according to its place in the progression.
 - Include opportunities to perform the operations, verify their results and explain the choices made.
+- Give each student instruction a concrete purpose. Ask students to write down a value when they will use it in a query, check a result, compare observations or explain a choice. When they can make the check on screen, ask them to do it there. Refer back to values already recorded.
 - Use [index.md](index.md) for the planned sequence of lessons and the module organisation.
 - If a lesson or the planned sequence conflicts with the référentiel, use the référentiel to determine the required coverage and flag the discrepancy.
 
