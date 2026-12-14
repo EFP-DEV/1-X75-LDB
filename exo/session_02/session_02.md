@@ -63,17 +63,17 @@ La seconde partie reprend les huit scénarios de l’[exercice de modélisation 
 
 Après avoir terminé la papeterie, continuez avec le même binôme. Choisissez **un seul scénario parmi les huit** et décrivez **deux tables principales**. Dessinez un cadre par table sur papier ou dans un document commun nommé `session_02_tables`. Chaque cadre porte le nom de la table et contient ses champs. Complétez la description de tous les champs de ces deux tables avec le tableau guide ci-dessous.
 
-Le minimum comprend **deux enregistrements fictifs par table, soit quatre au total**, leur vérification manuelle et la justification des choix. Notez les tables supplémentaires, les relations nécessaires et les questions ouvertes sans devoir les développer. Chaque membre du binôme doit pouvoir expliquer individuellement une table.
+Le minimum comprend **deux enregistrements fictifs par table, soit quatre au total**, leur vérification manuelle et la justification des choix. Notez aussi les noms des tables supplémentaires, les relations nécessaires et vos questions. Chaque membre du binôme doit pouvoir expliquer individuellement une table.
 
 Pendant les exercices de séance 2, les retours brefs servent à préciser un champ, vérifier un exemple ou résoudre une difficulté. Ils sont distincts de la correction collective des huit scénarios, prévue en séance 3 après la présentation de la méthode de choix des champs.
 
 ### Pour aller plus loin — facultatif
 
-Lorsque le minimum est terminé et vérifié, choisissez soit de développer des tables supplémentaires du même scénario, soit de traiter un autre scénario avec la même démarche sur deux tables. Les autres scénarios constituent une réserve d’entraînement : **il n’est pas demandé de terminer les huit**.
+Une fois vos deux tables vérifiées, vous pouvez détailler une table supplémentaire du même scénario ou appliquer la même démarche à deux tables d’un autre scénario.
 
-### Pour la séance 3 — aucun devoir
+### À apporter en séance 3
 
-Apportez `papeterie_champs.xlsx` et `session_02_tables`, y compris les propositions inachevées et les questions ouvertes. Aucun travail supplémentaire ni achèvement à domicile n’est demandé. En séance 3, vous découvrirez une méthode pour justifier vos choix de champs, puis vous l’utiliserez pour discuter les huit scénarios, même ceux que vous n’avez pas traités.
+Apportez `papeterie_champs.xlsx` et `session_02_tables` tels qu’ils sont à la fin de la séance 2, avec vos questions. En séance 3, vous découvrirez une méthode pour justifier vos choix de champs, puis vous l’utiliserez en classe pour discuter les huit scénarios.
 
 ### Travail demandé sur les deux tables choisies
 
@@ -83,9 +83,9 @@ Apportez `papeterie_champs.xlsx` et `session_02_tables`, y compris les propositi
 4. Proposer deux enregistrements fictifs par table, soit quatre au total, pour vérifier manuellement la description. Les exemples inventés sont identifiés comme tels.
 5. Justifier les choix et noter les questions qui restent ouvertes.
 
-Les types restent exprimés en mots : texte, nombre entier, nombre décimal, date ou date et heure selon le besoin. Aucun script SQL n’est demandé. Une longueur de texte s’exprime en caractères ; lorsqu’aucune limite n’est justifiée, on écrit « à déterminer » avec la question à résoudre.
+Dans la colonne « Type », écrivez en toutes lettres le type choisi pour chaque champ (texte, nombre entier, nombre décimal, date ou date et heure). Pour un texte, indiquez la longueur en caractères. Si elle reste à déterminer, écrivez « à déterminer » et notez la question à résoudre.
 
-Les clés et les relations seront formalisées en séance 5. Lorsqu’un besoin implique plusieurs valeurs ou plusieurs événements, on le note et on nomme les tables supplémentaires nécessaires, sans devoir décrire leurs champs dans le minimum demandé. Les clés étrangères et les multiplicités UML ne sont pas exigées ici. Un historique complet ne se réduit pas à un compteur et à une dernière date.
+Lorsqu’un besoin implique plusieurs valeurs ou plusieurs événements, notez ce qu’il faut conserver et nommez la table correspondante. Par exemple, pour suivre les commandes d’un client, prévoyez une table où chaque commande a sa propre ligne. En séance 5, vous utiliserez les clés pour relier les tables.
 
 ### Tableau guide
 

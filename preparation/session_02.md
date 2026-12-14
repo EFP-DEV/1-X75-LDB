@@ -20,7 +20,7 @@ La suite reprend les **huit scénarios de l’exercice de 2025-2026**, intégré
 
 Faire conserver le classeur de la première partie, puis commencer `session_02_tables` sur papier ou dans un document. Chaque binôme choisit un seul scénario parmi les huit. Le minimum est de décrire deux tables principales : cadres, sens d’une ligne et description de chaque champ (nom, type, longueur, caractère obligatoire et commentaire). Deux enregistrements fictifs par table, soit quatre au total, permettent une vérification manuelle et une justification. Les autres tables et relations nécessaires sont simplement notées.
 
-Après ce minimum vérifié, les binômes peuvent approfondir le même scénario ou en choisir un autre avec la même démarche sur deux tables. Ces prolongements sont facultatifs ; les huit scénarios ne sont pas un ensemble à terminer. Aucun devoir ni achèvement à domicile n’est demandé : apporter les travaux, même inachevés, et les questions en séance 3.
+Après vérification des deux tables, les binômes qui le souhaitent peuvent approfondir leur scénario ou en choisir un autre et y appliquer la même démarche. En fin de séance, faire conserver les travaux en l’état et les questions pour la séance 3.
 
 Les contextes sont : cinéma, librairie, blog, transport, langues du monde, commerce, hôpital et école. Le tableau guide sert de modèle de présentation. Pendant les exercices de séance 2, les retours brefs servent à préciser un champ, vérifier un exemple ou débloquer un binôme. Ils ne remplacent pas la correction collective de la séance 3. Les propositions y sont reprises dans une conversation fondée sur des situations concrètes ; le corrigé guide les questions, les relances et les décisions qui conduisent aux tables.
 
@@ -35,7 +35,7 @@ Les contextes sont : cinéma, librairie, blog, transport, langues du monde, comm
 
 ## Écart de progression dans le support ancien
 
-L’ancien exercice annonce des tables simples, mais plusieurs contraintes exigent des relations : langues officielles multiples, commandes d’un client, consultations, résultats académiques. La séance actuelle demande d’identifier ces besoins et de proposer les tables ; elle n’exige pas encore les clés étrangères, les multiplicités UML ou le SQL.
+Plusieurs scénarios amènent les élèves à décrire des relations. Un pays peut avoir plusieurs langues officielles, un client plusieurs commandes, un patient plusieurs consultations et un étudiant plusieurs résultats. Faire repérer ces besoins et nommer les tables correspondantes.
 
 Le corrigé ancien réduit parfois ces besoins à une valeur principale ou à un compteur. Ces réductions ne couvrent pas les scénarios complets. Le guide actuel fait émerger ces besoins par des questions sur des situations successives, conformément au référentiel sur la modélisation, les relations et la normalisation.
 
@@ -47,7 +47,7 @@ Chaque étudiant explique ce que représente une ligne d’une des deux tables d
 
 ## Préparer la correction collective de la séance 3
 
-La correction collective suit la présentation de la méthode et porte sur les huit scénarios, sans supposer que chaque binôme les a tous préparés. Elle reprend aussi les propositions inachevées. Le cinéma permet une première application collective et les langues approfondissent la recherche documentaire.
+Après la présentation de la méthode, toute la classe examine les huit scénarios à partir des propositions des binômes, même inachevées. Le cinéma permet une première application collective et les langues approfondissent la recherche documentaire.
 
 Partir des usages des étudiants, demander ce que le service doit savoir pour y répondre, puis distinguer les sujets et les événements décrits. Les réponses possibles du guide servent de relances ; elles ne constituent pas un dialogue à faire réciter. Les étudiants formulent progressivement eux-mêmes les questions.
 

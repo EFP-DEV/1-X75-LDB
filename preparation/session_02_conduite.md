@@ -39,10 +39,9 @@ Pendant les exercices de séance 2, faire des retours brefs pour préciser un ch
 - [ ] Faire construire deux enregistrements fictifs par table, soit quatre au total pour le minimum et les confronter aux descriptions.
 - [ ] Faire examiner une valeur absente et un dépassement de longueur, puis justifier la décision.
 - [ ] Faire relire les contraintes une à une : champ, table proposée ou besoin explicitement reporté aux relations.
-- [ ] Ne pas exiger de SQL, de clés étrangères ou de multiplicités UML à ce stade.
 - [ ] Faire expliquer individuellement une table et ses choix, avec les exemples sous les yeux.
 - [ ] Une fois le minimum vérifié, proposer au choix un approfondissement du même scénario ou un autre scénario avec deux tables. Ces travaux sont facultatifs.
-- [ ] Conserver le classeur de la papeterie et les dessins des tables, même inachevés, pour la séance 3. Aucun devoir ni achèvement à domicile n’est demandé.
+- [ ] En fin de séance, faire conserver le classeur de la papeterie et les dessins des tables en l’état pour les reprendre en séance 3.
 
 ## Préparation de la correction collective de la séance 3
 

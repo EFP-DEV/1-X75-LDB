@@ -121,7 +121,7 @@ Les textes doivent conserver les accents, les espaces et la ponctuation nécessa
 
 ## 5. Représenter les besoins qui dépassent une table
 
-Un client peut passer plusieurs commandes ; un patient peut avoir plusieurs consultations ; un pays peut avoir plusieurs langues officielles. Ces besoins ne disparaissent pas parce que les relations n’ont pas encore été étudiées.
+Un client peut passer plusieurs commandes, un patient peut avoir plusieurs consultations et un pays peut avoir plusieurs langues officielles.
 
 À cette étape, on relève les objets et événements qui nécessiteront des tables supplémentaires et on les nomme. Décrire leurs champs au-delà des deux tables principales relève de l’approfondissement facultatif. La séance 5 aborde les clés et les relations entre tables. En séance 6, on placera les multiplicités sur le diagramme de classes UML de Pinterest. Un compteur de commandes ne conserve ni leurs dates individuelles ni leur contenu. Une seule allergie ne représente pas un dossier qui doit en conserver plusieurs.
 
@@ -135,6 +135,6 @@ Pendant les exercices, les retours brefs permettent de préciser un champ, de v�
 
 Chaque étudiant explique le sens d’une ligne de table, les renseignements conservés et les choix de types, de longueurs et de champs obligatoires. Chaque contrainte du scénario est reliée à une proposition ou à un besoin à traiter avec les relations.
 
-On conserve `papeterie_champs.xlsx`, avec les feuilles `champs`, `decisions` et `commandes` limitées à A1 et A2, et `session_02_tables`, qui rassemble la seconde partie. Aucun devoir ni achèvement à domicile n’est demandé. Apportez aussi vos propositions inachevées et vos questions. Vous participerez à la correction des huit scénarios, même ceux que votre binôme n’a pas préparés.
+Pour la séance 3, apportez `papeterie_champs.xlsx`, avec les feuilles `champs`, `decisions` et `commandes` pour A1 et A2, ainsi que `session_02_tables`. Reprenez vos travaux tels qu’ils sont en fin de séance et gardez vos questions pour la correction collective des huit scénarios.
 
 Après la correction, vous combinerez vos propositions pour construire la table `personne`, puis vous pratiquerez le CRUD sur cette table : ajouter, lire, modifier et supprimer des données. L’étude formelle des clés et des relations est prévue en séance 5.

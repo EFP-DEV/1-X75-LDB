@@ -61,7 +61,7 @@ Pour chaque champ retenu, conservez : son nom, son sens, un exemple, son usage, 
 
 ## 3. Correction collective des huit scénarios de séance 2
 
-Chaque binôme devait travailler sur un scénario librement choisi, avec deux tables principales et deux enregistrements fictifs par table. Apportez vos propositions, même inachevées : aucun achèvement à domicile n’était demandé. La discussion collective couvre les huit situations ; vous participez aussi à celles que vous n’avez pas préparées.
+En séance 2, chaque binôme a choisi un scénario pour décrire deux tables principales avec deux enregistrements fictifs par table. Reprenez vos propositions là où vous en étiez. Toute la classe participe à la discussion des huit scénarios.
 
 Avant la discussion, choisissez en binôme un champ de votre scénario. Préparez une phrase pour expliquer à quelle question du client il répond et pourquoi vous avez choisi ce type. Si le choix reste ouvert, formulez la question que vous poseriez au client.
 
