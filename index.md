@@ -69,6 +69,7 @@ L’épreuve pratique individuelle se déroule sur une copie du catalogue, avec 
 
 - [Grafikart — Apprendre SQL de A à Z (playlist YouTube)](https://www.youtube.com/playlist?list=PLjwdMgw5TTLXXpRlzDZq7d8iS6YXgnslt)
 - [SQL Island](https://sql-island.informatik.uni-kl.de/) — Jeu disponible en français où l’on écrit des requêtes SQL pour s’échapper d’une île.
+- [Enquête SQL](https://cours.brosseau.ovh/jeux/enquete-sql.html)
 
 ## Archives
 
