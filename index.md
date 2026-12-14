@@ -65,6 +65,11 @@ La pratique qui dépend de l’infrastructure de l’EFP reste reportée à l’
 
 L’épreuve pratique individuelle se déroule sur une copie du catalogue, avec deux notices supplémentaires. Elle évalue l’exploitation et la modification des données, le diagnostic et la justification des corrections.
 
+## Liens
+
+- [Grafikart — Apprendre SQL de A à Z (playlist YouTube)](https://www.youtube.com/playlist?list=PLjwdMgw5TTLXXpRlzDZq7d8iS6YXgnslt)
+- [SQL Island](https://sql-island.informatik.uni-kl.de/) — Jeu disponible en français où l’on écrit des requêtes SQL pour s’échapper d’une île.
+
 ## Archives
 
 Les supports de l’année précédente sont conservés dans le dossier [2025-2026](2025-2026/). Le programme et les supports liés depuis cette page constituent la référence pour le module en cours.
