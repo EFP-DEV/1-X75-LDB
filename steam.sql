@@ -1,35 +1,63 @@
 -- X75 B - Steam lesson schema
 
+CREATE TABLE `user` (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  type ENUM('dev', 'edit') NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  nickname VARCHAR(50) NOT NULL,
+  full_name VARCHAR(320) DEFAULT NULL,
+  email VARCHAR(255) NOT NULL,
+  password VARCHAR(255) NOT NULL COMMENT 'Empreinte du mot de passe',
+  PRIMARY KEY (id),
+  UNIQUE (nickname)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE games (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   title VARCHAR(320) NOT NULL,
   description TEXT,
-  PRIMARY KEY (id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE languages (
-  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  name VARCHAR(60) NOT NULL,
+  creator_id INT UNSIGNED NOT NULL,
   PRIMARY KEY (id),
-  UNIQUE (name)
+  FOREIGN KEY (creator_id) REFERENCES `user` (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE game_languages (
+CREATE TABLE game_users (
   game_id INT UNSIGNED NOT NULL,
-  language_id INT UNSIGNED NOT NULL,
-  support_type ENUM('interface', 'subtitles', 'voice') NOT NULL,
-  PRIMARY KEY (game_id, language_id, support_type)
+  user_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (game_id, user_id),
+  FOREIGN KEY (game_id) REFERENCES games (id),
+  FOREIGN KEY (user_id) REFERENCES `user` (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE events (
   post_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   game_id INT UNSIGNED NOT NULL,
-  post_type VARCHAR(50) NOT NULL,
-  created_at DATE NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  post_type VARCHAR(50) NOT NULL DEFAULT 'news',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   title VARCHAR(100) NOT NULL,
   description TEXT,
   image VARCHAR(250),
-  like_count INT UNSIGNED NOT NULL DEFAULT 0,
-  comment_count INT UNSIGNED NOT NULL DEFAULT 0,
-  PRIMARY KEY (post_id)
+  PRIMARY KEY (post_id),
+  FOREIGN KEY (user_id) REFERENCES `user` (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `like` (
+  user_id INT UNSIGNED NOT NULL,
+  post_id INT UNSIGNED NOT NULL,
+  created_on TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, post_id),
+  FOREIGN KEY (user_id) REFERENCES `user` (id),
+  FOREIGN KEY (post_id) REFERENCES events (post_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `comment` (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  label VARCHAR(255) NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  post_id INT UNSIGNED NOT NULL,
+  created_on TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  FOREIGN KEY (user_id) REFERENCES `user` (id),
+  FOREIGN KEY (post_id) REFERENCES events (post_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,47 +1,43 @@
--- select-french-id
-SELECT id, name FROM languages WHERE name = 'French';
+-- select-user-id
+SELECT id, nickname FROM `user` WHERE nickname = 'votre_pseudo';
 
--- select-english-id
+-- select-game-id
+SELECT id, title FROM games WHERE creator_id = ...;
 
--- insert-game-a
+-- select-partner-user-id
 
--- insert-game-b
+-- select-partner-game-id
 
--- select-own-game-a
-SELECT id, title, description FROM games WHERE title = 'sam-A';
+-- insert-news-a
 
--- select-own-game-b
+-- insert-news-b
 
--- update-own-game-b-description
+-- select-own-news
 
--- select-own-game-a-after-update
+-- update-news-b-image
 
--- select-own-game-b-after-update
+-- select-own-news-after-update
 
--- select-partner-game-a
+-- select-partner-news
 
--- select-partner-game-b
+-- insert-like
 
--- insert-french-support
+-- insert-question
 
--- insert-english-support
+-- select-received-question
 
--- select-support-before-move
+-- insert-answer
 
--- insert-release-news
+-- select-partner-answer
 
--- insert-update-news
+-- insert-thanks
 
--- insert-demo-news
+-- insert-question-to-move
 
--- select-game-news
+-- select-question-id
 
--- select-support-to-move
+-- update-question-news
 
--- update-subtitles-game
+-- select-partner-news-a-comments
 
--- select-support-after-move
-
--- select-own-french-support-after-move
-
--- explain-support-key
+-- select-partner-news-b-comments
