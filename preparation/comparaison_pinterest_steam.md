@@ -5,15 +5,15 @@ Les deux insertions de mise en place pour Steam précèdent cette séquence. Les
 | Étape | Pinterest · X75 A | Steam · X75 B |
 |---|---|---|
 | 1 | ``SELECT id, nickname FROM `user` WHERE nickname = 'sam';`` | ``SELECT id, nickname FROM `user` WHERE nickname = 'sam';`` |
-| 2 | ``SELECT id, label FROM board WHERE creator_id = 11;`` | ``SELECT id, title FROM games WHERE creator_id = 11;`` |
+| 2 | ``SELECT id, label FROM board WHERE creator_id = 11;`` | ``SELECT id, title FROM `game` WHERE user_id = 11;`` |
 | 3 | ``SELECT id, nickname FROM `user` WHERE nickname = 'lea';`` | ``SELECT id, nickname FROM `user` WHERE nickname = 'lea';`` |
-| 4 | ``SELECT id, label FROM board WHERE creator_id = 12;`` | ``SELECT id, title FROM games WHERE creator_id = 12;`` |
-| 5 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('A', 'a.jpg', 11);`` | ``INSERT INTO events (title, image, user_id, game_id) VALUES ('A', 'a.jpg', 11, 41);`` |
-| 6 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('B', 'b.jpg', 11);`` | ``INSERT INTO events (title, image, user_id, game_id) VALUES ('B', 'b.jpg', 11, 41);`` |
-| 7 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT post_id, title, image, user_id FROM events WHERE user_id = 11;`` |
-| 8 | ``UPDATE pin SET img_src = 'b2.jpg' WHERE id = 102;`` | ``UPDATE events SET image = 'b2.jpg' WHERE post_id = 102;`` |
-| 9 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT post_id, title, image, user_id FROM events WHERE user_id = 11;`` |
-| 10 | ``SELECT id, label, creator_id FROM pin WHERE creator_id = 12;`` | ``SELECT post_id, title, user_id FROM events WHERE user_id = 12;`` |
+| 4 | ``SELECT id, label FROM board WHERE creator_id = 12;`` | ``SELECT id, title FROM `game` WHERE user_id = 12;`` |
+| 5 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('A', 'a.jpg', 11);`` | ``INSERT INTO `post` (title, image, user_id, game_id) VALUES ('A', 'a.jpg', 11, 41);`` |
+| 6 | ``INSERT INTO pin (label, img_src, creator_id) VALUES ('B', 'b.jpg', 11);`` | ``INSERT INTO `post` (title, image, user_id, game_id) VALUES ('B', 'b.jpg', 11, 41);`` |
+| 7 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT id, title, image, user_id FROM `post` WHERE user_id = 11;`` |
+| 8 | ``UPDATE pin SET img_src = 'b2.jpg' WHERE id = 102;`` | ``UPDATE `post` SET image = 'b2.jpg' WHERE id = 102;`` |
+| 9 | ``SELECT id, label, img_src, creator_id FROM pin WHERE creator_id = 11;`` | ``SELECT id, title, image, user_id FROM `post` WHERE user_id = 11;`` |
+| 10 | ``SELECT id, label, creator_id FROM pin WHERE creator_id = 12;`` | ``SELECT id, title, user_id FROM `post` WHERE user_id = 12;`` |
 | 11 | ``INSERT INTO `like` (user_id, pin_id) VALUES (11, 201);`` | ``INSERT INTO `like` (user_id, post_id) VALUES (11, 201);`` |
 | 12 | ``INSERT INTO `comment` (label, user_id, pin_id) VALUES ('Quelle est la date de sortie ?', 11, 201);`` | ``INSERT INTO `comment` (label, user_id, post_id) VALUES ('Quelle est la date de sortie ?', 11, 201);`` |
 | 13 | ``SELECT id, label, user_id FROM `comment` WHERE pin_id = 101;`` | ``SELECT id, label, user_id FROM `comment` WHERE post_id = 101;`` |

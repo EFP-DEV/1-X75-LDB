@@ -13,10 +13,10 @@ Formez un binôme. Chacun représente un développeur ou un éditeur, publie deu
 Importez une fois la [structure Steam](steam.sql) dans une base de classe vide. Chaque élève prépare son compte et un jeu en adaptant les deux insertions ci-dessous. Choisissez un pseudo distinct, un nom fictif et le rôle `dev` ou `edit`. Exécutez les deux requêtes dans cet ordre dans le même envoi à phpMyAdmin. `LAST_INSERT_ID()` reprend le numéro du compte que vous venez de créer.
 
 ```sql
-INSERT INTO `user` (type, name, nickname, email, password)
+INSERT INTO `user` (type, full_name, nickname, email, password)
 VALUES ('dev', 'Studio du Canal', 'sam', 'sam@example.org', '!');
 
-INSERT INTO games (title, creator_id)
+INSERT INTO `game` (title, user_id)
 VALUES ('Traversée', LAST_INSERT_ID());
 ```
 

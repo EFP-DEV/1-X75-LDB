@@ -2,7 +2,7 @@
 SELECT id, nickname FROM `user` WHERE nickname = 'votre_pseudo';
 
 -- select-game-id
-SELECT id, title FROM games WHERE creator_id = ...;
+SELECT id, title FROM `game` WHERE user_id = ...;
 
 -- select-partner-user-id
 
