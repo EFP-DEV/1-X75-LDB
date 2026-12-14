@@ -6,18 +6,48 @@ Le groupe a construit la [base Steam collaborative](steam_collaborative.sql) et 
 
 ## Séance 7 — 15/12 au matin — manipulation des données
 
-Formez un binôme. Chacun représente un développeur ou un éditeur, publie deux actualités pour son jeu et échange avec son partenaire dans les commentaires.
+### Lire le schéma Steam simplifié
 
-### Mise en place commune
+Chaque jeu a une fiche qui indique son titre et le compte qui l’a créée. Les autres comptes peuvent collaborer au jeu, l’aimer et le commenter. En comptant les réactions associées à sa fiche, on obtient le nombre de mentions « J’aime » et de commentaires du jeu.
 
-Importez une fois la [structure Steam](steam.sql) dans une base de classe vide. Chaque élève prépare son compte et un jeu en adaptant les deux insertions ci-dessous. Choisissez un pseudo distinct, un nom fictif et le rôle `dev` ou `edit`. Exécutez les deux requêtes dans cet ordre dans le même envoi à phpMyAdmin. `LAST_INSERT_ID()` reprend le numéro du compte que vous venez de créer.
+Ouvrez [steam.sql](steam.sql). Pour chacune des cinq tables, dites ce que représente une ligne, puis repérez les champs qui la relient aux autres tables.
+
+| Table | Que représente une ligne ? | Champs à retrouver après `id` |
+|---|---|---|
+| `user` | Un compte de développeur (`dev`) ou d’éditeur (`edit`). | `type`, `nickname`, `full_name`, `email`, `password` (empreinte du mot de passe) |
+| `game` | Un jeu dont un compte a créé la fiche. | `title`, `description`, `creator_id` (créateur de la fiche) |
+| `collaboration` | La participation d’un compte à un jeu. | `game_id` (jeu), `user_id` (collaborateur) |
+| `like` | Une mention « J’aime » sur un jeu. | `game_id` (jeu aimé), `user_id` (compte qui l’aime), `created_on` |
+| `comment` | Un message écrit sous la fiche d’un jeu. | `label` (texte), `game_id` (jeu commenté), `user_id` (auteur), `created_on` |
+
+Dans chaque table, `PRIMARY KEY (id)` identifie une ligne et `AUTO_INCREMENT` attribue son numéro à l’insertion. Dans `game`, repérez le titre obligatoire et la description facultative. Dans `like` et `comment`, repérez la date renseignée par défaut. Pour retrouver le créateur d’une fiche de jeu, cherchez dans `user` le compte dont l’`id` correspond au `creator_id` du jeu.
+
+**Vérifier au tableau.** Sam (compte 11) crée le jeu 41. Léa (compte 12) y collabore et y écrit le commentaire 301. En binôme, placez ces quatre numéros dans `game`, `collaboration` et `comment`. Si Léa déplace son message sous le jeu 42, quelle valeur change ? Montrez comment retrouver le même commentaire et son auteur après le déplacement.
+
+### Tirage des rôles et création des comptes
+
+Pour préparer la base commune, le professeur importe une fois la [structure Steam](steam.sql) dans une base de classe vide.
+
+Chaque élève reçoit par tirage au sort le rôle de développeur (`dev`) ou d’éditeur (`edit`). Adaptez l’exemple avec votre rôle, un nom fictif, un pseudo et une adresse fictive. Dans phpMyAdmin, envoyez les deux requêtes ensemble pour créer votre compte et lire le numéro qui vient de vous être attribué.
 
 ```sql
 INSERT INTO `user` (type, full_name, nickname, email, password)
 VALUES ('dev', 'Studio du Canal', 'sam', 'sam@example.org', '!');
 
-INSERT INTO `game` (title, user_id)
-VALUES ('Traversée', LAST_INSERT_ID());
+SELECT LAST_INSERT_ID() AS mon_id;
+```
+
+Notez la valeur de `mon_id`. Pour les séances sur Steam, ce numéro vous identifie auprès de la classe et dans les requêtes.
+
+### Mise en place commune
+
+Gardez votre binôme. Chacun représente un développeur ou un éditeur, crée deux fiches de jeu et échange avec son partenaire dans les commentaires.
+
+Créez votre premier jeu, appelé **A** dans la suite de l’exercice. Choisissez son titre et remplacez les points de suspension par le numéro de compte que vous avez noté.
+
+```sql
+INSERT INTO `game` (title, creator_id)
+VALUES ('Traversée', ...);
 ```
 
 ### Travail individuel · 1 h 15 à 1 h 30
@@ -27,7 +57,7 @@ Remettez votre [fichier de requêtes](exo/session_07/session_07_steam_a_complete
 
 #### Retrouver les deux comptes et les deux jeux
 
-1. `-- select-user-id` · Retrouvez votre compte par son pseudo.
+1. `-- select-user-id` · Utilisez votre numéro de compte pour vérifier le rôle enregistré.
 2. `-- select-game-id` · Utilisez votre numéro de compte pour retrouver votre jeu. Notez son numéro et son titre.
 
 ```mermaid
@@ -35,60 +65,56 @@ classDiagram
     Utilisateur "1" -- "0..*" Jeu : crée
 ```
 
-3. `-- select-partner-user-id` · Échangez vos pseudos. Retrouvez le numéro de compte de votre partenaire.
-4. `-- select-partner-game-id` · Retrouvez le numéro et le titre de son jeu avec son numéro de compte.
+3. `-- select-partner-user-id` · Échangez vos numéros de compte. Affichez le rôle de votre partenaire à partir du numéro reçu.
+4. `-- select-partner-game-id` · Retrouvez son jeu A avec son numéro de compte. Attendez que chacun ait noté les deux numéros de jeu avant de continuer.
 
-#### Publier deux actualités et les retrouver
+#### Collaborer au jeu du partenaire et créer un second jeu
 
-5. `-- insert-news-a` · Publiez votre actualité A. Renseignez son titre, son image, votre identifiant et le numéro de votre jeu.
-6. `-- insert-news-b` · Publiez votre actualité B avec l’image b.jpg pour le même jeu.
-7. `-- select-own-news` · Retrouvez vos deux actualités par votre numéro de compte. Relevez leurs numéros.
+5. `-- insert-collaboration` · Inscrivez-vous comme collaborateur du jeu A de votre partenaire dans `collaboration`. Quels numéros représentent le jeu et le collaborateur ?
 
 ```mermaid
 classDiagram
-    class Actualite["Actualité"]
-    Utilisateur "1" -- "0..*" Actualite : publie
+    Utilisateur "0..*" -- "0..*" Jeu : collabore à
 ```
 
-8. `-- update-news-b-image` · Remplacez l’image de votre actualité B par b2.jpg en ciblant son numéro.
-9. `-- select-own-news-after-update` · Relisez vos deux actualités et vérifiez que seule l’image de B a changé.
-10. `-- select-partner-news` · Retrouvez les deux actualités de votre partenaire par son numéro de compte. Notez les numéros de A et de B.
+6. `-- insert-game-b` · Créez votre jeu B avec un autre titre, une courte description et votre identifiant comme `creator_id`.
+7. `-- select-own-games` · Retrouvez vos deux jeux par votre numéro de compte. Affichez leurs numéros, titres et descriptions.
+8. `-- update-game-b-description` · Modifiez la description de B en ciblant son numéro.
+9. `-- select-own-games-after-update` · Relisez vos deux jeux et vérifiez que seule la description de B a changé.
+10. `-- select-partner-games` · Retrouvez les deux jeux de votre partenaire avec son numéro de compte. Identifiez A par le numéro noté à l’étape 4 et relevez celui de B.
 
-#### Aimer une actualité et échanger des commentaires
+#### Aimer un jeu et échanger des commentaires
 
-11. `-- insert-like` · Aimez son actualité A.
+11. `-- insert-like` · Aimez son jeu A. Dans `like`, indiquez votre `user_id` et son `game_id`.
 
 ```mermaid
 classDiagram
-    class Actualite["Actualité"]
-    Utilisateur "0..*" -- "0..*" Actualite : aime
+    Utilisateur "0..*" -- "0..*" Jeu : aime
 ```
 
-12. `-- insert-question` · Posez une question sous son actualité A.
-13. `-- select-received-question` · Lisez la question reçue sous votre propre actualité A.
-14. `-- insert-answer` · Répondez à votre partenaire sous votre propre actualité A.
-15. `-- select-partner-answer` · Relisez les commentaires de son actualité A pour retrouver sa réponse à votre question.
-16. `-- insert-thanks` · Remerciez votre partenaire sous son actualité A.
+12. `-- insert-question` · Posez une question sous son jeu A.
+13. `-- select-received-question` · Lisez la question reçue sous votre propre jeu A.
+14. `-- insert-answer` · Répondez à votre partenaire sous votre jeu A.
+15. `-- select-partner-answer` · Relisez les commentaires de son jeu A pour retrouver sa réponse à votre question.
+16. `-- insert-thanks` · Remerciez votre partenaire sous son jeu A.
 
 ```mermaid
 classDiagram
     Utilisateur "1" -- "0..*" Commentaire : écrit
 ```
 
-17. `-- insert-question-to-move` · Écrivez une autre question, destinée à son actualité B. Saisissez-la d’abord sous son actualité A.
-18. `-- select-question-id` · Retrouvez le numéro de cette deuxième question par son texte, votre identifiant et le numéro de son actualité A.
-19. `-- update-question-news` · Déplacez cette question sur son actualité B en ciblant le numéro du commentaire.
+17. `-- insert-question-to-move` · Écrivez une autre question, destinée à son jeu B. Saisissez-la d’abord sous son jeu A.
+18. `-- select-question-id` · Retrouvez le numéro de cette deuxième question par son texte, votre identifiant et le numéro de son jeu A.
+19. `-- update-question-game` · Déplacez la question sur son jeu B en modifiant `game_id`. Ciblez le commentaire par son numéro.
 
 #### Dernière lecture individuelle
 
-20. `-- select-partner-news-a-comments` · Relisez les commentaires de son actualité A par date puis par numéro. Vérifiez la succession question, réponse, remerciement.
-21. `-- select-partner-news-b-comments` · Relisez de même les commentaires de son actualité B. Expliquez à votre partenaire comment son numéro permet de reconnaître la question déplacée.
+20. `-- select-partner-game-a-comments` · Relisez les commentaires de son jeu A par date puis par numéro. Vérifiez la succession question, réponse, remerciement.
+21. `-- select-partner-game-b-comments` · Relisez de même les commentaires de son jeu B. Vérifiez que la question déplacée porte toujours le numéro relevé à l’étape 18.
 
 ```mermaid
 classDiagram
-    class Actualite["Actualité"]
-    Actualite "1" -- "0..*" Commentaire : reçoit
+    Jeu "1" -- "0..*" Commentaire : reçoit
 ```
-
 
 Gardez les deux derniers résultats pour les [jointures de l’après-midi](session_07_steam_X75B.md).

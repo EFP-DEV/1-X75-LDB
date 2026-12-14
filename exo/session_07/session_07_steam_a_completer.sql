@@ -1,24 +1,24 @@
 -- select-user-id
-SELECT id, nickname FROM `user` WHERE nickname = 'votre_pseudo';
+SELECT id, type FROM `user` WHERE id = ...;
 
 -- select-game-id
-SELECT id, title FROM `game` WHERE user_id = ...;
+SELECT id, title FROM `game` WHERE creator_id = ...;
 
 -- select-partner-user-id
 
 -- select-partner-game-id
 
--- insert-news-a
+-- insert-collaboration
 
--- insert-news-b
+-- insert-game-b
 
--- select-own-news
+-- select-own-games
 
--- update-news-b-image
+-- update-game-b-description
 
--- select-own-news-after-update
+-- select-own-games-after-update
 
--- select-partner-news
+-- select-partner-games
 
 -- insert-like
 
@@ -36,8 +36,8 @@ SELECT id, title FROM `game` WHERE user_id = ...;
 
 -- select-question-id
 
--- update-question-news
+-- update-question-game
 
--- select-partner-news-a-comments
+-- select-partner-game-a-comments
 
--- select-partner-news-b-comments
+-- select-partner-game-b-comments
