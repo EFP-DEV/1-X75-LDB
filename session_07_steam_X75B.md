@@ -11,7 +11,7 @@ Nous reprenons la base Steam du matin. Le professeur choisit deux jeux de la cla
 
 ## Seconde moitié · Travail individuel
 
-Le professeur intervient trois fois sur la base commune. Après chaque intervention, écrivez vos propres `SELECT` dans `revision_steam.sql`. Utilisez les numéros d’actualité inscrits au tableau pour suivre le même lot d’une requête à la suivante. Gardez les versions successives. Pour chaque écart, notez en commentaire le numéro d’une actualité qui le prouve.
+Le professeur intervient trois fois sur la base commune. Après chaque intervention, écrivez vos propres `SELECT` dans `requetes_steam.sql`. Utilisez les numéros d’actualité inscrits au tableau pour suivre le même lot d’une requête à la suivante. Gardez les versions successives. Pour chaque écart, notez en commentaire le numéro d’une actualité qui le prouve.
 
 ### Après la première intervention · Avons-nous reçu toutes les actualités ?
 

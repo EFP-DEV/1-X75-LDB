@@ -1,6 +1,6 @@
 # X75 B · Steam · Conduite du 15 décembre après-midi
 
-Pendant les deux premières heures, le formateur construit les `SELECT` à l’écran sur la base Steam utilisée le matin. Pendant les deux suivantes, il réalise trois insertions sur cette base commune. Après chacune, chaque élève rédige ses propres `SELECT`. Garder les requêtes de correction de cette fiche pour le retour sur les résultats. [Consignes individuelles](../session_07_revision_X75B.md) · [Travail du matin](../session_06_steam_X75B.md) · [Structure de la base](../steam.sql)
+Pendant les deux premières heures, le formateur construit les `SELECT` à l’écran sur la base Steam utilisée le matin. Pendant les deux suivantes, il réalise trois insertions sur cette base commune. Après chacune, chaque élève rédige ses propres `SELECT`. Garder les requêtes de correction de cette fiche pour le retour sur les résultats. [Consignes individuelles](../session_07_steam_X75B.md) · [Travail du matin](../session_06_steam_X75B.md) · [Structure de la base](../steam.sql)
 
 ## Mettre les identifiants réels au tableau
 

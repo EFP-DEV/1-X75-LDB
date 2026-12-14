@@ -30,8 +30,8 @@ Après les exercices sur Pinterest ou Steam, huit documents du corpus alimentent
 | Séance | Thème | Date | Contenus et activités |
 |---|---|---|---|
 | 5 | [Clés et relations](session_05.md) | 03/12 | Distinguer les deux Camille, numéroter les fiches et cibler une mise à jour. [Essayer les deux sens de la référence](session_05.md#les-points-de-contact) pour rattacher plusieurs adresses à une personne. Vérifier le destinataire d’un colis avec une première jointure. |
-| 6 | Des écritures aux jointures | [09/12](session_06_pinterest_X75A.md) | Début du travail sur [Pinterest](session_06_pinterest_X75A.md). |
-| 7 | Des écritures aux jointures | [10/12](session_06_pinterest_X75A.md) | Bilan des deux séances sur [Pinterest](session_06_pinterest_X75A.md) : [structure de la base](exo/session_06/session_06_pinterest.sql) et manipulation des données réalisées. Le MCD reste à dessiner. |
+| 6 | [Des écritures aux jointures](session_06_pinterest_X75A.md) | 09/12 | Début du travail sur Pinterest. |
+| 7 | [Des écritures aux jointures](session_06_pinterest_X75A.md) | 10/12 | Bilan des deux séances sur Pinterest : structure de la base et manipulation des données réalisées. Le MCD reste à dessiner. |
 | 8 | Interroger plusieurs tables | 16/12 | Trouver les deux colonnes qui relient chaque fiche du catalogue à son responsable. Trier et paginer les publications, puis compter les fiches par support ou par responsable, y compris un compte à zéro. |
 | 9 | Analyser les besoins du catalogue | 17/12 | Expliquer l’écart entre les compteurs public et administratif. Définir les règles et le dictionnaire, puis transmettre et réimporter quatre mots-clés en CSV. |
 | 10 | Modéliser les relations du catalogue | 07/01 | Construire le MCD du catalogue sous forme de diagramme de classes UML. Déduire les multiplicités des demandes de classement et de retrait, puis traduire les associations en clés et en tables pour le MLD. Comparer les effets d’une correction dans deux modèles de données. |
@@ -44,9 +44,9 @@ Le groupe X75 B a commencé le cours de LDB le 10/11, après deux mois sans séa
 
 | Créneau LDB | Thème | Date | Contenus et activités |
 |---|---|---|---|
-| 5 | [Séance 6 sur Steam — structure et MCD](session_06_steam_X75B.md) | 08/12 | Le groupe a construit la [base Steam collaborative](steam_collaborative.sql) et dessiné le MCD. |
-| 6 | [Séance 7 sur Steam — manipulation des données](session_06_steam_X75B.md) | 15/12 - matin | Utiliser la [structure Steam de la séance](steam.sql) pour ajouter et interroger les données. |
-| 7 | [Révision sur Steam — Interroger les données du matin](session_07_revision_X75B.md) | 15/12 - après-midi | Première moitié en démonstration sur les jeux, les actualités et les langues. Seconde moitié en travail individuel. Après chacune des trois interventions du professeur sur la base commune, les élèves écrivent des `SELECT` pour expliquer le résultat. |
+| 5 | [Séance 6 sur Steam — structure et MCD](https://github.com/EFP-DEV/1-X75-LDB/blob/main/session_06_steam_X75B.md) | 08/12 | Le groupe a construit la base Steam collaborative et dessiné le MCD. |
+| 6 | [Séance 7 sur Steam — manipulation des données](https://github.com/EFP-DEV/1-X75-LDB/blob/main/session_06_steam_X75B.md) | 15/12 - matin | Utiliser la structure Steam de la séance pour ajouter et interroger les données. |
+| 7 | [Interroger la base Steam](https://github.com/EFP-DEV/1-X75-LDB/blob/main/session_07_steam_X75B.md) | 15/12 - après-midi | Première moitié en démonstration sur les jeux, les actualités et les langues. Seconde moitié en travail individuel. Après chacune des trois interventions du professeur sur la base commune, les élèves écrivent des `SELECT` pour expliquer le résultat. |
 | 8 | Analyser les besoins du catalogue | 22/12 - matin | Expliquer l’écart entre les compteurs public et administratif. Définir les règles et le dictionnaire, puis transmettre et réimporter quatre mots-clés en CSV. |
 | 9 | Modéliser les relations du catalogue | 22/12 - après-midi | Construire le MCD du catalogue sous forme de diagramme de classes UML. Déduire les multiplicités des demandes de classement et de retrait, puis traduire les associations en clés et en tables pour le MLD. Comparer les effets d’une correction dans deux modèles de données. |
 | 10 | Construire le catalogue | 05/01 - après-midi | Créer les tables et leurs contraintes à partir du MLD, importer les données et vérifier les relations. |
