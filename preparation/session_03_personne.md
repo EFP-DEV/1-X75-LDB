@@ -138,7 +138,7 @@ FROM personne WHERE sport = 1;
 
 Résultats attendus : 24 fiches au total ; trois en cinéma, neuf auteurs, deux blogueurs, cinq dans le transport, une dans le commerce, trois en cryptographie, deux en cryptomonnaie et une en sport. Les catégories se recouvrent : additionner leurs effectifs ne donne pas le nombre de personnes. Certaines fiches n’apparaissent que dans la lecture générale.
 
-Faire retrouver Turing dans trois résultats. Choisir quelques colonnes rend la lecture plus simple, mais ne crée aucune nouvelle table et ne libère aucun emplacement téléphonique.
+Faire retrouver Turing dans trois résultats. Pour chacun, faire nommer les colonnes affichées et expliquer ce qu’elles apprennent sur la même personne.
 
 ### Ajouter une fiche provisoire
 

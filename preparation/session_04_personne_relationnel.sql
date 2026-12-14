@@ -124,5 +124,5 @@ ALTER TABLE personne_relationnelle
 
 -- Structure obtenue : 34 champs dans personne_relationnelle,
 -- 4 dans telephone, 6 dans adresse et 4 dans email : 48 au total.
--- Aucune contrainte d'unicité sur (personne_id, usage) : deux téléphones
--- professionnels ou deux adresses de livraison sont possibles.
+-- Pour une même personne, deux téléphones professionnels occupent deux lignes
+-- dans telephone. Deux adresses de livraison occupent deux lignes dans adresse.

@@ -9,8 +9,8 @@
 -- Cela ne constitue pas un inventaire exhaustif des activités d'une personne.
 -- « acteur » désigne ici la rubrique cinéma, y compris une personne représentée.
 -- lien_film précise la relation ; interprete_personne nomme son interprète.
--- Aucun identifiant à ce stade : John von Neumann et John McCarthy
--- montrent qu'un prénom et une ville commune ne suffisent pas au ciblage.
+-- Le prénom John et la ville de Bruxelles correspondent à deux fiches.
+-- Ajoutez le nom de famille au filtre pour choisir entre von Neumann et McCarthy.
 
 CREATE TABLE personne (
     nom VARCHAR(100),                                  -- 01
