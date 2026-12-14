@@ -4,20 +4,20 @@ Le matin, vérifier la progression avec le [comparatif des 21 requêtes SQL](com
 
 ## Préparer le tableau
 
-Choisir un binôme ayant terminé. Relever les numéros des deux comptes et des quatre jeux. Pour le lot de six fiches, retenir le jeu A du premier élève et les jeux A et B de son partenaire. Pour les deux lectures de commentaires, reprendre l’ordre du matin.
+Choisir un binôme ayant terminé. Relever le numéro de sam, ceux des deux élèves, les numéros des deux jeux A choisis dans le catalogue et ceux des deux jeux B créés en classe. Pour le lot de six fiches, retenir les deux A et le B du partenaire. Pour les lectures de commentaires, filtrer sur les deux auteurs du binôme et reprendre l’ordre du matin.
 
 ## Démonstration · Cinq requêtes dans l’ordre de Pinterest
 
-Réunir les cinq mini-MCD du matin. Faire placer `role` sur `Collaboration` et retrouver les deux jeux d’un même compte. Dans les modèles ci-dessous, remplacer les noms commençant par `id_` par les identifiants relevés. Faire annoncer le résultat avant chaque jointure.
+Réunir les cinq mini-MCD du matin. Faire placer `role` sur `Collaboration` et retrouver les deux jeux auxquels un élève collabore. Dans les modèles ci-dessous, remplacer les noms commençant par `id_` par les identifiants relevés. Faire annoncer le résultat avant chaque jointure.
 
 ```sql
 SELECT g.title, u.nickname
 FROM `game` AS g JOIN `user` AS u ON u.id = g.creator_id
-WHERE g.id = id_mon_jeu_a;
+WHERE g.id IN (id_mon_jeu_a, id_mon_jeu_b);
 
 SELECT c.label, u.nickname
 FROM `comment` AS c JOIN `user` AS u ON u.id = c.user_id
-WHERE c.game_id = id_jeu_a_partenaire
+WHERE c.game_id = id_jeu_a_partenaire AND c.user_id IN (id_moi, id_partenaire)
 ORDER BY c.created_on, c.id;
 
 SELECT g.title, p.`role`
@@ -31,18 +31,20 @@ JOIN `game` AS g ON g.id = l.game_id
 JOIN `comment` AS c ON c.game_id = g.id
 JOIN `user` AS u ON u.id = c.user_id
 WHERE l.user_id = id_moi
+  AND c.user_id IN (id_moi, id_partenaire)
 ORDER BY c.created_on, c.id
 LIMIT 2;
 
 SELECT g.id, g.title, COUNT(*) AS lignes, COUNT(l.user_id) AS mentions
 FROM `game` AS g LEFT JOIN `like` AS l ON l.game_id = g.id
-WHERE g.id IN (id_jeu_a_partenaire, id_jeu_b_partenaire)
-GROUP BY g.id, g.title;
+WHERE g.creator_id = id_sam OR g.id = id_jeu_b_partenaire
+GROUP BY g.id, g.title
+ORDER BY mentions DESC, g.id;
 ```
 
 Pour la troisième requête, faire prévoir le résultat si on relie `collaboration` par `user_id` seul. Les deux participations de l’élève correspondraient à sa mention. En ajoutant `game_id`, on retrouve uniquement son rôle sur le jeu aimé.
 
-Sur le jeu A, on compte une mention. Pour B, la jointure conserve une ligne dont `l.user_id` vaut `NULL`. Les deux comptages donnent respectivement 1 et 0 pour B.
+Les sept fiches de sam restent visibles. Le total de leurs mentions correspond au nombre d’élèves ayant réalisé l’étape 11 une fois. Le jeu A du partenaire en reçoit au moins une. Plusieurs binômes peuvent avoir aimé le même jeu. Pour B, la jointure conserve une ligne dont `l.user_id` vaut `NULL`. Les deux comptages donnent respectivement 1 et 0 pour B. Garder les huit totaux pour la troisième intervention.
 
 ## Intervention 1 · Trois fiches de jeu arrivent
 
@@ -99,7 +101,7 @@ INSERT INTO `user` (id, nickname, email, password)
 VALUES (id_U, 'atelier_nord', 'atelier_nord@example.org', '!');
 ```
 
-Faire relancer la jointure. Elle retrouve les six jeux. Le regroupement des six numéros donne un jeu pour le premier élève, quatre pour son partenaire et un pour le nouveau compte.
+Faire relancer la jointure. Elle retrouve les six jeux. Le regroupement donne deux fiches pour sam (les deux A), trois pour le partenaire (son B et les deux premières fiches ajoutées) et une pour le nouveau compte.
 
 ## Intervention 3 · Une personne aime le jeu B du partenaire
 
@@ -108,4 +110,4 @@ INSERT INTO `like` (user_id, game_id)
 VALUES (id_utilisateur, id_jeu_b_partenaire);
 ```
 
-Reprendre la cinquième requête sur les deux jeux du matin. A reste à une mention et B passe de zéro à une. Joindre `like` à `user` pour lire le pseudo et à `game` pour afficher le titre.
+Indiquer à toute la classe le numéro du jeu B du binôme de démonstration. Reprendre la cinquième requête avec ce numéro. B passe de zéro à une mention. Comparer les sept autres totaux avec ceux relevés avant les interventions. Joindre `like` à `user` pour lire le pseudo et à `game` pour afficher le titre.
