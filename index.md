@@ -44,8 +44,8 @@ Le groupe X75 B a commencé le cours de LDB le 10/11, après deux mois sans séa
 
 | Créneau LDB | Thème | Date | Contenus et activités |
 |---|---|---|---|
-| 5 | [Séance 6 sur Steam — structure et MCD](session_06_steam_X75B.md) | 08/12 | Le groupe a construit la [structure de la base Steam](steam.sql) et dessiné le MCD. |
-| 6 | [Séance 7 sur Steam — manipulation des données](session_06_steam_X75B.md) | 15/12 - matin | Manipuler les données dans la base construite le 08/12. |
+| 5 | [Séance 6 sur Steam — structure et MCD](session_06_steam_X75B.md) | 08/12 | Le groupe a construit la [base Steam collaborative](steam_collaborative.sql) et dessiné le MCD. |
+| 6 | [Séance 7 sur Steam — manipulation des données](session_06_steam_X75B.md) | 15/12 - matin | Utiliser la [structure Steam de la séance](steam.sql) pour ajouter et interroger les données. |
 | 7 | Interroger plusieurs tables | 15/12 - après-midi | Trouver les deux colonnes qui relient chaque fiche du catalogue à son responsable. Trier et paginer les publications, puis compter les fiches par support ou par responsable, y compris un compte à zéro. |
 | 8 | Analyser les besoins du catalogue | 22/12 - matin | Expliquer l’écart entre les compteurs public et administratif. Définir les règles et le dictionnaire, puis transmettre et réimporter quatre mots-clés en CSV. |
 | 9 | Modéliser les relations du catalogue | 22/12 - après-midi | Construire le MCD du catalogue sous forme de diagramme de classes UML. Déduire les multiplicités des demandes de classement et de retrait, puis traduire les associations en clés et en tables pour le MLD. Comparer les effets d’une correction dans deux modèles de données. |
