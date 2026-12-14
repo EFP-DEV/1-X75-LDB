@@ -4,7 +4,11 @@ Conserver la base commune alimentée le matin. Les élèves gardent leur fichier
 
 ## Deux premières heures · Reprise avec les binômes
 
-- **Repartir de la dernière lecture aboutie.** Laisser les binômes terminer l’échange si nécessaire. Sous A, faire retrouver la question, la réponse et le remerciement. Sous B, faire reconnaître le numéro de la question déplacée. Si plusieurs binômes ont choisi le même A, reprendre le filtre du matin sur les deux auteurs. [Repères du matin](comparaison_pinterest_steam.md)
+**Ouvrir avec le récit de Tom Scott.** Projeter le début jusqu’à **2 min 51 s**, puis passer à **6 min 37 s** et faire une pause sur la requête. Laisser 30 secondes aux binômes pour prédire ce que contiendra chaque article. Recueillir une réponse, puis reprendre la vidéo jusqu’à **7 min 43 s**. [Début](https://www.youtube.com/watch?v=X6NJkWbM1xk) · [Pause sur la requête](https://www.youtube.com/watch?v=X6NJkWbM1xk&t=397s)
+
+Projeter le `SELECT` de la fiche élève. Faire annoncer le résultat, puis inviter un élève à exécuter la requête et à lire une ligne à voix haute. La première colonne donne le titre du jeu et la seconde affiche le mot `title` sur chacune des trois lignes. Dans la vidéo, MySQL a lu le mot `content` entre apostrophes, puis a écrit ce mot dans chacun des 5 000 articles.
+
+- **Repartir de la dernière lecture aboutie.** Laisser les binômes terminer l’échange si nécessaire. Sous A, faire retrouver la question, la réponse et le remerciement. Sous B, faire reconnaître le numéro de la question déplacée. Si plusieurs binômes ont choisi le même A, reprendre le filtre du matin sur les deux auteurs. [Étapes 20 et 21 du matin](../session_06_steam_X75B.md#dernière-lecture-individuelle)
 - **Faire une recherche ensemble.** Au tableau, partir du texte de la réponse sous A. Un élève lit son `user_id`, un autre reprend la recherche dans `user` et montre le pseudo du partenaire. Faire retrouver « écrit » sur le mini-MCD du matin.
 - **Laisser refaire en binôme.** Les élèves retrouvent les créateurs de A et de B, puis le rôle sur le jeu aimé. Faire montrer les résultats à l’écran. Pour les deux jeux, on attend sam puis l’élève. Pour le jeu aimé, on attend le rôle inscrit sur le jeu A du partenaire. Laisser les partenaires échanger le clavier et reprendre une recherche à leur rythme.
 

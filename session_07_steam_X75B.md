@@ -2,6 +2,18 @@
 
 Gardez la base de ce matin ouverte dans phpMyAdmin. Enregistrez une copie du [fichier de travail](exo/session_07/requetes_steam_a_completer.sql) sous le nom `requetes_steam.sql`. Copiez les sept lignes d’identifiants de votre fichier du matin en haut de cette copie. Vous allez reprendre vos `SELECT`, une table à la fois.
 
+## Tom Scott · Que contiendront les articles ?
+
+Ce matin, vous avez déplacé un commentaire du jeu A vers le jeu B. Dans la vidéo, Tom Scott veut modifier la mise en forme de 5 000 articles avec un seul `UPDATE`. À l’arrêt sur la requête, prenez 30 secondes à deux pour prédire ce que les lecteurs verront en ouvrant un article. Comparez votre réponse avec la suite du récit. [The Worst Typo I Ever Made](https://www.youtube.com/watch?v=X6NJkWbM1xk)
+
+De retour dans Steam, que va afficher chacune des deux colonnes de cette requête ?
+
+```sql
+SELECT title, 'title' FROM game LIMIT 3;
+```
+
+Annoncez votre prédiction, puis vérifiez-la dans phpMyAdmin. En vous appuyant sur un titre affiché, expliquez ce que changent les apostrophes.
+
 ## Réunir les cinq mini-MCD du matin
 
 Reprenez les [cinq mini-MCD et les deux lectures finales](session_06_steam_X75B.md). Au tableau, commencez par « Sam a créé la fiche du jeu que j’ai choisi ». Ajoutez la collaboration avec son rôle, la mention « J’aime » avec sa date et les deux associations du commentaire. Lisez chaque trait dans les deux sens. Retrouvez dans les cinq tables les colonnes qui matérialisent chaque association. Montrez les deux participations de votre compte et expliquez pourquoi le rôle figure sur `Collaboration`.
