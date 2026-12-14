@@ -20,10 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `steam`
 --
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `Abdel_jeux`
 --
 
