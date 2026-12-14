@@ -4,123 +4,105 @@ Le matin, vérifier la progression avec le [comparatif des 21 requêtes SQL](com
 
 ## Préparer le tableau
 
-1. Choisir un binôme ayant terminé. Pour les cinq requêtes communes, utiliser le numéro du premier élève, celui de son partenaire et les deux actualités A et B de ce partenaire.
-2. Pour les interventions, désigner comme jeux A et B les deux jeux du binôme. Inscrire trois numéros de publication au tableau : une actualité du jeu A et les deux actualités du jeu B. Distinguer les lettres des jeux de celles des actualités. Utiliser des dates du 13 au 15 postérieures aux trois publications retenues pour les nouvelles annonces ; adapter le mois ou l’année des exemples si nécessaire.
-3. Choisir un numéro de jeu positif libre, appelé **G**, dans la plage de `INT UNSIGNED`. La lecture ci-dessous propose le numéro suivant en tenant compte des références déjà inscrites dans les tables des jeux et des actualités. Réserver G pour les interventions. Lors de sa création, le nouveau jeu sera appelé **C**. G désigne son numéro.
-
-```sql
-SELECT GREATEST(
-    COALESCE((SELECT MAX(id) FROM `game`), 0),
-    COALESCE((SELECT MAX(game_id) FROM `post`), 0)
-) + 1 AS numero_propose;
-```
-
-Dans tous les extraits, remplacer `id_A`, `id_B` et `id_G` par les entiers relevés. Remplacer `trois_post_id` par les trois numéros du matin séparés par des virgules. Pour `six_post_id`, compléter ensuite cette liste avec les trois numéros relevés après la première intervention.
+Choisir un binôme ayant terminé. Relever les numéros des deux comptes et des quatre jeux. Pour le lot de six fiches, retenir le jeu A du premier élève et les jeux A et B de son partenaire. Pour les deux lectures de commentaires, reprendre l’ordre du matin.
 
 ## Démonstration · Cinq requêtes dans l’ordre de Pinterest
 
-Réunir les cinq traits du matin. Dans les modèles ci-dessous, remplacer les noms commençant par `id_` par les identifiants réellement relevés. Faire annoncer le résultat avant de construire chaque jointure.
+Réunir les cinq traits du matin. Dans les modèles ci-dessous, remplacer les noms commençant par `id_` par les identifiants relevés. Faire annoncer le résultat avant chaque jointure.
 
 ```sql
-SELECT p.title, u.nickname
-FROM `post` AS p JOIN `user` AS u ON u.id = p.user_id
-WHERE p.id = id_mon_actualite_a;
+SELECT g.title, u.nickname
+FROM `game` AS g JOIN `user` AS u ON u.id = g.creator_id
+WHERE g.id = id_mon_jeu_a;
 
 SELECT c.label, u.nickname
 FROM `comment` AS c JOIN `user` AS u ON u.id = c.user_id
-WHERE c.post_id = id_actualite_a_partenaire
+WHERE c.game_id = id_jeu_a_partenaire
 ORDER BY c.created_on, c.id;
 
-SELECT p.title
-FROM `like` AS l JOIN `post` AS p ON p.id = l.post_id
+SELECT g.title
+FROM `like` AS l JOIN `game` AS g ON g.id = l.game_id
 WHERE l.user_id = id_moi;
 
-SELECT p.title, c.label, u.nickname
+SELECT g.title, c.label, u.nickname
 FROM `like` AS l
-JOIN `post` AS p ON p.id = l.post_id
-JOIN `comment` AS c ON c.post_id = p.id
+JOIN `game` AS g ON g.id = l.game_id
+JOIN `comment` AS c ON c.game_id = g.id
 JOIN `user` AS u ON u.id = c.user_id
 WHERE l.user_id = id_moi
 ORDER BY c.created_on, c.id
 LIMIT 2;
 
-SELECT p.id, p.title, COUNT(*) AS lignes, COUNT(l.user_id) AS mentions
-FROM `post` AS p LEFT JOIN `like` AS l ON l.post_id = p.id
-WHERE p.user_id = id_partenaire
-GROUP BY p.id, p.title;
+SELECT g.id, g.title, COUNT(*) AS lignes, COUNT(l.user_id) AS mentions
+FROM `game` AS g LEFT JOIN `like` AS l ON l.game_id = g.id
+WHERE g.id IN (id_jeu_a_partenaire, id_jeu_b_partenaire)
+GROUP BY g.id, g.title;
 ```
 
-Pour la dernière requête, le filtre sur l’auteur sélectionne les deux annonces publiées par ce partenaire. A donne une mention et B zéro. Une ligne conservée par la jointure peut avoir un identifiant de mention absent.
+Sur le jeu A, on compte une mention. Pour B, la jointure conserve une ligne dont `l.user_id` vaut `NULL`. Les deux comptages donnent respectivement 1 et 0 pour B.
 
-## Intervention 1 · Trois actualités arrivent
+## Intervention 1 · Trois fiches de jeu arrivent
 
-Choisir comme auteur un compte distinct des deux membres du binôme pour que leur comptage reste limité aux deux annonces du matin. Remplacer `id_auteur` par son identifiant.
+Pour simuler les réactions, utiliser dix comptes. Si nécessaire, compléter les comptes fictifs selon le modèle du matin. Choisir ensuite un numéro de compte positif libre, appelé U, supérieur aux numéros présents dans `user.id` et `game.creator_id`. Le réserver pour la deuxième intervention.
+
+Dans le script, remplacer `id_partenaire`, `id_mon_jeu_a` et `id_U`. Relever les trois numéros de jeu retournés et les ajouter au tableau. Le premier nouveau jeu reprend le titre du jeu A du premier élève. Pour le troisième, donner à la classe le titre fourni en entier.
 
 ```sql
-INSERT INTO `post` (user_id, game_id, created_on, title)
-VALUES
-    (id_auteur, id_B, '2026-12-13', 'A'),
-    (id_auteur, id_B, '2026-12-14', ''),
-    (id_auteur, id_G, '2026-12-15', LEFT('Maintenance des serveurs européens du tournoi de décembre. La réouverture est prévue après la mise à jour des serveurs de jeu.', 100));
+INSERT INTO `game` (title, creator_id)
+SELECT title, id_partenaire FROM `game` WHERE id = id_mon_jeu_a;
+SELECT LAST_INSERT_ID() AS jeu_1;
+
+INSERT INTO `game` (title, creator_id) VALUES ('', id_partenaire);
+SELECT LAST_INSERT_ID() AS jeu_2;
+
+INSERT INTO `game` (title, creator_id)
+VALUES (LEFT('Les Cartographes des îles oubliées', 22), id_U);
+SELECT LAST_INSERT_ID() AS jeu_3;
 ```
 
-Relever les trois nouveaux identifiants dans `post.id` et les ajouter au tableau sans déduire leur valeur du dernier numéro. Donner aussi le titre source complet de la publication du 15 pour permettre la comparaison avec la valeur reçue.
+Remplacer `jeu_1`, `jeu_2` et `jeu_3` ci-dessous par les numéros obtenus. Chaque ligne de `like` relie directement un compte au jeu qu’il aime.
 
 ```sql
-SELECT id, game_id, created_on, title
-FROM `post`
-WHERE (game_id = id_B AND created_on IN ('2026-12-13', '2026-12-14'))
-   OR (game_id = id_G AND created_on = '2026-12-15')
-ORDER BY created_on, id;
+INSERT INTO `like` (user_id, game_id)
+SELECT id, jeu_1 FROM `user` ORDER BY id LIMIT 2;
+
+INSERT INTO `like` (user_id, game_id)
+SELECT id, jeu_2 FROM `user` ORDER BY id LIMIT 9;
+
+INSERT INTO `like` (user_id, game_id)
+SELECT id, jeu_3 FROM `user` ORDER BY id LIMIT 10;
 ```
 
-Pour simuler les réactions, utiliser dix fiches d’utilisateurs de la base de classe. Si la classe en a créé moins de dix, compléter avec des fiches fictives selon le modèle du matin. Remplacer `post_13`, `post_14` et `post_15` par les numéros relevés pour ces trois dates.
+- **Deux titres identiques.** Comparer les numéros des jeux qui portent le titre du premier élève. `game.id` permet de cibler une seule fiche.
+- **Un titre vide.** Sur le deuxième jeu, `title IS NULL` est faux et `CHAR_LENGTH(title)` vaut zéro. Si un titre lisible est obligatoire, discuter la règle `CHAR_LENGTH(TRIM(title)) > 0`.
+- **Un titre coupé.** La colonne accepte 320 caractères. Ici `LEFT(..., 22)` a tronqué le titre avant son enregistrement. Faire localiser la perte et demander où retrouver le titre entier.
+- **Un classement.** Le tri numérique des trois totaux donne 10, 9, 2. Le tri textuel décroissant donne 9, 2, 10. Faire justifier le type retenu à partir de ces valeurs.
+
+**La fiche dont le créateur manque.** La lecture directe de `game` retrouve les six fiches. La jointure interne avec `user` en retrouve cinq. Remplacer `six_id_de_jeu` par les six numéros séparés par des virgules.
 
 ```sql
-INSERT INTO `like` (user_id, post_id)
-SELECT id, post_13 FROM `user` ORDER BY id LIMIT 2;
-
-INSERT INTO `like` (user_id, post_id)
-SELECT id, post_14 FROM `user` ORDER BY id LIMIT 9;
-
-INSERT INTO `like` (user_id, post_id)
-SELECT id, post_15 FROM `user` ORDER BY id LIMIT 10;
+SELECT g.id, g.creator_id AS createur_annonce, u.id AS compte_trouve
+FROM `game` AS g
+LEFT JOIN `user` AS u ON u.id = g.creator_id
+WHERE g.id IN (six_id_de_jeu) AND u.id IS NULL;
 ```
 
-Le lot observé comporte désormais six actualités. Pour les questions suivantes, demander d’abord quel résultat l’élève attendait et quelle colonne lui permet de vérifier.
+La requête retrouve le troisième nouveau jeu, avec U dans `createur_annonce` et `NULL` dans `compte_trouve`. Une clé étrangère de `game.creator_id` vers `user.id` aurait imposé de créer d’abord le compte.
 
-- **Deux titres identiques.** Le titre *A* désigne déjà une publication du matin et sert à nouveau le 13. `post.id` les distingue. Une lecture par titre seul peut donner deux lignes parfaitement valides.
-- **Une case vide.** Le 14, `title IS NULL` est faux et `CHAR_LENGTH(title)` vaut zéro. `NOT NULL` est respecté. Si la publication exige un titre lisible, proposer la règle `CHAR_LENGTH(TRIM(title)) > 0`. Une description absente est permise par la définition de `description` et peut correspondre à un choix éditorial.
-- **Un texte coupé.** Comparer le texte fourni en entier dans l’insertion au titre relu le 15. `LEFT(..., 100)` a coupé la valeur **avant** son enregistrement dans `VARCHAR(100)`. Demander comment conserver le texte entier ou signaler la perte à la saisie. Agrandir le champ après réception ne restituerait pas la fin du titre.
-- **Un classement.** Pour les trois nouvelles actualités, le tri par `COUNT(*) DESC` donne 10, 9, 2. Le tri par `CAST(COUNT(*) AS CHAR) DESC` donne 9, 2, 10. Faire discuter dans l’ordre un bit, un entier, puis une chaîne, en essayant ces trois valeurs.
-
-**La publication la plus récente a disparu.** La lecture directe de `post` renvoie six numéros. La jointure avec `game` en renvoie cinq et place le 14 en tête. Si un élève croit que l’actualité du 15 a été effacée, lui demander d’afficher côte à côte le numéro porté par l’actualité et celui trouvé dans `game`.
+## Intervention 2 · Le compte du créateur arrive
 
 ```sql
-SELECT p.id, p.created_on, p.game_id AS jeu_annonce, g.id AS jeu_trouve
-FROM `post` AS p
-LEFT JOIN `game` AS g ON g.id = p.game_id
-WHERE p.id IN (six_post_id) AND g.id IS NULL;
+INSERT INTO `user` (id, type, nickname, email, password)
+VALUES (id_U, 'dev', 'atelier_nord', 'atelier_nord@example.org', '!');
 ```
 
-Le résultat est la publication du 15, avec G dans `jeu_annonce` et `NULL` dans `jeu_trouve`. `post.game_id` contient bien un entier obligatoire. La structure du matin permet d’écrire cet entier avant l’existence du jeu. Demander quel lien le moteur aurait dû vérifier lors de l’écriture. Une clé étrangère de `post.game_id` vers `game.id` aurait imposé de créer d’abord le jeu.
+Faire relancer la jointure. Elle retrouve les six jeux. Le regroupement des six numéros donne un jeu pour le premier élève, quatre pour son partenaire et un pour le nouveau compte.
 
-## Intervention 2 · Le jeu référencé arrive
+## Intervention 3 · Une personne aime le jeu B du partenaire
 
 ```sql
-INSERT INTO `game` (id, title, user_id)
-VALUES (id_G, 'Rayman Legends Retold', id_auteur);
+INSERT INTO `like` (user_id, game_id)
+VALUES (id_utilisateur, id_jeu_b_partenaire);
 ```
 
-Faire relancer la jointure entre actualités et jeux. Elle retrouve les six annonces, dont celle du 15 pour C. Son identifiant dans `post` est identique. Un regroupement sur `game_id` parmi les six numéros donne une annonce pour A, quatre pour B et une pour C.
-
-## Intervention 3 · Une personne aime l’actualité B du partenaire
-
-Ajouter une mention sur l’actualité B jusque-là à zéro. Utiliser les identifiants d’un utilisateur et de cette publication.
-
-```sql
-INSERT INTO `like` (user_id, post_id)
-VALUES (id_utilisateur, id_actualite_b_partenaire);
-```
-
-Faire reprendre la cinquième requête sur les deux publications de ce partenaire. B passe de zéro à une mention et A reste à une mention. Joindre `like` à `user` pour retrouver le pseudo et à `post` pour relire le numéro de jeu.
+Reprendre la cinquième requête sur les deux jeux du matin. A reste à une mention et B passe de zéro à une. Joindre `like` à `user` pour lire le pseudo et à `game` pour afficher le titre.

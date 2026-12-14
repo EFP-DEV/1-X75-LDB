@@ -2,50 +2,46 @@
 
 ## Réunir les cinq mini-MCD du matin
 
-Reprenez les [cinq mini-MCD et les deux lectures finales](session_06_steam_X75B.md). Au tableau, commencez par « Un utilisateur publie une actualité ». Lisez les multiplicités dans les deux sens. Raccordez ensuite les quatre autres traits aux classes déjà présentes. Pour « aime », indiquez la date de la mention sur une classe d’association. Pour chaque trait, relevez dans le [schéma SQL](steam.sql) les colonnes qui le matérialisent.
+Reprenez les [cinq mini-MCD et les deux lectures finales](session_06_steam_X75B.md). Au tableau, commencez par « Un utilisateur crée la fiche d’un jeu ». Ajoutez la collaboration, la mention « J’aime » et les deux associations du commentaire. Lisez chaque trait dans les deux sens. Pour la mention, indiquez la date sur une classe d’association. Retrouvez dans le [schéma SQL](steam.sql) les colonnes qui matérialisent chaque association.
 
 ## Construire cinq requêtes avec le professeur
 
 Consignez les cinq requêtes dans `requetes_steam.sql`. Utilisez les identifiants de votre binôme. Avant chaque jointure, montrez sur le dessin où se trouve la valeur à afficher.
 
-1. **Qui a publié votre actualité A ?** Partez de son numéro et ajoutez le pseudo de son auteur. Remplacez les points de suspension par le numéro relevé le matin.
+1. **Qui a créé votre jeu A ?** Partez du numéro du jeu et affichez le pseudo de son créateur.
 
    ```sql
-   SELECT p.title, u.nickname
-   FROM `post` AS p
-   JOIN `user` AS u ON u.id = p.user_id
-   WHERE p.id = ...;
+   SELECT g.title, u.nickname
+   FROM `game` AS g
+   JOIN `user` AS u ON u.id = g.creator_id
+   WHERE g.id = ...;
    ```
 
-2. **Qui a écrit les commentaires sous l’actualité A de votre partenaire ?** Affichez leur texte et le pseudo de chaque auteur. Triez par date puis par numéro de commentaire. Comparez la deuxième ligne avec la réponse du matin.
-3. **Quelle actualité avez-vous aimée ?** Partez de votre identifiant dans `like` et rejoignez `post` pour afficher le titre. Vous devez retrouver A.
-4. **Quels sont les deux premiers commentaires sous l’actualité que vous avez aimée ?** Prolongez la requête précédente jusqu’au commentaire, puis jusqu’à son auteur. Affichez le titre, le texte et le pseudo. Départagez les dates identiques par le numéro du commentaire et limitez le résultat à deux lignes. Vérifiez la question et la réponse.
-5. **Combien de mentions chacune des deux actualités de votre partenaire a-t-elle reçues ?** Partez de ses actualités et gardez B avec un `LEFT JOIN`. Regroupez par actualité et comparez `COUNT(*)` avec `COUNT(l.user_id)`, où `l` désigne la table des mentions. Expliquez le résultat pour A (une mention) et B (zéro).
+2. **Qui a écrit les commentaires sous le jeu A de votre partenaire ?** Affichez leur texte et le pseudo de chaque auteur. Triez par date puis par numéro de commentaire. Comparez la deuxième ligne avec la réponse du matin.
+3. **Quel jeu avez-vous aimé ?** Partez de votre identifiant dans `like` et rejoignez `game` pour afficher le titre. Vous devez retrouver le jeu A de votre partenaire.
+4. **Quels sont les deux premiers commentaires sous le jeu que vous avez aimé ?** Partez de la requête précédente et ajoutez les commentaires du jeu, puis leurs auteurs. Affichez le titre, le texte et le pseudo. Triez par date puis par numéro de commentaire et limitez le résultat à deux lignes. Vérifiez la question et la réponse.
+5. **Combien de mentions chacun des deux jeux de votre partenaire a-t-il reçues ?** Filtrez sur les deux numéros relevés le matin et gardez B avec un `LEFT JOIN`. Regroupez par jeu et comparez `COUNT(*)` avec `COUNT(l.user_id)`, où `l` désigne la table des mentions. Expliquez le résultat pour A (une mention) et B (zéro).
 
-**Justification.** Dans `like`, que désignent `id`, `user_id` et `post_id` sur la ligne de votre mention « J’aime » ? Où conserver le pseudo pour ne devoir le corriger qu’une fois ?
+**Justification.** Dans `like`, que désignent `id`, `user_id` et `game_id` sur la ligne de votre mention « J’aime » ? Où conserver le pseudo pour ne devoir le corriger qu’une fois ?
 
 ## Seconde moitié · Travail individuel
 
-Le professeur intervient trois fois sur la base commune. Après chaque intervention, écrivez vos propres `SELECT` dans `requetes_steam.sql`. Utilisez les numéros d’actualité inscrits au tableau pour suivre le même lot d’une requête à la suivante. Gardez les versions successives. Pour chaque écart, notez en commentaire le numéro d’une actualité qui le prouve.
+Le professeur intervient trois fois sur la base commune. Après chaque intervention, écrivez vos propres `SELECT` dans `requetes_steam.sql`. Gardez les versions successives. Pour chaque écart, relevez le numéro du jeu qui le prouve.
 
-### Après la première intervention · Avons-nous reçu toutes les actualités ?
+### Après la première intervention · Retrouve-t-on toutes les fiches de jeu ?
 
-1. **Réception.** Le professeur sélectionne trois actualités du matin et ajoute trois nouvelles actualités. Écrivez un `SELECT` sur `post` qui retrouve les six numéros annoncés et affiche leur titre, leur date et le numéro du jeu. Triez de la plus récente à la plus ancienne. Quel numéro vient en tête ? Quels numéros portent le même titre ? Quel champ permet de désigner une seule de ces actualités ?
-2. **Affichage sur Steam.** Reprenez votre requête et ajoutez le titre du jeu sur chaque ligne. Avant de l’exécuter, notez combien d’actualités vous attendez. Comparez les numéros des deux listes. Si un numéro manque, écrivez un second `SELECT` qui garde toutes les actualités et affiche côte à côte le numéro de jeu reçu et celui retrouvé dans `game`. Quelles valeurs lisez-vous sur la ligne qui explique l’écart ?
-3. **Champs reçus.** Sur les trois nouvelles actualités, affichez le titre, sa longueur avec `CHAR_LENGTH` et le résultat de `title IS NULL`. Que contient le titre qui occupe zéro caractère ? Une autre actualité se termine au milieu d’une phrase. Comparez-la au texte reçu ci-dessous et à la longueur prévue pour `post.title`. Quel texte pouvez-vous retrouver en interrogeant la base ?
-4. **Classement.** Dans la table `like`, filtrez sur les trois nouveaux `post_id`. Regroupez les mentions « J’aime » par actualité et affichez chaque `post_id` avec son total (`COUNT(*)`). Triez du total le plus grand au plus petit. Pour conserver ces trois totaux, un bit suffit-il ? Un entier suffit-il ? Faut-il une chaîne ? Reprenez le tri avec `ORDER BY CAST(COUNT(*) AS CHAR) DESC`. Où apparaît le nombre 10 dans chacun des deux classements ?
-
-Voici le texte reçu pour l’actualité la plus récente.
-
-> Maintenance des serveurs européens du tournoi de décembre. La réouverture est prévue après la mise à jour des serveurs de jeu.
+1. **Réception.** Le professeur choisit trois fiches du matin et ajoute trois jeux. À partir des six numéros indiqués au tableau, affichez `id`, `title` et `creator_id` dans l’ordre décroissant des numéros. Quels jeux portent le même titre ? Comment en désigner un seul ?
+2. **Affichage du créateur.** Ajoutez le pseudo du créateur à la requête. Combien de jeux attendez-vous ? Comparez les numéros obtenus avec les six numéros de départ. Si un jeu manque, gardez toutes les fiches avec un `LEFT JOIN`. Affichez côte à côte le numéro de créateur inscrit dans la fiche et le numéro de compte trouvé.
+3. **Titres reçus.** Pour les trois nouveaux jeux, affichez le titre, sa longueur avec `CHAR_LENGTH` et le résultat de `title IS NULL`. Que contient le titre de longueur zéro ? Le dernier titre fourni au professeur était *Les Cartographes des îles oubliées*. Comparez ce texte au titre enregistré et à la capacité de `game.title`. Pouvez-vous retrouver la fin du titre dans cette colonne ?
+4. **Classement.** Dans `like`, filtrez sur les trois nouveaux `game_id`. Comptez les mentions par jeu et triez les totaux du plus grand au plus petit. Pour représenter les trois valeurs obtenues, un bit suffit-il ? Un entier suffit-il ? Faut-il une chaîne ? Justifiez le premier type suffisant. Reprenez le tri avec `ORDER BY CAST(COUNT(*) AS CHAR) DESC`. Où apparaît 10 dans chaque classement ?
 
 ### Après la deuxième intervention · Que donne la même jointure ?
 
-1. Rejouez votre jointure entre actualités et jeux. Comparez les numéros et les titres avec votre relevé précédent. Quelle ligne explique la différence ? Écrivez un `SELECT` sur `game` pour retrouver le jeu correspondant. Appelez ce jeu **C**. Quel numéro figurait déjà dans `post` avant l’intervention ?
-2. Comptez les actualités du lot pour A, B et C. Vérifiez le total avec votre liste des six numéros. Expliquez pourquoi l’ajout de C a changé le résultat de la jointure alors que personne n’a modifié l’actualité du 15.
+1. Rejouez la jointure entre jeux et créateurs. Quel jeu retrouve-t-on ? Quel pseudo apparaît sur sa ligne ? Retrouvez ce compte dans `user` et comparez son numéro avec le `creator_id` relevé avant l’intervention.
+2. Comptez les jeux du lot par créateur. Vérifiez que le total correspond aux six numéros. Expliquez comment l’ajout d’un compte a changé le résultat de la jointure.
 
-### Après la troisième intervention · Quelle annonce a reçu une nouvelle réaction ?
+### Après la troisième intervention · Quel jeu a reçu une mention ?
 
-1. Reprenez le comptage de la cinquième requête pour les deux actualités du partenaire. Comparez avec votre premier relevé et donnez le numéro de l’actualité dont le compteur a changé.
-2. En repartant de cette annonce, retrouvez le pseudo de la personne qui vient de l’aimer. Affichez aussi le numéro du jeu pour vérifier que l’annonce est toujours au même endroit.
-3. Revenez à l’actualité du 15. Expliquez ce que vérifie `NOT NULL` sur `post.game_id`, puis nommez les deux colonnes qu’une clé étrangère devrait relier pour garantir que le jeu existe au moment de publier.
+1. Reprenez la cinquième requête sur les deux jeux du partenaire. Quel compteur a changé ?
+2. Retrouvez le pseudo de la personne qui a aimé ce jeu et affichez le titre du jeu sur la même ligne.
+3. Pour la fiche dont le créateur manquait, expliquez ce que vérifie `NOT NULL` sur `game.creator_id`. Quelles colonnes une clé étrangère devrait-elle relier pour garantir l’existence du créateur ?
