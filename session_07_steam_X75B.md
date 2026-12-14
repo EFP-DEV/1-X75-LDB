@@ -2,7 +2,7 @@
 
 ## Réunir les cinq mini-MCD du matin
 
-Reprenez les [cinq mini-MCD et les deux lectures finales](session_06_steam_X75B.md). Au tableau, commencez par « Un utilisateur crée la fiche d’un jeu ». Ajoutez la collaboration, la mention « J’aime » et les deux associations du commentaire. Lisez chaque trait dans les deux sens. Pour la mention, indiquez la date sur une classe d’association. Retrouvez dans le [schéma SQL](steam.sql) les colonnes qui matérialisent chaque association.
+Reprenez les [cinq mini-MCD et les deux lectures finales](session_06_steam_X75B.md). Au tableau, commencez par « Un utilisateur crée la fiche d’un jeu ». Ajoutez la collaboration avec son rôle, la mention « J’aime » avec sa date et les deux associations du commentaire. Lisez chaque trait dans les deux sens. Retrouvez dans la base modifiée ce matin les colonnes qui matérialisent chaque association. Montrez les deux participations de votre compte et expliquez pourquoi le rôle figure sur `Collaboration`.
 
 ## Construire cinq requêtes avec le professeur
 
@@ -18,8 +18,8 @@ Consignez les cinq requêtes dans `requetes_steam.sql`. Utilisez les identifiant
    ```
 
 2. **Qui a écrit les commentaires sous le jeu A de votre partenaire ?** Affichez leur texte et le pseudo de chaque auteur. Triez par date puis par numéro de commentaire. Comparez la deuxième ligne avec la réponse du matin.
-3. **Quel jeu avez-vous aimé ?** Partez de votre identifiant dans `like` et rejoignez `game` pour afficher le titre. Vous devez retrouver le jeu A de votre partenaire.
-4. **Quels sont les deux premiers commentaires sous le jeu que vous avez aimé ?** Partez de la requête précédente et ajoutez les commentaires du jeu, puis leurs auteurs. Affichez le titre, le texte et le pseudo. Triez par date puis par numéro de commentaire et limitez le résultat à deux lignes. Vérifiez la question et la réponse.
+3. **Quel jeu avez-vous aimé et quel rôle y avez-vous joué ?** Partez de votre identifiant dans `like` et rejoignez `game` pour afficher le titre. Ajoutez `collaboration` pour afficher votre rôle sur ce jeu. Quels sont les deux identifiants à faire correspondre pour retrouver la bonne participation ? Comparez le résultat avec votre inscription au jeu A du partenaire ce matin.
+4. **Quels sont les deux premiers commentaires sous le jeu que vous avez aimé ?** Reprenez la jointure entre `like` et `game`, puis ajoutez les commentaires du jeu et leurs auteurs. Affichez le titre, le texte et le pseudo. Triez par date puis par numéro de commentaire et limitez le résultat à deux lignes. Vérifiez la question et la réponse.
 5. **Combien de mentions chacun des deux jeux de votre partenaire a-t-il reçues ?** Filtrez sur les deux numéros relevés le matin et gardez B avec un `LEFT JOIN`. Regroupez par jeu et comparez `COUNT(*)` avec `COUNT(l.user_id)`, où `l` désigne la table des mentions. Expliquez le résultat pour A (une mention) et B (zéro).
 
 **Justification.** Dans `like`, que désignent `id`, `user_id` et `game_id` sur la ligne de votre mention « J’aime » ? Où conserver le pseudo pour ne devoir le corriger qu’une fois ?

@@ -8,7 +8,7 @@ Choisir un binôme ayant terminé. Relever les numéros des deux comptes et des 
 
 ## Démonstration · Cinq requêtes dans l’ordre de Pinterest
 
-Réunir les cinq traits du matin. Dans les modèles ci-dessous, remplacer les noms commençant par `id_` par les identifiants relevés. Faire annoncer le résultat avant chaque jointure.
+Réunir les cinq mini-MCD du matin. Faire placer `role` sur `Collaboration` et retrouver les deux jeux d’un même compte. Dans les modèles ci-dessous, remplacer les noms commençant par `id_` par les identifiants relevés. Faire annoncer le résultat avant chaque jointure.
 
 ```sql
 SELECT g.title, u.nickname
@@ -20,8 +20,9 @@ FROM `comment` AS c JOIN `user` AS u ON u.id = c.user_id
 WHERE c.game_id = id_jeu_a_partenaire
 ORDER BY c.created_on, c.id;
 
-SELECT g.title
+SELECT g.title, p.`role`
 FROM `like` AS l JOIN `game` AS g ON g.id = l.game_id
+JOIN `collaboration` AS p ON p.user_id = l.user_id AND p.game_id = l.game_id
 WHERE l.user_id = id_moi;
 
 SELECT g.title, c.label, u.nickname
@@ -38,6 +39,8 @@ FROM `game` AS g LEFT JOIN `like` AS l ON l.game_id = g.id
 WHERE g.id IN (id_jeu_a_partenaire, id_jeu_b_partenaire)
 GROUP BY g.id, g.title;
 ```
+
+Pour la troisième requête, faire prévoir le résultat si on relie `collaboration` par `user_id` seul. Les deux participations de l’élève correspondraient à sa mention. En ajoutant `game_id`, on retrouve uniquement son rôle sur le jeu aimé.
 
 Sur le jeu A, on compte une mention. Pour B, la jointure conserve une ligne dont `l.user_id` vaut `NULL`. Les deux comptages donnent respectivement 1 et 0 pour B.
 
@@ -92,8 +95,8 @@ La requête retrouve le troisième nouveau jeu, avec U dans `createur_annonce` e
 ## Intervention 2 · Le compte du créateur arrive
 
 ```sql
-INSERT INTO `user` (id, type, nickname, email, password)
-VALUES (id_U, 'dev', 'atelier_nord', 'atelier_nord@example.org', '!');
+INSERT INTO `user` (id, nickname, email, password)
+VALUES (id_U, 'atelier_nord', 'atelier_nord@example.org', '!');
 ```
 
 Faire relancer la jointure. Elle retrouve les six jeux. Le regroupement des six numéros donne un jeu pour le premier élève, quatre pour son partenaire et un pour le nouveau compte.
