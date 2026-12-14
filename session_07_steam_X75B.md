@@ -44,4 +44,4 @@ Le professeur intervient trois fois sur la base commune. Après chaque intervent
 
 1. Reprenez la cinquième requête sur les deux jeux du partenaire. Quel compteur a changé ?
 2. Retrouvez le pseudo de la personne qui a aimé ce jeu et affichez le titre du jeu sur la même ligne.
-3. Pour la fiche dont le créateur manquait, expliquez ce que vérifie `NOT NULL` sur `game.creator_id`. Quelles colonnes une clé étrangère devrait-elle relier pour garantir l’existence du créateur ?
+3. Reprenez la fiche du jeu dont le créateur a été ajouté lors de la deuxième intervention. Quelle valeur figurait déjà dans `game.creator_id` ? Expliquez le rôle de `NOT NULL` sur cette colonne et montrez, dans le résultat de la jointure, comment vous identifiez le compte correspondant.

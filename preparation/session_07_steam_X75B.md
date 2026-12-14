@@ -87,7 +87,7 @@ LEFT JOIN `user` AS u ON u.id = g.creator_id
 WHERE g.id IN (six_id_de_jeu) AND u.id IS NULL;
 ```
 
-La requête retrouve le troisième nouveau jeu, avec U dans `createur_annonce` et `NULL` dans `compte_trouve`. Une clé étrangère de `game.creator_id` vers `user.id` aurait imposé de créer d’abord le compte.
+La requête retrouve le troisième nouveau jeu, avec U dans `createur_annonce` et `NULL` dans `compte_trouve`. Faire noter ces deux valeurs au tableau pour les comparer après la création du compte U.
 
 ## Intervention 2 · Le compte du créateur arrive
 
