@@ -22,7 +22,11 @@ Le professeur importe [steam.sql](steam.sql) dans une base de classe vide. Ouvre
 
 Dans chaque table, `PRIMARY KEY (id)` identifie une ligne et `AUTO_INCREMENT` attribue son numéro à l’insertion. Dans `game`, repérez le titre obligatoire et la description facultative. Dans `like` et `comment`, repérez la date renseignée par défaut. Pour retrouver le créateur d’une fiche de jeu, cherchez dans `user` le compte dont l’`id` correspond au `creator_id` du jeu.
 
-**Vérifier l’import.** Le script ajoute le compte `sam` et sept jeux. Dans les deux résultats affichés par le script, vérifiez que le numéro attribué à `sam` est bien le `1` inscrit dans `game.creator_id`. Notez ce numéro pour retrouver son catalogue.
+**Préparer votre fichier.** Enregistrez une copie du [fichier de travail du matin](exo/session_07/session_07_steam_a_completer.sql) sous le nom `session_07_steam.sql`. Gardez-la ouverte à côté de phpMyAdmin. En haut du fichier, complétez les lignes `-- nom = valeur` à mesure que vous trouvez les valeurs. Pour utiliser un numéro dans une requête, recopiez la valeur inscrite après le signe `=`.
+
+Après chaque requête, relevez dans phpMyAdmin le nombre de lignes retournées par le `SELECT`, insérées par l’`INSERT` ou modifiées par l’`UPDATE`. Inscrivez ce nombre sous la requête, même s’il vaut zéro.
+
+**Vérifier l’import.** Le script ajoute le compte `sam` et sept jeux. Dans les deux résultats affichés par le script, vérifiez que le numéro attribué à `sam` est bien le `1` inscrit dans `game.creator_id`. Inscrivez ce numéro à la ligne `id_sam` de votre fichier.
 
 ### Où enregistrer le rôle d’un studio ?
 
@@ -39,25 +43,16 @@ Chaque ligne de `collaboration` associe un `user_id`, un `game_id` et un `role`.
 
 ### Tirage des rôles et création des comptes
 
-Tirez au sort votre rôle (`dev` ou `edit`) et notez-le. Choisissez un pseudo distinct de `sam` et de ceux de la classe. Remplacez le nom, le pseudo et l’adresse du modèle par vos valeurs fictives. Dans phpMyAdmin, envoyez les deux requêtes ensemble pour créer le compte et lire son numéro.
-
-```sql
-INSERT INTO `user` (full_name, nickname, email, password)
-VALUES ('Votre studio', 'votre_pseudo', 'votre_pseudo@example.org', '!');
-
-SELECT LAST_INSERT_ID() AS mon_id;
-```
-
-Notez la valeur de `mon_id`. Pour les séances sur Steam, ce numéro vous identifie auprès de la classe et dans les requêtes.
+Tirez au sort votre rôle (`dev` ou `edit`) et inscrivez-le en haut du fichier. Sous `-- insert-user`, choisissez un pseudo distinct de `sam` et de ceux de la classe, puis complétez le nom et l’adresse avec vos valeurs fictives. Envoyez cet `INSERT` et le `SELECT LAST_INSERT_ID()` qui le suit **ensemble, une seule fois** dans phpMyAdmin. Inscrivez le numéro obtenu à la ligne `mon_id`. Il vous servira toute la journée.
 
 ### Travail individuel · 1 h 15 à 1 h 30
 
-Remettez votre [fichier de requêtes](exo/session_07/session_07_steam_a_completer.sql) sous le nom `session_07_steam.sql`. Les deux premiers modèles sont fournis. Utilisez les numéros lus dans vos résultats. Le matin, chaque `SELECT` porte sur une seule table.
+Dans votre copie, les 21 repères ci-dessous sont déjà en place. Complétez la requête sous chaque repère, terminez-la par un point-virgule et envoyez cette requête seule dans phpMyAdmin. Les deux premiers modèles sont fournis. Le matin, chaque `SELECT` porte sur une seule table.
 
 #### Choisir deux jeux du catalogue en binôme
 
 1. `-- select-user-id` · Utilisez votre numéro de compte pour vérifier votre pseudo.
-2. `-- select-game-id` · Retrouvez les sept jeux avec le numéro de **sam**. Lisez leurs descriptions et choisissez un jeu par personne, différent de celui de votre partenaire. Appelez votre choix **A**. Notez son numéro, son titre, sa valeur de `img_src` et un détail qui vous a donné envie d’y jouer.
+2. `-- select-game-id` · Retrouvez les sept jeux avec le numéro de **sam**. Lisez leurs descriptions et choisissez un jeu par personne, différent de celui de votre partenaire. Appelez votre choix **A**. Notez son numéro pour y inscrire votre participation et sa valeur de `img_src` pour la vérification de l’étape 9.
 
 ```mermaid
 classDiagram
@@ -83,7 +78,7 @@ classDiagram
 6. `-- insert-game-b` · Imaginez un nouveau jeu, appelé **B**. Créez sa fiche avec un titre, une courte description, `b.jpg` dans `img_src` et votre identifiant comme `creator_id`.
 7. `-- select-game-b` · Retrouvez B en cherchant votre numéro de compte dans `game.creator_id`. Relevez son numéro et vérifiez que `img_src` contient `b.jpg`.
 8. `-- update-game-b-image` · Remplacez `b.jpg` par `b2.jpg` dans `img_src`. Ciblez le jeu B dans `WHERE` avec le numéro relevé à l’étape 7.
-9. `-- select-games-after-update` · Affichez `id`, `title` et `img_src` pour A et B en utilisant leurs deux numéros. Comparez avec les étapes 2 et 7. Vérifiez que seule l’image de B a changé.
+9. `-- select-games-after-update` · Affichez `id`, `title` et `img_src` pour A et B en utilisant leurs deux numéros. Combien de lignes avez-vous modifiées à l’étape 8 ? Combien en relisez-vous ici ? Comparez les images avec celles des étapes 2 et 7 pour vérifier que seule l’image de B a changé.
 10. `-- select-partner-game-b` · Dès que votre partenaire a créé B, retrouvez-le par son numéro de créateur. Notez le numéro et lisez la description de ce jeu.
 
 #### Aimer un jeu et échanger des commentaires
@@ -112,7 +107,7 @@ classDiagram
 
 #### Dernière lecture individuelle
 
-20. `-- select-partner-game-a-comments` · Relisez l’échange de votre binôme sous le jeu A du partenaire. Filtrez sur le numéro du jeu et sur vos deux numéros d’auteur avec `user_id IN (..., ...)`. Triez par `created_on`, puis par `id`. Vérifiez la succession question, réponse, remerciement.
+20. `-- select-partner-game-a-comments` · Relisez l’échange de votre binôme sous le jeu A du partenaire. Filtrez sur le numéro du jeu et sur vos deux numéros d’auteur avec `user_id IN (..., ...)`. Triez par `created_on`, puis par `id`. Vérifiez la succession question, réponse, remerciement. Gardez le texte de la réponse pour vérifier la jointure de l’après-midi.
 21. `-- select-partner-game-b-comments` · Avec les mêmes auteurs et le même tri, relisez les commentaires de son jeu B. Vérifiez que la question déplacée porte toujours le numéro relevé à l’étape 18.
 
 ```mermaid
@@ -120,4 +115,4 @@ classDiagram
     Jeu "1" -- "0..*" Commentaire : reçoit
 ```
 
-Gardez les deux derniers résultats pour les [jointures de l’après-midi](session_07_steam_X75B.md).
+Remettez `session_07_steam.sql` et gardez votre copie pour les [jointures de l’après-midi](session_07_steam_X75B.md).
