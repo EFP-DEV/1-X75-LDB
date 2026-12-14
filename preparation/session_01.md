@@ -22,7 +22,7 @@ L’activité commence directement par le classement libre des 42 documents. Cha
 
 La démonstration dans le code source vient après cette comparaison. Elle montre que les descriptions des documents et la recherche du navigateur permettent déjà de répondre aux questions. La séance fait ainsi identifier le besoin auquel un outil doit répondre avant d’en construire ou d’en installer un.
 
-Les objets représentés peuvent être publiés et réunis en collections dans le projet commun. Les regroupements spontanés permettront ensuite d’introduire les tables ; on ne fournit pas de classement modèle.
+Les objets représentés peuvent être publiés et réunis en collections dans le projet commun. Les regroupements choisis par les élèves serviront ensuite à introduire les tables.
 
 ## Utilisation du plateau
 
@@ -123,7 +123,7 @@ La séance suit deux mouvements opposés. **Avant la pause**, partir des connais
 | 03:00–03:10 | 10 min | **Recherche et vérification (§ 9).** Consacrer 5 minutes aux faux positifs et négatifs de la recherche `prix`, au choix des termes de recherche, puis à la transition vers les requêtes et SQL. Prévoir ensuite 5 minutes pour consigner une recherche et sa vérification dans les notes. | Texte recherché, numéro du document retrouvé et inscription répondant à la question ; résultats écartés avec la raison de leur exclusion. |
 | 03:10–03:20 | 10 min | **Conservation et bilan (§ 10).** Faire compléter et enregistrer les notes, dont les deux conversions expliquées et la recherche vérifiée, puis formuler une question encore difficile. | `observations-classement.md` disponible ; chaque groupe explique un choix et la manière dont il en a vérifié le résultat. |
 
-Le complément du support sur les questions nouvelles, Codd, l’histoire de SQL, les interfaces et les facettes est une **lecture facultative hors séance**. Il ne fait pas partie des activités du déroulé et ne demande aucun travail à remettre.
+Le complément du support sur les questions nouvelles, Codd, l’histoire de SQL, les interfaces et les facettes est une **lecture facultative hors séance**.
 
 ### Temps consacré au classement et aux recherches
 
@@ -149,7 +149,7 @@ Signaler toute recherche restée inachevée dans les notes et la reprendre lors 
 
 Le recueil des mots au tableau dure **10 minutes** et précède les définitions. Le formateur dispose ensuite de **10 minutes** pour inventer une histoire utilisant tous les mots et conduire à la question de la représentation des données. Au fil du récit, faire distinguer la donnée de l’information obtenue grâce au contexte : `12` peut désigner un nombre d’éléments ou un prix. Faire reprendre un exemple du tableau et justifier ce qu’il permet de comprendre ; faire préciser ce qui reste inconnu. Vérifier au tableau que chaque mot a été repris. Comparer ensuite les systèmes de numération et introduire le bit avec le binaire ; intégrer les questions, les reprises guidées et les deux conversions aux **20 minutes** consacrées à cette section. Conserver l’ordre des découvertes, notamment la révélation de l’horloge et le retour à l’illustration maya. Les propositions initiales restent visibles pour permettre leur révision en fin de séance.
 
-On ne propose pas de catégories à l’avance. On recueille les cas difficiles à classer sans introduire les tables d’association, les formes normales ou la syntaxe SQL.
+Laisser chaque groupe choisir ses catégories. Pour un document difficile à classer, faire nommer les catégories envisagées et noter le critère retenu par le groupe.
 
 Lors de la comparaison, faire préciser les regroupements visités et les documents qui les composent. La familiarité avec les documents peut aider à retrouver une réponse. L’utilisation par un autre groupe apporte une observation complémentaire sur la lisibilité des regroupements.
 
