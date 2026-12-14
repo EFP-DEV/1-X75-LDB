@@ -2,7 +2,7 @@
 SELECT id, nickname FROM `user` WHERE id = ...;
 
 -- select-game-id
-SELECT id, title FROM `game` WHERE creator_id = ...;
+SELECT id, title, description FROM `game` WHERE creator_id = ... ORDER BY title;
 
 -- select-partner-user-id
 
@@ -12,13 +12,13 @@ SELECT id, title FROM `game` WHERE creator_id = ...;
 
 -- insert-game-b
 
--- select-own-games
+-- select-game-b
 
 -- update-game-b-description
 
--- select-own-games-after-update
+-- select-games-after-update
 
--- select-partner-games
+-- select-partner-game-b
 
 -- insert-like
 
