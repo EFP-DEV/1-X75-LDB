@@ -1,10 +1,10 @@
 # X75 B · Steam · Conduite du 15 décembre après-midi
 
-Pendant les deux premières heures, le formateur construit les `SELECT` à l’écran sur la base Steam utilisée le matin. Pendant les deux suivantes, il réalise trois insertions sur cette base commune. Après chacune, chaque élève rédige ses propres `SELECT`. Garder les requêtes de correction de cette fiche pour le retour sur les résultats. [Consignes individuelles](../session_07_steam_X75B.md) · [Travail du matin](../session_06_steam_X75B.md) · [Structure de la base](../steam.sql)
+Pendant les deux premières heures, les binômes relisent le MCD du 8 décembre, puis le formateur construit cinq requêtes avec la classe. Les élèves les consignent dans `requetes_steam.sql`. Pendant les deux heures suivantes, le formateur réalise trois insertions sur la base commune. Après chacune, chaque élève rédige ses propres `SELECT`. Garder les requêtes de correction de cette fiche pour le retour sur les résultats. [Consignes de l’après-midi](../session_07_steam_X75B.md) · [Travail du matin](../session_06_steam_X75B.md) · [Structure de la base](../steam.sql)
 
 ## Mettre les identifiants réels au tableau
 
-1. Choisir deux jeux A et B du matin. Dans `games`, relever leurs `id` et leurs titres. Dans `languages`, relever l’`id` dont le nom est `French`. Relire leurs quatre lignes de `game_languages`. A a les menus français et les sous-titres anglais. B a les sous-titres français et les voix anglaises.
+1. Choisir les jeux A et B d’un même binôme. Inscrire au tableau leurs `id`, leurs titres et l’`id` de la langue `French`. Relire les quatre lignes de `game_languages` des deux jeux. A a les menus français et les sous-titres anglais. B a les sous-titres français et les voix anglaises.
 2. Dans `events`, relever les trois vrais `post_id` du matin pour ces jeux. A porte *Nouvelle démo* du 8 décembre. B porte *Correctif audio* du 7 et *Annonce de sortie* du 4. Écrire ces trois numéros au tableau. Chaque élève limite sa lecture aux publications désignées, même si d’autres groupes ont employé les mêmes titres.
 3. Choisir un numéro de jeu positif libre, appelé **G**, dans la plage de `INT UNSIGNED`. La lecture ci-dessous propose le numéro suivant en tenant compte des références déjà inscrites dans les trois tables. Réserver G pour les interventions. Lors de sa création, le nouveau jeu sera appelé **C**. G désigne son numéro.
 
@@ -22,10 +22,11 @@ Dans tous les extraits, remplacer `id_A`, `id_B`, `id_G` et `id_francais` par le
 
 | Temps écoulé | Consigne et moment de l’intervention |
 |---|---|
-| 0 h 00 à 0 h 25 | Démonstration. Avec les trois actualités du matin, partir d’une liste de numéros, de titres et de dates. Demander quelle actualité est la plus récente et quel jeu la porte. |
-| 0 h 25 à 0 h 50 | Faire proposer les deux champs qui ont le numéro du jeu en commun. Écrire la jointure devant la classe. Demander combien de lignes on s’attend à obtenir et vérifier les trois numéros. |
-| 0 h 50 à 1 h 20 | Ajouter les usages de chaque jeu. Faire expliquer pourquoi chacune des trois actualités revient deux fois. Compléter la requête pour remplacer le numéro de langue par son nom. |
-| 1 h 20 à 1 h 45 | Ajouter les conditions « français » et « sous-titres », puis le tri et la limite. Comparer les publications du 8 et du 7 décembre, et relever le numéro de l’actualité retenue. |
+| 0 h 00 à 0 h 20 | Distribuer les trois associations du MCD entre les binômes. Faire lire chaque trait dans les deux sens, comparer les multiplicités au dessin du 8 décembre et inscrire l’égalité SQL correspondante. |
+| 0 h 20 à 0 h 40 | Relire les trois actualités au tableau. Construire la première jointure et vérifier le titre du jeu pour chaque actualité. |
+| 0 h 40 à 1 h 00 | Construire les requêtes 2 et 3. Afficher les quatre usages avec le nom de la langue, puis isoler le jeu qui propose les sous-titres français. |
+| 1 h 00 à 1 h 25 | Construire la requête 4. Relier le jeu aux actualités, trier et limiter le résultat. Faire expliquer pourquoi le 7 décembre arrive en tête. |
+| 1 h 25 à 1 h 45 | Construire la requête 5. Conserver les deux jeux avec un `LEFT JOIN` et comparer les deux expressions de comptage pour A. |
 | 1 h 45 à 2 h 00 | Pause. |
 | 2 h 00 à 2 h 50 | **Intervention 1.** Donner les trois nouveaux `post_id`. Chacun interroge les titres et les compteurs, puis cherche pourquoi sa liste avec les noms des jeux a perdu une actualité. |
 | 2 h 50 à 3 h 20 | **Intervention 2.** Chacun reprend sa jointure, retrouve l’actualité manquante, puis ajoute usages et langues. Demander quelle actualité arrive en tête après le filtre sur les sous-titres français. |
@@ -46,25 +47,25 @@ ORDER BY created_at DESC, post_id DESC;
 « Dans quelle table puis-je lire le nom du jeu ? » Suivre à la main le numéro de jeu sur la publication du 8 avant d’écrire l’égalité. On garde les trois actualités.
 
 ```sql
-SELECT e.post_id, e.title, e.created_at, g.title AS jeu
+SELECT e.post_id, e.title, e.game_id, g.title AS jeu, e.created_at
 FROM events AS e
 JOIN games AS g ON g.id = e.game_id
 WHERE e.post_id IN (trois_post_id)
 ORDER BY e.created_at DESC, e.post_id DESC;
 ```
 
-« Quelles langues un joueur pourra-t-il utiliser, et pour quoi faire ? » Commencer avec les numéros de langue. A porte deux usages pour une actualité. B en porte deux pour chacune de ses deux actualités. On lit six lignes.
+« Quelles langues un joueur pourra-t-il utiliser, et pour quoi faire ? » Partir des deux jeux et donner un sens à chacune des quatre lignes de prise en charge.
 
 ```sql
-SELECT e.post_id, e.title, g.title AS jeu, gl.language_id, gl.support_type
-FROM events AS e
-JOIN games AS g ON g.id = e.game_id
+SELECT g.title AS jeu, l.name, gl.support_type
+FROM games AS g
 JOIN game_languages AS gl ON gl.game_id = g.id
-WHERE e.post_id IN (trois_post_id)
-ORDER BY e.post_id, gl.language_id, gl.support_type;
+JOIN languages AS l ON l.id = gl.language_id
+WHERE g.id IN (id_A, id_B)
+ORDER BY g.id, l.name, gl.support_type;
 ```
 
-Remplacer `gl.language_id` dans le `SELECT` par `l.name` et ajouter `JOIN languages AS l ON l.id = gl.language_id` juste avant `WHERE`. Relire les six lignes. Faire ajouter d’abord le critère français (trois lignes), ensuite l’usage sous-titres (deux lignes de B), enfin l’ordre des dates et la limite. Montrer la requête obtenue.
+Pour la troisième requête, faire ajouter au `WHERE` la condition `AND l.name = 'French'` (deux usages), puis `AND gl.support_type = 'subtitles'` (un usage, sur B). Pour la quatrième, demander quelles actualités du lot correspondent à ce jeu. Faire prédire laquelle sortira en tête avant d’ajouter le tri et la limite.
 
 ```sql
 SELECT e.post_id, e.title, e.created_at, g.title AS jeu, l.name, gl.support_type
@@ -78,7 +79,23 @@ ORDER BY e.created_at DESC, e.post_id DESC
 LIMIT 1;
 ```
 
-*Correctif audio* du 7 décembre arrive en tête pour B. Sur A, le français sert aux menus et l’anglais aux sous-titres. Masquer les requêtes projetées au début du travail individuel. Transmettre uniquement la consigne et les faits nouveaux à chaque intervention. Les corrections ci-dessous servent à relancer un élève par une question et à vérifier son explication après son essai.
+*Correctif audio* du 7 décembre arrive en tête pour B. Sur A, le français sert aux menus et l’anglais aux sous-titres.
+
+Pour la cinquième requête, faire compter les lignes de prise en charge des sous-titres français pour chacun des deux jeux. Demander où placer les filtres pour conserver A.
+
+```sql
+SELECT g.id, g.title, COUNT(*) AS lignes, COUNT(gl.language_id) AS prises_en_charge
+FROM games AS g
+LEFT JOIN game_languages AS gl
+    ON gl.game_id = g.id
+    AND gl.language_id = id_francais AND gl.support_type = 'subtitles'
+WHERE g.id IN (id_A, id_B)
+GROUP BY g.id, g.title;
+```
+
+Le résultat contient une ligne pour chaque jeu. Pour A, la jointure conserve une ligne où `gl.language_id` vaut `NULL` et les deux compteurs donnent 1 et 0. Pour B, tous deux donnent 1.
+
+Masquer les requêtes projetées au début du travail individuel. Transmettre uniquement la consigne et les faits nouveaux à chaque intervention. Les corrections ci-dessous servent à relancer un élève par une question et à vérifier son explication après son essai.
 
 ## Intervention 1 · Trois actualités arrivent
 

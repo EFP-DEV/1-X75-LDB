@@ -2,12 +2,117 @@
 
 ## Première moitié · Démonstration du professeur
 
-Nous reprenons la base Steam du matin. Le professeur choisit deux jeux de la classe, A et B, et trois de leurs actualités. Il inscrit au tableau les numéros des jeux et des actualités.
+Reprenez les résultats du [travail du matin](session_06_steam_X75B.md). Pour la démonstration, le professeur choisit les jeux A et B d’un même binôme. Il inscrit au tableau leurs titres et leurs identifiants, les trois `post_id` de leurs actualités et le numéro de la langue `French`.
 
-1. Il affiche les trois actualités, puis ajoute à chaque ligne la date et le numéro du jeu. Avant le tri, laquelle prévoyez-vous de lire en premier ?
-2. Il ajoute le titre du jeu à côté du titre de l’actualité. Suivez le numéro d’un jeu depuis `events` jusqu’à `games`. Combien de lignes cette jointure doit-elle donner ?
-3. Il prolonge la requête jusqu’aux usages des langues, puis jusqu’au nom de chaque langue. Où voyez-vous le même numéro d’actualité deux fois ? Que représente maintenant une ligne ?
-4. Il garde uniquement les sous-titres français et affiche l’actualité la plus récente qui répond à cette demande. Quel filtre explique que l’actualité du 8 décembre cède la place à celle du 7 ?
+### Lire une association en binôme
+
+Chaque binôme reçoit une des trois associations. Reprenez vos résultats du matin pour expliquer ce que le trait relie.
+
+| Association | Action à reprendre |
+|---|---|
+| Jeu – Actualité | Pensez au jeu B juste après sa création, puis retrouvez « Annonce de sortie » et « Correctif audio » dans `select-game-news`. |
+| Jeu – Prise en charge | Suivez la ligne des sous-titres français de A vers B en comparant `select-support-before-move` et `select-support-after-move`. |
+| Langue – Prise en charge | Dans `select-own-french-support-after-move`, retrouvez les deux usages de la langue dont vous avez relevé le numéro avec `select-french-id`. |
+
+1. Dessinez les deux classes UML et le trait qui les relie. Pour un élément de la première classe, combien d’éléments de la seconde peut-on associer, au minimum et au maximum ? Posez ensuite la question en sens inverse. Placez chaque multiplicité près de la classe dont vous comptez les éléments.
+2. Retrouvez dans le schéma SQL de l’exercice la colonne qui contient le numéro relevé et la clé qui identifie la ligne correspondante dans l’autre table. Écrivez leur égalité sous la forme `table.colonne = table.colonne`. [Structure Steam](steam.sql)
+3. Au tableau, lisez votre association en deux phrases, une dans chaque sens. Illustrez votre lecture avec les lignes de votre exercice et inscrivez l’égalité SQL à côté du dessin.
+
+### Comparer avec le MCD du 8 décembre
+
+Après les présentations, reprenez le MCD dessiné en classe le 8 décembre. Comment y aviez-vous représenté le lien que vous venez d’expliquer ? Comparez les multiplicités dans les deux sens. Si le lien manque ou si une multiplicité diffère, appuyez-vous sur votre exemple pour justifier le dessin retenu au tableau.
+
+<details>
+<summary>Vérifier les associations et les colonnes de l’exercice</summary>
+
+```mermaid
+classDiagram
+    direction LR
+    class PriseEnCharge["Prise en charge"] {
+        usage
+    }
+    class Actualite["Actualité"]
+    Jeu "1" -- "0..*" PriseEnCharge
+    Langue "1" -- "0..*" PriseEnCharge
+    Jeu "1" -- "0..*" Actualite : reçoit
+```
+
+Un jeu peut recevoir zéro, une ou plusieurs actualités (`0..*` près d’**Actualité**). Le jeu B en avait zéro à sa création, puis il en a reçu deux. Chaque actualité concerne un seul jeu (`1` près de **Jeu**).
+
+Un jeu peut proposer plusieurs langues et une langue peut servir dans plusieurs jeux. Chaque prise en charge précise l’usage d’une langue dans un jeu.
+
+| Association | Colonnes à relier |
+|---|---|
+| Jeu – Actualité | `events.game_id = games.id` |
+| Jeu – Prise en charge | `game_languages.game_id = games.id` |
+| Langue – Prise en charge | `game_languages.language_id = languages.id` |
+
+</details>
+
+### Le schéma de travail
+
+Pour les jointures, utilisez les noms de colonnes du schéma de cette séance. Il ajoute `game_id` à la table `events` de la base collaborative du 8 décembre.
+
+| Table | Que représente une ligne ? | Clé primaire | Autres colonnes |
+|---|---|---|---|
+| `games` | Un jeu | `id` | `title`, `description` |
+| `languages` | Une langue | `id` | `name` (unique) |
+| `game_languages` | Un usage d’une langue dans un jeu | `game_id`, `language_id`, `support_type` ensemble | — |
+| `events` | Une actualité publiée pour un jeu | `post_id` | `game_id`, `post_type`, `created_at`, `title`, `description`, `image`, `like_count`, `comment_count` |
+
+### Construire les requêtes à partir du dessin
+
+Ouvrez `requetes_steam.sql`. Pour chaque exercice, recopiez la référence et écrivez la requête construite avec le professeur. Suivez les associations sur le dessin et proposez les égalités à écrire dans `JOIN … ON …`. Utilisez les identifiants au tableau. Avant chaque exécution, prédisez le résultat.
+
+| Référence à recopier | Question et résultat à vérifier | Modèle à reprendre |
+|---|---|---|
+| `-- join-news-games` | **À quel jeu appartient « Nouvelle démo » ?** Relisez les trois actualités au tableau dans `events`. Quel titre de jeu attendez-vous pour le `game_id` de l’actualité du 8 décembre ? | `select-game-news`, en ajoutant une jointure comme en [séance 5](session_05.md#4-afficher-ladresse-et-son-destinataire) |
+
+Écrivez ensemble la première jointure au tableau. Ajoutez `games.title` à côté de `events.game_id` et reprenez dans `ON` l’égalité trouvée pour Jeu – Actualité. Dans `IN (..., ..., ...)`, indiquez les trois `post_id` au tableau.
+
+```sql
+SELECT events.post_id, events.title AS actualite, events.game_id, games.title AS jeu, events.created_at
+FROM events
+JOIN games ON events.game_id = games.id
+WHERE events.post_id IN (..., ..., ...)
+ORDER BY events.created_at DESC, events.post_id DESC;
+```
+
+Exécutez la requête. Sur la ligne « Nouvelle démo », comparez le titre affiché dans `jeu` avec votre prédiction. Retrouvez-vous les trois numéros annoncés, du 8 au 4 décembre ?
+
+| Référence à recopier | Question et résultat à vérifier | Modèle à reprendre |
+|---|---|---|
+| `-- join-game-language-support` | **À quoi sert chaque langue dans A et B ?** Affichez le titre du jeu, le nom de la langue et son usage. Filtrez sur les numéros de A et B au tableau. Vérifiez que vous retrouvez deux usages pour chaque jeu. | `select-support-after-move`, en ajoutant une jointure vers `games` et une vers `languages` sur le modèle de la première jointure |
+| `-- join-french-subtitle-games` | **Lequel des deux jeux propose des sous-titres en français ?** Filtrez sur le nom de la langue et sur son usage. Vous devez obtenir B. | La requête précédente, en complétant le filtre avec `AND` |
+| `-- join-latest-subtitled-game-news` | **Quelle est la dernière actualité d’un jeu qui propose des sous-titres en français ?** Affichez le jeu, la langue, le titre de l’actualité et sa date. Triez de la plus récente à la plus ancienne, puis par `post_id` décroissant en cas d’égalité. Gardez une ligne. | La requête précédente, en reliant `games` à `events`. Gardez les trois `post_id` au tableau dans le filtre et ajoutez `LIMIT 1` après le tri. |
+
+Le jeu A propose du français et des sous-titres. Pourquoi sa « Nouvelle démo » du 8 décembre disparaît-elle avant le tri ? Dites à votre partenaire quelle actualité arrivera alors en tête et pourquoi, puis exécutez votre requête.
+
+<details>
+<summary>Comparer avec la correction après votre essai</summary>
+
+Dans `IN (..., ..., ...)`, reprenez les trois `post_id` au tableau.
+
+```sql
+SELECT games.title AS jeu, languages.name AS langue, events.title AS actualite, events.created_at
+FROM games
+JOIN game_languages ON game_languages.game_id = games.id
+JOIN languages ON game_languages.language_id = languages.id
+JOIN events ON events.game_id = games.id
+WHERE events.post_id IN (..., ..., ...)
+  AND languages.name = 'French'
+  AND game_languages.support_type = 'subtitles'
+ORDER BY events.created_at DESC, events.post_id DESC
+LIMIT 1;
+```
+
+Sur A, les menus sont en français et les sous-titres en anglais. Seul B réunit `French` et `subtitles` sur la même ligne de prise en charge. Le filtre écarte donc « Nouvelle démo » avant le tri. Parmi les deux actualités de B, « Correctif audio » du 7 décembre précède « Annonce de sortie » du 4 décembre. `LIMIT 1` garde « Correctif audio ».
+
+</details>
+
+| Référence à recopier | Question et résultat à vérifier | Modèle à reprendre |
+|---|---|---|
+| `-- count-french-subtitles-per-game` | **Combien de lignes de sous-titres français compte chaque jeu, y compris à zéro ?** Filtrez sur les deux identifiants de `games.id` dans `WHERE` et regroupez par jeu. Affichez côte à côte `COUNT(*)` et `COUNT(game_languages.language_id)`. Lequel donne **A = 0 et B = 1** ? | Reprenez la liaison entre `games` et `game_languages` de la deuxième requête. Partez de `games LEFT JOIN game_languages`. Placez dans `ON` l’égalité sur le jeu et les filtres sur le numéro du français et l’usage. |
 
 ## Seconde moitié · Travail individuel
 

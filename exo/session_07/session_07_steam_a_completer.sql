@@ -1,12 +1,26 @@
--- select-language-ids
+-- select-french-id
+SELECT id, name FROM languages WHERE name = 'French';
+
+-- select-english-id
 
 -- insert-game-a
 
 -- insert-game-b
 
--- select-own-games
+-- select-own-game-a
+SELECT id, title, description FROM games WHERE title = 'sam-A';
 
--- select-partner-games
+-- select-own-game-b
+
+-- update-own-game-b-description
+
+-- select-own-game-a-after-update
+
+-- select-own-game-b-after-update
+
+-- select-partner-game-a
+
+-- select-partner-game-b
 
 -- insert-french-support
 
@@ -28,14 +42,6 @@
 
 -- select-support-after-move
 
--- join-news-games
-
--- join-game-language-support
-
--- join-french-subtitle-games
-
--- join-latest-subtitled-game-news
-
--- count-french-subtitles-per-game
+-- select-own-french-support-after-move
 
 -- explain-support-key
