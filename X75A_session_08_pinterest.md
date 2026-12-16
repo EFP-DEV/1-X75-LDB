@@ -2,7 +2,7 @@
 
 X75 A · 16/12 · soir
 
-Reprenez les cinq mini-MCD des [séances 6 et 7](session_06_pinterest_X75A.md) et les deux résultats de votre dernière lecture des commentaires sur les épingles A et B.
+Reprenez les cinq mini-MCD des [séances 6 et 7](X75A_session_06_pinterest.md) et les deux résultats de votre dernière lecture des commentaires sur les épingles A et B.
 
 En séance 5, vous avez suivi le numéro de client d’une adresse pour retrouver son destinataire. Aujourd’hui, vous suivrez le numéro d’auteur d’un commentaire pour retrouver son pseudo. [Jointure entre une adresse et son destinataire](session_05.md#4-afficher-ladresse-et-son-destinataire)
 

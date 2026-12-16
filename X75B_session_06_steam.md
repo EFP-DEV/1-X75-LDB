@@ -115,4 +115,8 @@ classDiagram
     Jeu "1" -- "0..*" Commentaire : reçoit
 ```
 
-Remettez `session_07_steam.sql` et gardez votre copie pour les [lectures de l’après-midi](session_07_steam_X75B.md).
+Remettez `session_07_steam.sql` et gardez votre copie pour les [lectures de l’après-midi](X75B_session_07_steam.md).
+
+### Tom Scott · Que contiendront les articles ?
+
+Ce matin, vous avez déplacé un commentaire du jeu A vers le jeu B. Dans la vidéo, Tom Scott veut modifier la mise en forme de 5 000 articles avec un seul `UPDATE`. À l’arrêt sur la requête, prenez 30 secondes à deux pour prédire ce que les lecteurs verront en ouvrant un article. Comparez votre réponse avec la suite du récit. [The Worst Typo I Ever Made](https://www.youtube.com/watch?v=X6NJkWbM1xk)
