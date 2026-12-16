@@ -141,14 +141,14 @@ classDiagram
 
 ### 5. Passer du MCD au MLD
 
-Le **MCD** décrit les données et leurs relations. Le **modèle logique des données (MLD)** précise dans quelles tables et quelles colonnes on enregistre ces données et comment les clés relient les tables.
+Le **MCD** décrit les données et leurs relations. Le **modèle logique des données (MLD)** les traduit en tables, en colonnes et en clés.
 
 Reprenez vos quatre dessins. Pour chacun, écrivez le nom de chaque table suivi de ses colonnes entre parenthèses. Marquez `PK` à côté de la **clé primaire** qui identifie chaque ligne. Pour chaque **clé étrangère** (`FK`), tracez une flèche vers la clé qu’elle référence.
 
 | Modèle | Comment vérifier votre schéma ? |
 |---|---|
 | **A. Personne et passeport** | Où placer la clé étrangère pour pouvoir retirer le passeport de Nora tout en gardant sa fiche ? Comment empêcher l’attribution de deux passeports à Nora ? |
-| **B. Service et employé** | Deux employés travaillent aux Archives. Pourquoi placer le numéro du service dans la table des employés ? Montrez quelle valeur changer quand l’un d’eux passe à l’Accueil. |
+| **B. Service et employé** | Plusieurs employés peuvent travailler aux Archives. Pourquoi placer le numéro du service dans la table des employés ? Montrez quelle valeur changer quand le dernier employé passe à l’Accueil. |
 | **C. Étudiant et cours** | Représentez les trois inscriptions de Lina et Sami avec leurs dates. Pourquoi faut-il une table intermédiaire ? Montrez quelle ligne retirer si Lina renonce à la photo. |
 | **D. Commande et produit** | Quels numéros relient chaque ligne à sa commande et à son produit ? Montrez où modifier la quantité de deux carnets sans changer la commande de cinq carnets. |
 
@@ -158,7 +158,7 @@ Dans ces modèles, chaque classe devient une table, ses attributs deviennent des
 
 - **Au maximum un de chaque côté (A).** Dans `passeport`, la clé étrangère `personne_id` est obligatoire (`NOT NULL`) car chaque passeport a un titulaire. Elle est unique (`UNIQUE`) car une personne ne peut avoir qu’un passeport valide.
 - **Plusieurs d’un seul côté (B et D).** Placez la clé étrangère du côté « plusieurs ». Ainsi, dans `service(id PK)` et `employe(id PK, service_id FK → service.id)`, plusieurs employés peuvent partager le même numéro de service. Une ligne de commande porte deux clés étrangères, l’une vers la commande, l’autre vers le produit. La quantité appartient à la ligne.
-- **Plusieurs des deux côtés (C).** Créez une table intermédiaire avec une ligne par lien. Chaque inscription contient le numéro de l’étudiant, le numéro du cours et la date d’inscription. Pour ce trimestre, les deux clés étrangères forment ensemble la clé primaire de la table `inscription`.
+- **Plusieurs des deux côtés (C).** Créez une table intermédiaire avec une ligne par lien. Chaque inscription contient le numéro de l’étudiant, le numéro du cours et la date d’inscription. Si un étudiant ne peut s’inscrire qu’une fois au même cours pendant le trimestre, les deux clés étrangères peuvent former ensemble la clé primaire de la table `inscription`.
 
 #### Appliquer les règles à Pinterest
 
