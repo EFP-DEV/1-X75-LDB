@@ -116,4 +116,4 @@ classDiagram
     Epingle "1" -- "0..*" Commentaire : reçoit
 ```
 
-Gardez ces deux résultats pour la [séance 8 sur le MCD et les jointures](X75A_session_08_pinterest.md).
+Gardez ces deux résultats pour la [séance 8 sur le MCD et le MLD](X75A_session_08_pinterest.md) et pour la [fiche sur les jointures](X75A_pinterest_jointures.md).

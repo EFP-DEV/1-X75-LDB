@@ -32,11 +32,13 @@ Après les exercices sur Pinterest ou Steam, huit documents du corpus alimentent
 | 5 | [Clés et relations](session_05.md) | 03/12 | Distinguer les deux Camille, numéroter les fiches et cibler une mise à jour. [Essayer les deux sens de la référence](session_05.md#les-points-de-contact) pour rattacher plusieurs adresses à une personne. Vérifier le destinataire d’un colis avec une première jointure. |
 | 6 | [Manipuler les données de Pinterest](X75A_session_06_pinterest.md) | 09/12 | Début du travail sur Pinterest. |
 | 7 | [Manipuler les données de Pinterest](X75A_session_06_pinterest.md#dernière-lecture-individuelle) | 10/12 | Dernière vérification individuelle des commentaires sur les épingles A et B après le déplacement d’une question. |
-| 8 | [Dessiner le MCD de Pinterest, puis écrire les jointures](X75A_session_08_pinterest.md) | 16/12 | Réunir les cinq mini-MCD, écrire les jointures et justifier les clés et la normalisation. Sur le catalogue, trouver les deux colonnes qui relient chaque fiche à son responsable. Trier et paginer les publications, puis compter les fiches par support ou par responsable, y compris un compte à zéro. |
+| 8 | [Construire le MCD et le MLD de Pinterest](X75A_session_08_pinterest.md) | 16/12 | Réunir les cinq mini-MCD de Pinterest. Dessiner et comparer quatre autres modèles en précisant les multiplicités. Traduire les quatre modèles en schémas relationnels, puis construire et vérifier le MLD de Pinterest. Justifier le choix des clés. |
 | 9 | Analyser les besoins du catalogue | 17/12 | Expliquer l’écart entre les compteurs public et administratif. Définir les règles et le dictionnaire, puis transmettre et réimporter quatre mots-clés en CSV. |
 | 10 | Modéliser les relations du catalogue | 07/01 | Construire le MCD du catalogue sous forme de diagramme de classes UML. Déduire les multiplicités des demandes de classement et de retrait, puis traduire les associations en clés et en tables pour le MLD. Comparer les effets d’une correction dans deux modèles de données. |
 | 11 | Construire et exploiter le catalogue | 13/01 | Créer et remplir la base, gérer la publication, écrire les requêtes de recherche, de total et de facettes. Exporter le travail et contrôler sa restauration sur une copie. |
 | 12 | Examen pratique individuel | **14/01** | Corriger les requêtes d’un catalogue, paginer et compter, administrer une publication et justifier les choix avec les résultats observés. |
+
+**Fiche à planifier pour X75 A** · [Écrire les jointures à partir du MLD de Pinterest](X75A_pinterest_jointures.md). Les cinq exercices permettent de retrouver l’auteur du deuxième commentaire sous l’épingle aimée et de compter les mentions par épingle, y compris pour celle qui n’en a reçu aucune.
 
 ### X75 B — créneaux 5 à 12
 
