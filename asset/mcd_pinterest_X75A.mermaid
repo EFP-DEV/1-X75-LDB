@@ -1,0 +1,10 @@
+classDiagram
+    direction LR
+
+    class Epingle["Épingle"]
+
+    Utilisateur "1" -- "0..*" Tableau : crée
+    Utilisateur "1" -- "0..*" Epingle : publie
+    Utilisateur "0..*" -- "0..*" Epingle : aime
+    Utilisateur "1" -- "0..*" Commentaire : écrit
+    Epingle "1" -- "0..*" Commentaire : reçoit

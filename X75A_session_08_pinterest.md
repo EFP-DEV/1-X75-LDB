@@ -41,6 +41,24 @@ classDiagram
     Utilisateur "1" -- "0..*" Tableau : crée
 ```
 
+**Noms** — utilisateur, tableau
+
+**Verbe** — créer
+
+**Voix active** — Un utilisateur crée un tableau.
+
+**Voix passive** — Un tableau est créé par un utilisateur.
+
+#### Avec les cardinalités
+
+**`0..*`**
+
+> Un utilisateur **PEUT** (0) créer **plusieurs** (\*) tableaux.
+
+**`1..1`**
+
+> Un tableau **DOIT** (1) être créé par **un seul utilisateur** (1).
+
 ```mermaid
 classDiagram
     direction LR
