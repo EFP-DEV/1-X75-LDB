@@ -33,9 +33,11 @@ classDiagram
 
 > **Travail à rendre · Compléter le MCD de Pinterest**
 >
-> Reliez **Tableau** et **Épingle** par une association. Inscrivez sur le trait le verbe qui décrit leur relation et placez les cardinalités à ses deux extrémités.
->
-> Avant de rendre votre MCD, vérifiez les cardinalités dans les deux sens. Pour un tableau, combien d’épingles peut-on avoir au minimum et au maximum ? Pour une épingle, combien de tableaux peut-on avoir au minimum et au maximum ?
+> 1. **Retrouvez le code Mermaid du MCD.** Sur GitHub, affichez le code source de cette fiche et repérez le premier bloc `mermaid`, sous « MCD de Pinterest ».
+> 2. **Lisez le code dans [Mermaid Live](https://mermaid.live/).** Copiez tout le contenu du bloc, de `classDiagram` à `reçoit`, et collez-le à la place du code d’exemple. Comparez la ligne `Utilisateur "1" -- "0..*" Tableau : crée` au diagramme affiché. Où retrouvez-vous les deux classes, le verbe et chaque cardinalité ?
+> 3. **Modifiez le code dans Mermaid Live.** Ajoutez une ligne pour relier **Tableau** et **Épingle** par une association. Inscrivez sur le trait le verbe qui décrit leur relation et placez les cardinalités à ses deux extrémités.
+> 4. **Vérifiez les cardinalités dans les deux sens.** Pour un tableau, combien d’épingles peut-on avoir au minimum et au maximum ? Pour une épingle, combien de tableaux peut-on avoir au minimum et au maximum ?
+> 5. **Remettez le diagramme complet.** Exportez le MCD depuis Mermaid Live et déposez-le dans le **devoir Moodle** (lien à venir).
 
 ## MLD de Pinterest
 
